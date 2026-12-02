@@ -45,10 +45,10 @@
     "NOTICE"
   ],
   "scripts": {
-    "build": "rm -rf declarations && rollup --config",
+    "build": "rm -rf declarations && rollup --config && cp src/theme.css dist/theme.css",
     "start": "rm -rf declarations && rollup --config --watch",
     "typecheck": "ember-tsc --noEmit",
-    "prepack": "node ../../scripts/legal-files.mjs . && rm -rf declarations && rollup --config"
+    "prepack": "node ../../scripts/legal-files.mjs . && pnpm run build"
   },
   "dependencies": {
     "@ember/test-waiters": "^4.1.2",

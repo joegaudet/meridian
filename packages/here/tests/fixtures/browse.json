@@ -1,0 +1,68 @@
+{
+  "items": [
+    {
+      "title": "E.Leclerc Traiteur Auxerre",
+      "id": "here:pds:place:250u06xc-4555b052028de84cfb33cdf404dd63d5",
+      "distance": 713,
+      "categories": [
+        {
+          "id": "700-7600-0116",
+          "name": "Stations service",
+          "primary": true
+        }
+      ],
+      "chains": [
+        {
+          "id": "253",
+          "name": "E. LECLERC"
+        }
+      ],
+      "position": {
+        "lat": 47.79941,
+        "lng": 3.58031
+      },
+      "resultType": "place",
+      "address": {
+        "label": "E.Leclerc Traiteur Auxerre, 89000 Auxerre, France",
+        "countryCode": "FRA",
+        "countryName": "France",
+        "city": "Auxerre",
+        "postalCode": "89000"
+      }
+    },
+    {
+      "title": "Total",
+      "id": "here:pds:place:250u06xc-f9bea569497c4bac907f478cd4d9cb0d",
+      "distance": 926,
+      "categories": [
+        {
+          "id": "700-7600-0116",
+          "name": "Stations service",
+          "primary": true
+        },
+        {
+          "id": "700-7850-0000",
+          "name": "Garage auto"
+        }
+      ],
+      "chains": [
+        {
+          "id": "35",
+          "name": "TotalEnergies"
+        }
+      ],
+      "position": {
+        "lat": 47.80569,
+        "lng": 3.56133
+      },
+      "resultType": "place",
+      "address": {
+        "label": "Total, 89000 Auxerre, France",
+        "countryCode": "FRA",
+        "countryName": "France",
+        "city": "Auxerre",
+        "postalCode": "89000"
+      }
+    }
+  ]
+}

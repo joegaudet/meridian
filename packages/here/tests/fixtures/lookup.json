@@ -1,0 +1,60 @@
+{
+  "title": "Flughafen Frankfurt-Hahn",
+  "id": "here:pds:place:276u0vhj-b0bace6448ae4b0fbc1d5e323998a7d2",
+  "resultType": "place",
+  "address": {
+    "label": "Flughafen Frankfurt-Hahn, 55483 Lautzenhausen, Deutschland",
+    "countryCode": "DEU",
+    "countryName": "Deutschland",
+    "stateCode": "RP",
+    "state": "Rheinland-Pfalz",
+    "countyCode": "SIM",
+    "county": "Rhein-Hunsrück-Kreis",
+    "city": "Lautzenhausen",
+    "postalCode": "55483"
+  },
+  "position": {
+    "lat": 49.94802,
+    "lng": 7.27153
+  },
+  "access": [
+    {
+      "lat": 49.94571,
+      "lng": 7.26985
+    }
+  ],
+  "categories": [
+    {
+      "id": "400-4000-4581",
+      "name": "Flughafen",
+      "primary": true
+    }
+  ],
+  "references": [
+    {
+      "supplier": {
+        "id": "core"
+      },
+      "id": "50481441"
+    }
+  ],
+  "contacts": [
+    {
+      "phone": [
+        {
+          "value": "+496543509200"
+        }
+      ],
+      "www": [
+        {
+          "value": "http://www.hahn-airport.de"
+        }
+      ],
+      "email": [
+        {
+          "value": "info@hahn-airport.de"
+        }
+      ]
+    }
+  ]
+}

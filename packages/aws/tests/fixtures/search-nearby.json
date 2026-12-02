@@ -1,0 +1,68 @@
+{
+  "ResultItems": [
+    {
+      "PlaceId": "<Redacted>",
+      "PlaceType": "PointOfInterest",
+      "Title": "هما",
+      "Address": {
+        "Label": "هما, شارع مستشفى آل مكتوم, نايف دبي, الإمارات العربية المتحدة",
+        "Country": {
+          "Code2": "AE",
+          "Code3": "ARE",
+          "Name": "الإمارات العربية المتحدة"
+        },
+        "SubRegion": {
+          "Name": "دبي"
+        },
+        "Locality": "دبي",
+        "District": "نايف",
+        "Street": "شارع مستشفى آل مكتوم",
+        "StreetComponents": [
+          {
+            "BaseName": "مستشفى آل مكتوم",
+            "Type": "شارع",
+            "TypePlacement": "BeforeBaseName",
+            "TypeSeparator": " ",
+            "Language": "ar"
+          }
+        ]
+      },
+      "Position": [55.30884, 25.26951],
+      "Distance": 0,
+      "Categories": [
+        {
+          "Id": "department_store",
+          "Name": "Department Store",
+          "LocalizedName": "مول تجاري",
+          "Primary": true
+        }
+      ],
+      "BusinessChains": [
+        {
+          "Name": "HEMA",
+          "Id": "HEMA"
+        }
+      ]
+    },
+    {
+      "PlaceId": "<Redacted>",
+      "PlaceType": "Locality",
+      "Title": "دبي, الإمارات العربية المتحدة",
+      "Address": {
+        "Label": "دبي, الإمارات العربية المتحدة",
+        "Country": {
+          "Code2": "AE",
+          "Code3": "ARE",
+          "Name": "الإمارات العربية المتحدة"
+        },
+        "SubRegion": {
+          "Name": "دبي"
+        },
+        "Locality": "دبي"
+      },
+      "Position": [55.30884, 25.26951],
+      "Distance": 0,
+      "MapView": [54.64906, 24.62308, 55.7371, 25.36995]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "title": "Schillerstraße 15, 60313 Frankfurt am Main, Deutschland",
+      "id": "here:af:streetsection:9Lt20lMTkEV8MQcgHBlhWB:CgcIBCDiz4lQEAEaAjE1",
+      "resultType": "houseNumber",
+      "houseNumberType": "PA",
+      "address": {
+        "label": "Schillerstraße 15, 60313 Frankfurt am Main, Deutschland",
+        "countryCode": "DEU",
+        "countryName": "Deutschland",
+        "stateCode": "HE",
+        "state": "Hessen",
+        "countyCode": "F",
+        "county": "Frankfurt am Main",
+        "city": "Frankfurt am Main",
+        "district": "Innenstadt",
+        "street": "Schillerstraße",
+        "postalCode": "60313",
+        "houseNumber": "15"
+      },
+      "position": {
+        "lat": 50.11581,
+        "lng": 8.67859
+      },
+      "access": [
+        {
+          "lat": 50.11579,
+          "lng": 8.67873
+        }
+      ],
+      "distance": 4,
+      "mapView": {
+        "west": 8.67868,
+        "south": 50.11558,
+        "east": 8.67917,
+        "north": 50.11681
+      }
+    },
+    {
+      "title": "Rahmhofstraße 2, 60313 Frankfurt am Main, Deutschland",
+      "id": "here:af:streetsection:u.HHRJ-pBkKi8DP.A7MeeD:CgcIBCCF-7tQEAEaATI",
+      "resultType": "houseNumber",
+      "houseNumberType": "PA",
+      "address": {
+        "label": "Rahmhofstraße 2, 60313 Frankfurt am Main, Deutschland",
+        "countryCode": "DEU",
+        "countryName": "Deutschland",
+        "stateCode": "HE",
+        "state": "Hessen",
+        "countyCode": "F",
+        "county": "Frankfurt am Main",
+        "city": "Frankfurt am Main",
+        "district": "Innenstadt",
+        "street": "Rahmhofstraße",
+        "postalCode": "60313",
+        "houseNumber": "2"
+      },
+      "position": {
+        "lat": 50.11566,
+        "lng": 8.67839
+      },
+      "access": [
+        {
+          "lat": 50.11559,
+          "lng": 8.67837
+        }
+      ],
+      "distance": 27,
+      "mapView": {
+        "west": 8.67691,
+        "south": 50.11558,
+        "east": 8.67868,
+        "north": 50.11571
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "messages": [],
+  "saPolygons": {
+    "fieldAliases": {
+      "ObjectID": "ObjectID",
+      "FacilityID": "FacilityID",
+      "Name": "Name",
+      "FromBreak": "FromBreak",
+      "ToBreak": "ToBreak",
+      "Shape_Length": "Shape_Length",
+      "Shape_Area": "Shape_Area"
+    },
+    "geometryType": "esriGeometryPolygon",
+    "spatialReference": {
+      "wkid": 4326,
+      "latestWkid": 4326
+    },
+    "features": [
+      {
+        "attributes": {
+          "ObjectID": 1,
+          "FacilityID": 1,
+          "Name": "Location 1 : 10 - 15",
+          "FromBreak": 10,
+          "ToBreak": 15,
+          "Shape_Length": 206602.902287422,
+          "Shape_Area": 92612949.90290582
+        },
+        "geometry": {
+          "rings": [
+            [
+              [-122.25918, 37.843042],
+              [-122.258137, 37.842623]
+            ],
+            [
+              [-122.279757, 37.786325],
+              [-122.282909, 37.7861]
+            ]
+          ]
+        }
+      },
+      {
+        "attributes": {
+          "ObjectID": 2,
+          "FacilityID": 1,
+          "Name": "Location 1 : 5 - 10",
+          "FromBreak": 5,
+          "ToBreak": 10,
+          "Shape_Length": 99841.23344536946,
+          "Shape_Area": 38014609.10215313
+        },
+        "geometry": {
+          "rings": [
+            [
+              [-122.270645, 37.79912],
+              [-122.269623, 37.798708]
+            ],
+            [
+              [-122.272776, 37.764929],
+              [-122.272596, 37.762239]
+            ]
+          ]
+        }
+      },
+      {
+        "attributes": {
+          "ObjectID": 3,
+          "FacilityID": 1,
+          "Name": "Location 1 : 0 - 5",
+          "FromBreak": 0,
+          "ToBreak": 5,
+          "Shape_Length": 16172.541122555587,
+          "Shape_Area": 9067204.43029425
+        },
+        "geometry": {
+          "rings": [
+            [
+              [-122.256111, 37.773036],
+              [-122.254985, 37.772586]
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

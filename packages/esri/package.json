@@ -1,0 +1,53 @@
+{
+  "name": "@meridian-ts/esri",
+  "version": "0.0.0",
+  "description": "Meridian adapter for Esri ArcGIS location services: geocoding, places, routing and elevation.",
+  "keywords": [
+    "meridian",
+    "esri",
+    "geocoding routing places arcgis",
+    "gis"
+  ],
+  "license": "MIT",
+  "author": "Joe Gaudet joe@joegaudet.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joegaudet/meridian.git",
+    "directory": "packages/esri"
+  },
+  "homepage": "https://joegaudet.com/meridian/",
+  "bugs": "https://github.com/joegaudet/meridian/issues",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE.md",
+    "NOTICE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "prepack": "node ../../scripts/legal-files.mjs ."
+  },
+  "dependencies": {
+    "@meridian-ts/core": "workspace:^"
+  },
+  "devDependencies": {
+    "@meridian-ts/conformance": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

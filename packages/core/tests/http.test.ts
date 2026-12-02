@@ -58,7 +58,7 @@ describe('createHttp', () => {
       defaultBaseUrl: 'https://x.test',
       options: { fetch },
     })
-    const error = await http.get('/a').catch(e => e)
+    const error = (await http.get('/a').catch((e: unknown) => e)) as ProviderError
     expect(error).toBeInstanceOf(ProviderError)
     expect(error.status).toBe(429)
     expect(error.provider).toBe('demo')

@@ -1,0 +1,39 @@
+{
+  "departure": {
+    "place": {
+      "type": "place",
+      "location": {
+        "lat": 52.5157611,
+        "lng": 13.3774232
+      },
+      "originalLocation": {
+        "lat": 52.51578,
+        "lng": 13.37749
+      }
+    }
+  },
+  "isolines": [
+    {
+      "range": {
+        "type": "distance",
+        "value": 1000
+      },
+      "polygons": [
+        {
+          "outer": "BGsrqlkD630vZAgnJ2KmgBwVA2KlgBA3gE4KlgBmgB1KmgB2K4KmgBA02G2KmgBmgB2K-qBAmgB4K4KmgBA4gE3KmgBlgB4KlgB3K3KlgBA9qB1KlgBvVA1KmgBAwhI2KmgBwVuV2KmgBA-qB4KmgBmgB4KmgB3KuVrgCsgCtVwVvVuVA4KmgBA-qB2KmgBwVuV2KmgB1KmgBlgB4K3gEAlgB4K3KmgB4KmgBuVuV4KmgBA-qB2KmgBwVuV2KmgBA-qB1KmgBrgCuVvVuVlgB4KlgB3KtVtVlgB3KlgB4K9qB8qB1KmgB2KmgBwVwV2KmgB1KmgBlgB2K9qBAlgB1K3KlgB4KlgBuVvVAtV7qB9qBrgCtVvVtVpgCtVrgCrgCrgCvV3KlgB4KlgBuVtV4KlgBA3gE3KlgBrgCtV3KlgBA9qB1KlgBvVArgCsgCtVA3KlgBA3gE4KlgB-qB7qBsgCvV2KlgB1KlgBvVtV1KlgBA9qB2KlgBqrDnrD4KlgBA9qB2KlgBwVA2KmgBA-qB4KmgBuVAwVvVmgB1KkgB2K4KmgB3KmgBpgCsgC3KmgBA81C4KmgBuVuV4KmgBA8qB2KmgBmgB4K4gEAmgB3KAtVtVtV3KlgBAh4O3KlgBtVvV3KlgBAzrF4KlgBmgB3KmgBsF4KkQA6a"
+        }
+      ]
+    },
+    {
+      "range": {
+        "type": "distance",
+        "value": 2000
+      },
+      "polygons": [
+        {
+          "outer": "BGugplkDyy4uZ4K6auVwV4KmgBA61C2KmgBo2Em2E2KmgB1KmgBrgCuV3KmgBA81C4KmgBuVuV4KmgBA2rF2KmgBwVuV2KmgBA61C4KmgBuVuV4KmgB3KmgBtVwVtVsgCvVuV1KmgBA-qB2KmgBmgB2K-qBAmgB4KuVuVmgB4K-qBAmgB4K4KmgB3KmgBtVuV3KmgB4KmgB8qB-qBwVA2KlgBAz2G1KlgBvVAtVwVlgB2KlgB1K3KlgBA9qB4KlgBuVtVAvVtVtV3KlgBA9qB4KlgBuVAwVwVuVAuVrgCwVAuVsgCuVuVuVsgCwVuV2KmgB1KmgBvVwV1KmgB2KmgBmgB2K-qBAmgB4K4KmgB3KmgBrgCuV3KmgB4KmgBmgB4K-qBAmgB4KsgCsgCmgB2K8qBAmgB4K4KmgBA8qB4KmgBsgCwV2KmgB1KmgBvVuV1KmgB2KmgBwVuV2KmgBA4gE1KmgBvVAtVrgCtVA3KmgBA-qB3KmgBtVAtVtVrgCvV3KlgB4KlgBuVtV4KlgB3KlgB9qB9qBtVAtVwVlgB2K9qBAlgB4K3KmgBA61C4KmgBuVwVAuVtVuV3KmgBA4gE4KmgBmgB4K-qBAmgB3KuVrgCmgB1KmgB2K4KmgBA61C3KmgBrgCwV3KmgBA8qB1KmgBvVA1KlgBA7qB3KlgBtVA3KmgBAy2G3KmgBlgB4KlgB3KtVtVlgB3K3gEAlgB4K1KmgBA61C2KmgBwVuV2KmgB1KmgBvVwV1KmgBA61C3KmgBtVA9qB9qB3KlgBA7qB1KlgBvVA1KmgBA2gE2KmgBwVwV2KmgBA8qB1KmgBvVA7qB7qB3KlgBA9qB3KlgBtVA3KmgBA2rF1KmgBvVA7qB9qB3KlgBA9qB3KlgBtVtVtVrgCvVArgCsgCjgB4KlgB3K3KlgBA51C4KlgBuVvVAtVlgB1KlgB2KtVsgCvVAtVrgCrgCtV3KlgBA9qB1KlgBlgB1K9qBAlgB3K9qB9qBtVrgCtVtVvVrgClgB3K7qBAlgB1K3KlgBA71C3KlgBtVAtVwVlgB2KlgB1KtVvVlgBtV9qBtVlgBvV3KlgB4KlgBuVtV4KlgBA7qB4KlgBuVvV4KlgB3KlgBrgCrgC3KlgBA51C4KlgBuVAwVuVsgCwVqgCsgCmgB2KmgB1KAvVtVtVtVrgCvVtVtVrgCtVvVtVrgCvVArgCsgClgB4KlgB3K1KlgB2KlgB-qB7qBsgCvVuVpgCwVvVuVrgCuVtVuVrgC-qB9qBsgCtVuVrgCwVtV2KlgBA9qB1KlgBn2El2E1KlgB2KlgB-qB9qBuVAwVsgC61C61CuVA4KlgBA1gE3KlgBtVvV3KlgBA7qB4KlgBuVAwVuVmgB4K8qBAmgB2KwVwVmgB2K61CAmgB4K4KmgBA4gE3KmgBtVAvVrgClgB3KlgB4K1KmgBA8qB2KmgB-qB-qBsgCuV-qB-qB2KmgBA-qB4KmgBuVAwVvVmgB1K61CAmgB3K8qB9qB4KlgBA7qB3KlgBtVvV3KlgBA54S1KlgBvVtV1KlgBAvhI2KlgBwVtV2KlgBA9qB4KlgBuVpF4KiQA6a"
+        }
+      ]
+    }
+  ]
+}

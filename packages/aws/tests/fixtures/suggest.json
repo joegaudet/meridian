@@ -1,0 +1,110 @@
+{
+  "ResultItems": [
+    {
+      "Title": "Hôtel de Matignon (Hôtel Matignon)",
+      "SuggestResultItemType": "Place",
+      "Place": {
+        "PlaceId": "Redacted",
+        "PlaceType": "PointOfInterest",
+        "Address": {
+          "Label": "Hôtel de Matignon, 57 Rue de Varenne, 75007 Paris, France",
+          "Country": {
+            "Code2": "FR",
+            "Code3": "FRA",
+            "Name": "France"
+          },
+          "Region": {
+            "Code": "IDF",
+            "Name": "Île-de-France"
+          },
+          "SubRegion": {
+            "Name": "Paris"
+          },
+          "Locality": "Paris",
+          "District": "7e Arrondissement",
+          "PostalCode": "75007",
+          "Street": "Rue de Varenne",
+          "StreetComponents": [
+            {
+              "BaseName": "Varenne",
+              "Type": "Rue de",
+              "TypePlacement": "BeforeBaseName",
+              "TypeSeparator": " ",
+              "Language": "fr"
+            }
+          ],
+          "AddressNumber": "57"
+        },
+        "Position": [2.32072, 48.85471],
+        "Distance": 1650,
+        "Categories": [
+          {
+            "Id": "tourist_attraction",
+            "Name": "Tourist Attraction",
+            "LocalizedName": "Attraction touristique",
+            "Primary": true
+          },
+          {
+            "Id": "landmark-attraction",
+            "Name": "Landmark-Attraction",
+            "LocalizedName": "Lieu d'intérêt/Attraction",
+            "Primary": false
+          },
+          {
+            "Id": "historical_monument",
+            "Name": "Historical Monument",
+            "LocalizedName": "Monument historique",
+            "Primary": false
+          },
+          {
+            "Id": "residential_area-building",
+            "Name": "Residential Area-Building",
+            "LocalizedName": "Bâtiment résidentiel",
+            "Primary": false
+          }
+        ]
+      },
+      "Highlights": {
+        "Title": [
+          {
+            "StartIndex": 0,
+            "EndIndex": 4,
+            "Value": "Hôt"
+          },
+          {
+            "StartIndex": 19,
+            "EndIndex": 23,
+            "Value": "(Hô"
+          }
+        ],
+        "Address": {
+          "Label": [
+            {
+              "StartIndex": 0,
+              "EndIndex": 4,
+              "Value": "Hôt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Title": "Hotel",
+      "SuggestResultItemType": "Query",
+      "Query": {
+        "QueryId": "Redacted",
+        "QueryType": "Category"
+      },
+      "Highlights": {
+        "Title": [
+          {
+            "StartIndex": 0,
+            "EndIndex": 4,
+            "Value": "Hote"
+          }
+        ]
+      }
+    }
+  ],
+  "QueryRefinements": []
+}

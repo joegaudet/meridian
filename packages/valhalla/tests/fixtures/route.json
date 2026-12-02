@@ -1,0 +1,142 @@
+{
+  "trip": {
+    "locations": [
+      {
+        "type": "break",
+        "lat": 49.2827,
+        "lon": -123.1207,
+        "side_of_street": "right",
+        "original_index": 0
+      },
+      {
+        "type": "break",
+        "lat": 49.2845,
+        "lon": -123.1162,
+        "side_of_street": "left",
+        "original_index": 1
+      }
+    ],
+    "legs": [
+      {
+        "maneuvers": [
+          {
+            "type": 2,
+            "instruction": "Drive southwest on BC 99/Howe Street.",
+            "verbal_succinct_transition_instruction": "Drive southwest. Then Turn left onto Robson Street.",
+            "verbal_pre_transition_instruction": "Drive southwest on BC 99, Howe Street. Then Turn left onto Robson Street.",
+            "verbal_post_transition_instruction": "Continue for 60 meters.",
+            "street_names": ["BC 99", "Howe Street"],
+            "bearing_after": 225,
+            "time": 4.678,
+            "length": 0.06,
+            "cost": 5.117,
+            "begin_shape_index": 0,
+            "end_shape_index": 4,
+            "verbal_multi_cue": true,
+            "travel_mode": "drive",
+            "travel_type": "car"
+          },
+          {
+            "type": 15,
+            "instruction": "Turn left onto Robson Street.",
+            "verbal_transition_alert_instruction": "Turn left onto Robson Street.",
+            "verbal_succinct_transition_instruction": "Turn left.",
+            "verbal_pre_transition_instruction": "Turn left onto Robson Street.",
+            "verbal_post_transition_instruction": "Continue for 200 meters.",
+            "street_names": ["Robson Street"],
+            "bearing_before": 225,
+            "bearing_after": 135,
+            "time": 29.271,
+            "length": 0.205,
+            "cost": 48.282,
+            "begin_shape_index": 4,
+            "end_shape_index": 17,
+            "travel_mode": "drive",
+            "travel_type": "car"
+          },
+          {
+            "type": 15,
+            "instruction": "Turn left onto BC 99/Seymour Street. Continue on Seymour Street.",
+            "verbal_transition_alert_instruction": "Turn left onto BC 99.",
+            "verbal_succinct_transition_instruction": "Turn left.",
+            "verbal_pre_transition_instruction": "Turn left onto BC 99, Seymour Street.",
+            "verbal_post_transition_instruction": "Continue on Seymour Street for 500 meters.",
+            "street_names": ["Seymour Street"],
+            "begin_street_names": ["BC 99", "Seymour Street"],
+            "bearing_before": 135,
+            "bearing_after": 44,
+            "time": 52.637,
+            "length": 0.466,
+            "cost": 114.789,
+            "begin_shape_index": 17,
+            "end_shape_index": 34,
+            "travel_mode": "drive",
+            "travel_type": "car"
+          },
+          {
+            "type": 15,
+            "instruction": "Turn left.",
+            "verbal_transition_alert_instruction": "Turn left.",
+            "verbal_succinct_transition_instruction": "Turn left.",
+            "verbal_pre_transition_instruction": "Turn left.",
+            "verbal_post_transition_instruction": "Continue for 200 meters.",
+            "bearing_before": 44,
+            "bearing_after": 314,
+            "time": 62.071,
+            "length": 0.157,
+            "cost": 91.272,
+            "begin_shape_index": 34,
+            "end_shape_index": 40,
+            "travel_mode": "drive",
+            "travel_type": "car"
+          },
+          {
+            "type": 6,
+            "instruction": "Your destination is on the left.",
+            "verbal_transition_alert_instruction": "Your destination will be on the left.",
+            "verbal_pre_transition_instruction": "Your destination is on the left.",
+            "bearing_before": 314,
+            "time": 0.0,
+            "length": 0.0,
+            "cost": 0.0,
+            "begin_shape_index": 40,
+            "end_shape_index": 40,
+            "travel_mode": "drive",
+            "travel_type": "car"
+          }
+        ],
+        "summary": {
+          "has_time_restrictions": false,
+          "has_toll": false,
+          "has_highway": false,
+          "has_ferry": false,
+          "min_lat": 49.28071,
+          "min_lon": -123.12083,
+          "max_lat": 49.284712,
+          "max_lon": -123.114351,
+          "time": 148.658,
+          "length": 0.888,
+          "cost": 259.461
+        },
+        "shape": "iu}~|A`ftyiFbBvC`OdWh@~@zBzDjBcDh@_AdCiE`JoOlNmVx@yAnBgDjBiDv@sAdNiVfNaVd@w@bCgEmCoE_O}VmCsEuf@iz@y@{AgD_GeD{F{Xif@qLqSkDeGoFoJcGkKk@aAoA{BmAoBw@wAgi@}|@iBdDmO`Y_QtXuAdCyBrDiQl\\"
+      }
+    ],
+    "summary": {
+      "has_time_restrictions": false,
+      "has_toll": false,
+      "has_highway": false,
+      "has_ferry": false,
+      "min_lat": 49.28071,
+      "min_lon": -123.12083,
+      "max_lat": 49.284712,
+      "max_lon": -123.114351,
+      "time": 148.658,
+      "length": 0.888,
+      "cost": 259.461
+    },
+    "status_message": "Found route between points",
+    "status": 0,
+    "units": "kilometers",
+    "language": "en-US"
+  }
+}

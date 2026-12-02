@@ -1,0 +1,81 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [-83.74874231395097, 42.265884912011956],
+        "type": "Point"
+      },
+      "properties": {
+        "name": "Michigan Stadium",
+        "mapbox_id": "{mapbox_id}",
+        "feature_type": "poi",
+        "address": "1300 South Main Street",
+        "full_address": "1300 South Main Street, Ann Arbor, Michigan 48104, United States",
+        "place_formatted": "Ann Arbor, Michigan 48104, United States",
+        "context": {
+          "country": {
+            "id": "",
+            "name": "United States",
+            "country_code": "US",
+            "country_code_alpha_3": "USA"
+          },
+          "region": {
+            "id": "",
+            "name": "Michigan",
+            "region_code": "MI",
+            "region_code_full": "US-MI"
+          },
+          "postcode": {
+            "id": "POSTCODE_ID",
+            "name": "48104"
+          },
+          "place": {
+            "id": "PLACE_ID",
+            "name": "Ann Arbor"
+          },
+          "neighborhood": {
+            "id": "NEIGHBORHOOD_ID",
+            "name": "South Main"
+          },
+          "address": {
+            "id": "",
+            "name": "1300 South Main Street, Ann Arbor, Michigan 48104, United States",
+            "address_number": "1300",
+            "street_name": "south main street"
+          },
+          "street": {
+            "id": "",
+            "name": "south main street"
+          }
+        },
+        "coordinates": {
+          "latitude": 42.265884912011956,
+          "longitude": -83.74874231395097,
+          "routable_points": [
+            {
+              "name": "POI",
+              "latitude": 42.265818837636,
+              "longitude": -83.75026591132605
+            }
+          ]
+        },
+        "language": "en",
+        "maki": "fitness-centre",
+        "poi_category": ["sports", "stadium"],
+        "poi_category_ids": ["sports", "stadium"],
+        "external_ids": {},
+        "metadata": {
+          "phone": "PHONE_NUMBER",
+          "website": "WEBSITE",
+          "rating": 4.61,
+          "wheelchair_accessible": true,
+          "popularity": 0.999
+        },
+        "operational_status": "active"
+      }
+    }
+  ],
+  "attribution": "© 2026 Mapbox and its suppliers. All rights reserved. Use of this data is subject to the Mapbox Terms of Service. (https://www.mapbox.com/about/maps/)"
+}

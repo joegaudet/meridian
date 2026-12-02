@@ -1,0 +1,90 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "id": "municipality.46425",
+      "text": "Paris",
+      "language": "en",
+      "type": "Feature",
+      "properties": {
+        "ref": "osm:r71525",
+        "country_code": "fr",
+        "kind": "admin_area",
+        "place_designation": "city"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.528509, 47.3774434]
+      },
+      "bbox": [5.9559, 45.818, 10.4921, 47.8084],
+      "center": [8.528509, 47.3774434],
+      "place_name": "Paris, France",
+      "place_type": ["municipality"],
+      "place_type_name": ["City"],
+      "relevance": 1,
+      "context": [
+        {
+          "ref": "osm:r71525",
+          "country_code": "fr",
+          "id": "region.1",
+          "text": "Ile-de-France",
+          "language": "en"
+        },
+        {
+          "ref": "osm:r71525",
+          "country_code": "fr",
+          "id": "country.26561650",
+          "text": "France",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "id": "address.2",
+      "text": "Rue de Rivoli",
+      "language": "en",
+      "type": "Feature",
+      "properties": {
+        "ref": "osm:r71525",
+        "country_code": "fr",
+        "kind": "street"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.528509, 47.3774434]
+      },
+      "bbox": [5.9559, 45.818, 10.4921, 47.8084],
+      "center": [8.528509, 47.3774434],
+      "place_name": "Rue de Rivoli 99, 75001 Paris, France",
+      "place_type": ["address"],
+      "place_type_name": ["Address"],
+      "relevance": 1,
+      "address": "99",
+      "context": [
+        {
+          "ref": "osm:r71525",
+          "country_code": "fr",
+          "id": "postal_code.3",
+          "text": "75001",
+          "language": "en"
+        },
+        {
+          "ref": "osm:r71525",
+          "country_code": "fr",
+          "id": "municipality.46425",
+          "text": "Paris",
+          "language": "en"
+        },
+        {
+          "ref": "osm:r71525",
+          "country_code": "fr",
+          "id": "country.26561650",
+          "text": "France",
+          "language": "en"
+        }
+      ]
+    }
+  ],
+  "query": ["paris"],
+  "attribution": "&copy; MapTiler &copy; OpenStreetMap contributors"
+}

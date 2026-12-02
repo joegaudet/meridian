@@ -1,0 +1,77 @@
+{
+  "trip": {
+    "language": "en-US",
+    "legs": [
+      {
+        "maneuvers": [
+          {
+            "begin_shape_index": 0,
+            "cost": 15.508,
+            "end_shape_index": 9,
+            "instruction": "Drive west on AK 1/Seward Highway.",
+            "length": 0.176,
+            "street_names": ["AK 1", "Seward Highway"],
+            "time": 11.487,
+            "travel_mode": "drive",
+            "travel_type": "car",
+            "type": 1,
+            "verbal_multi_cue": true,
+            "verbal_post_transition_instruction": "Continue for 900 feet.",
+            "verbal_pre_transition_instruction": "Drive west on Alaska 1, Seward Highway. Then You will arrive at your destination."
+          },
+          {
+            "begin_shape_index": 9,
+            "cost": 0.0,
+            "end_shape_index": 9,
+            "instruction": "You have arrived at your destination.",
+            "length": 0.0,
+            "time": 0.0,
+            "travel_mode": "drive",
+            "travel_type": "car",
+            "type": 4,
+            "verbal_pre_transition_instruction": "You have arrived at your destination.",
+            "verbal_transition_alert_instruction": "You will arrive at your destination."
+          }
+        ],
+        "shape": "wzvmrBxalf|GcCrX}A|Nu@jI}@pMkBtZ{@x^_Afj@Inn@`@veB",
+        "summary": {
+          "cost": 15.508,
+          "has_time_restrictions": false,
+          "length": 0.176,
+          "max_lat": 60.535008,
+          "max_lon": -149.543469,
+          "min_lat": 60.534715,
+          "min_lon": -149.54858,
+          "time": 11.487
+        }
+      }
+    ],
+    "locations": [
+      {
+        "lat": 60.534715,
+        "lon": -149.543469,
+        "original_index": 0,
+        "type": "break"
+      },
+      {
+        "lat": 60.53499,
+        "lon": -149.54858,
+        "original_index": 1,
+        "type": "break"
+      }
+    ],
+    "status": 0,
+    "status_message": "Found route between points",
+    "summary": {
+      "cost": 15.508,
+      "has_time_restrictions": false,
+      "length": 0.176,
+      "max_lat": 60.535008,
+      "max_lon": -149.543469,
+      "min_lat": 60.534715,
+      "min_lon": -149.54858,
+      "time": 11.487
+    },
+    "units": "miles"
+  }
+}

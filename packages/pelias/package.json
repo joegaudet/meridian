@@ -1,0 +1,53 @@
+{
+  "name": "@meridian-ts/pelias",
+  "version": "0.0.0",
+  "description": "Meridian adapter for Pelias: geocoding, autocomplete and place lookup.",
+  "keywords": [
+    "meridian",
+    "pelias",
+    "geocoding autocomplete places",
+    "gis"
+  ],
+  "license": "MIT",
+  "author": "Joe Gaudet joe@joegaudet.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joegaudet/meridian.git",
+    "directory": "packages/pelias"
+  },
+  "homepage": "https://joegaudet.com/meridian/",
+  "bugs": "https://github.com/joegaudet/meridian/issues",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE.md",
+    "NOTICE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "prepack": "node ../../scripts/legal-files.mjs ."
+  },
+  "dependencies": {
+    "@meridian-ts/core": "workspace:^"
+  },
+  "devDependencies": {
+    "@meridian-ts/conformance": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

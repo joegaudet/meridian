@@ -1,0 +1,55 @@
+{
+  "features": [
+    {
+      "properties": {
+        "contour": 10,
+        "color": "#04e813",
+        "opacity": 0.33,
+        "fill": "#04e813",
+        "fill-opacity": 0.33,
+        "fillColor": "#04e813",
+        "fillOpacity": 0.33,
+        "metric": "time"
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            [-118.22258, 34.01038],
+            [-118.24258, 33.99038],
+            [-118.22258, 33.97038],
+            [-118.20258, 33.99038],
+            [-118.22258, 34.01038]
+          ]
+        ],
+        "type": "Polygon"
+      }
+    },
+    {
+      "properties": {
+        "contour": 5,
+        "color": "#6706ce",
+        "opacity": 0.33,
+        "fill": "#6706ce",
+        "fill-opacity": 0.33,
+        "fillColor": "#6706ce",
+        "fillOpacity": 0.33,
+        "metric": "time"
+      },
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          [
+            [-118.22258, 34.01038],
+            [-118.24258, 33.99038],
+            [-118.22258, 33.97038],
+            [-118.20258, 33.99038],
+            [-118.22258, 34.01038]
+          ]
+        ],
+        "type": "Polygon"
+      }
+    }
+  ],
+  "type": "FeatureCollection"
+}

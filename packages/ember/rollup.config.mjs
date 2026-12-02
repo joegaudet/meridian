@@ -10,8 +10,6 @@ export default {
     addon.dependencies(),
     babel({ extensions: ['.js', '.gjs', '.ts', '.gts'], babelHelpers: 'bundled' }),
     addon.gjs(),
-    // theme.css is optional: the consumer imports it by name.
-    addon.keepAssets(['theme.css']),
     addon.declarations(
       'declarations',
       'ember-tsc --declaration --emitDeclarationOnly --noEmit false',

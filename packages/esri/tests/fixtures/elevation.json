@@ -1,0 +1,36 @@
+{
+  "elevationInfo": {
+    "relativeTo": "meanSeaLevel"
+  },
+  "result": {
+    "points": [
+      {
+        "spatialReference": {
+          "wkid": 4326,
+          "vcsWkid": 105700
+        },
+        "x": 31.134167,
+        "y": 29.979167,
+        "z": 82.2
+      },
+      {
+        "spatialReference": {
+          "wkid": 4326,
+          "vcsWkid": 105700
+        },
+        "x": 31.130833,
+        "y": 29.976111,
+        "z": 89.6
+      },
+      {
+        "spatialReference": {
+          "wkid": 4326,
+          "vcsWkid": 105700
+        },
+        "x": 31.128333,
+        "y": 29.9725,
+        "z": 74
+      }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "items": [
+    {
+      "title": "240 Washington St, Boston, MA 02108-4603, United States",
+      "id": "here:af:streetsection:YCY1nQWrJ5eBrHv075VVOD:CggIBCDns4LfAhABGgMyNDAoZA",
+      "resultType": "houseNumber",
+      "houseNumberType": "PA",
+      "address": {
+        "label": "240 Washington St, Boston, MA 02108-4603, United States",
+        "countryCode": "USA",
+        "countryName": "United States",
+        "stateCode": "MA",
+        "state": "Massachusetts",
+        "county": "Suffolk",
+        "city": "Boston",
+        "district": "Downtown Boston",
+        "street": "Washington St",
+        "postalCode": "02108-4603",
+        "houseNumber": "240"
+      },
+      "position": {
+        "lat": 42.35814,
+        "lng": -71.05765
+      },
+      "access": [
+        {
+          "lat": 42.35815,
+          "lng": -71.05788
+        }
+      ],
+      "mapView": {
+        "west": -71.05887,
+        "south": 42.35724,
+        "east": -71.05643,
+        "north": 42.35904
+      },
+      "scoring": {
+        "queryScore": 1,
+        "fieldScore": {
+          "city": 1,
+          "streets": [1],
+          "houseNumber": 1
+        }
+      }
+    },
+    {
+      "title": "240 Washington St, Boston, MA 02135-3508, United States",
+      "id": "here:af:streetsection:6SnFDsUujYAamxhLX-Vr1D:CgcIBCDRnLAhEAEaAzI0MChk",
+      "resultType": "houseNumber",
+      "houseNumberType": "PA",
+      "address": {
+        "label": "240 Washington St, Boston, MA 02135-3508, United States",
+        "countryCode": "USA",
+        "countryName": "United States",
+        "stateCode": "MA",
+        "state": "Massachusetts",
+        "county": "Suffolk",
+        "city": "Boston",
+        "district": "Brighton Center",
+        "street": "Washington St",
+        "postalCode": "02135-3508",
+        "houseNumber": "240"
+      },
+      "position": {
+        "lat": 42.34754,
+        "lng": -71.14943
+      },
+      "access": [
+        {
+          "lat": 42.34765,
+          "lng": -71.14925
+        }
+      ],
+      "mapView": {
+        "west": -71.15065,
+        "south": 42.34664,
+        "east": -71.14821,
+        "north": 42.34844
+      },
+      "scoring": {
+        "queryScore": 1,
+        "fieldScore": {
+          "city": 1,
+          "streets": [1],
+          "houseNumber": 1
+        }
+      }
+    }
+  ]
+}

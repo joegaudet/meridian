@@ -1,0 +1,47 @@
+{
+  "routes": [
+    {
+      "distanceMeters": 772,
+      "duration": "165s",
+      "polyline": {
+        "encodedPolyline": "ipkcFfichVnP@j@BLoFVwM{E?"
+      },
+      "legs": [
+        {
+          "distanceMeters": 772,
+          "duration": "165s",
+          "steps": [
+            {
+              "distanceMeters": 450,
+              "staticDuration": "90s",
+              "startLocation": {
+                "latLng": {
+                  "latitude": 37.419734,
+                  "longitude": -122.0827784
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "DEPART",
+                "instructions": "Head south"
+              }
+            },
+            {
+              "distanceMeters": 322,
+              "staticDuration": "75s",
+              "startLocation": {
+                "latLng": {
+                  "latitude": 37.41767,
+                  "longitude": -122.08281
+                }
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_LEFT",
+                "instructions": "Turn left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

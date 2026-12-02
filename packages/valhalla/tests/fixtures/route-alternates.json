@@ -1,0 +1,372 @@
+{
+  "trip": {
+    "locations": [
+      {
+        "type": "break",
+        "lat": 49.2827,
+        "lon": -123.1207,
+        "side_of_street": "right",
+        "original_index": 0
+      },
+      {
+        "type": "break",
+        "lat": 49.2755,
+        "lon": -123.1005,
+        "side_of_street": "right",
+        "original_index": 1
+      }
+    ],
+    "legs": [
+      {
+        "maneuvers": [
+          {
+            "type": 2,
+            "instruction": "Bike northeast on Hornby Street.",
+            "verbal_succinct_transition_instruction": "Bike northeast.",
+            "verbal_pre_transition_instruction": "Bike northeast on Hornby Street.",
+            "verbal_post_transition_instruction": "Continue for 300 meters.",
+            "street_names": ["Hornby Street"],
+            "bearing_after": 44,
+            "time": 62.081,
+            "length": 0.296,
+            "cost": 90.423,
+            "begin_shape_index": 0,
+            "end_shape_index": 15,
+            "travel_mode": "bicycle",
+            "travel_type": "hybrid"
+          },
+          {
+            "type": 10,
+            "instruction": "Turn right onto Dunsmuir Street.",
+            "verbal_transition_alert_instruction": "Turn right onto Dunsmuir Street.",
+            "verbal_succinct_transition_instruction": "Turn right.",
+            "verbal_pre_transition_instruction": "Turn right onto Dunsmuir Street.",
+            "verbal_post_transition_instruction": "Continue for 1.5 kilometers.",
+            "street_names": ["Dunsmuir Street"],
+            "bearing_before": 45,
+            "bearing_after": 134,
+            "time": 336.684,
+            "length": 1.65,
+            "cost": 465.401,
+            "begin_shape_index": 15,
+            "end_shape_index": 114,
+            "travel_mode": "bicycle",
+            "travel_type": "hybrid"
+          },
+          {
+            "type": 8,
+            "instruction": "Continue on the cycleway.",
+            "verbal_transition_alert_instruction": "Continue on the cycleway.",
+            "verbal_pre_transition_instruction": "Continue on the cycleway. Then Continue on Union Street.",
+            "verbal_post_transition_instruction": "Continue for less than 10 meters.",
+            "bearing_before": 86,
+            "bearing_after": 86,
+            "time": 0.399,
+            "length": 0.002,
+            "cost": 5.494,
+            "begin_shape_index": 114,
+            "end_shape_index": 116,
+            "verbal_multi_cue": true,
+            "travel_mode": "bicycle",
+            "travel_type": "hybrid"
+          },
+          {
+            "type": 8,
+            "instruction": "Continue on Union Street.",
+            "verbal_transition_alert_instruction": "Continue on Union Street.",
+            "verbal_pre_transition_instruction": "Continue on Union Street. Then Turn right onto Main Street.",
+            "verbal_post_transition_instruction": "Continue for less than 10 meters.",
+            "street_names": ["Union Street"],
+            "bearing_before": 86,
+            "bearing_after": 107,
+            "time": 1.399,
+            "length": 0.007,
+            "cost": 6.718,
+            "begin_shape_index": 116,
+            "end_shape_index": 117,
+            "verbal_multi_cue": true,
+            "travel_mode": "bicycle",
+            "travel_type": "hybrid"
+          },
+          {
+            "type": 10,
+            "instruction": "Turn right onto Main Street.",
+            "verbal_transition_alert_instruction": "Turn right onto Main Street.",
+            "verbal_succinct_transition_instruction": "Turn right.",
+            "verbal_pre_transition_instruction": "Turn right onto Main Street.",
+            "verbal_post_transition_instruction": "Continue for 200 meters.",
+            "street_names": ["Main Street"],
+            "bearing_before": 107,
+            "bearing_after": 182,
+            "time": 50.724,
+            "length": 0.234,
+            "cost": 163.731,
+            "begin_shape_index": 117,
+            "end_shape_index": 125,
+            "travel_mode": "bicycle",
+            "travel_type": "hybrid"
+          },
+          {
+            "type": 5,
+            "instruction": "Your destination is on the right.",
+            "verbal_transition_alert_instruction": "Your destination will be on the right.",
+            "verbal_pre_transition_instruction": "Your destination is on the right.",
+            "bearing_before": 182,
+            "time": 0.0,
+            "length": 0.0,
+            "cost": 0.0,
+            "begin_shape_index": 125,
+            "end_shape_index": 125,
+            "travel_mode": "bicycle",
+            "travel_type": "hybrid"
+          }
+        ],
+        "summary": {
+          "has_time_restrictions": false,
+          "has_toll": false,
+          "has_highway": false,
+          "has_ferry": false,
+          "min_lat": 49.275487,
+          "min_lon": -123.121131,
+          "max_lat": 49.284893,
+          "max_lon": -123.099927,
+          "time": 451.29,
+          "length": 2.189,
+          "cost": 731.769
+        },
+        "shape": "_y~~|Av}uyiF_BqCkCoEq@u@u@q@{BoB_LqQmMiUc@u@qCiFmC_Fk@cAa{@myAi@{@{AqCcAiBd@{@^q@lMcUd@y@d@}@~KqSl@iAXk@vAmCvAgCR[Xg@|LkTdByCfM_Up@mAV_@fAgBxBmDLSLUfMwUbAkBv@yAnKkRd@y@fC_EnBgD^m@lKgRlAmBj@_AzKaSn@uAx@kCf@yA|@kBt@gB|GaMxAuArAuA`AcBp@iA~LsSb@cAzAsEjAaDb@oA`NaW|M{Tn@iApBiDtBuD`@q@fM_UrEoIdGsLd@}@dCiEr@mA|@{A^q@b\\yk@p@kAj@gAtAeCz@_Bl@cAh@eA~GmKrD_Df@w@Pa@~D}Gf@_AvRo^`JwOrLqSzFmKlLoWfIkU|BkHzEeP`EqOlB}JnDuQfFc_@jCgXnBmY~@sYz@u_@v@k^\\mSEwVa@sY{@mh@iAgs@uA{n@i@eY?QAWd@_EnABtA@lb@\\jCFv@@|BA`m@Zza@bA"
+      }
+    ],
+    "summary": {
+      "has_time_restrictions": false,
+      "has_toll": false,
+      "has_highway": false,
+      "has_ferry": false,
+      "min_lat": 49.275487,
+      "min_lon": -123.121131,
+      "max_lat": 49.284893,
+      "max_lon": -123.099927,
+      "time": 451.29,
+      "length": 2.189,
+      "cost": 731.769
+    },
+    "status_message": "Found route between points",
+    "status": 0,
+    "units": "kilometers",
+    "language": "en-US"
+  },
+  "alternates": [
+    {
+      "trip": {
+        "locations": [
+          {
+            "type": "break",
+            "lat": 49.2827,
+            "lon": -123.1207,
+            "side_of_street": "left",
+            "original_index": 0
+          },
+          {
+            "type": "break",
+            "lat": 49.2755,
+            "lon": -123.1005,
+            "side_of_street": "right",
+            "original_index": 1
+          }
+        ],
+        "legs": [
+          {
+            "maneuvers": [
+              {
+                "type": 3,
+                "instruction": "Bike southwest on Hornby Street.",
+                "verbal_succinct_transition_instruction": "Bike southwest. Then Turn left onto Robson Street.",
+                "verbal_pre_transition_instruction": "Bike southwest on Hornby Street. Then Turn left onto Robson Street.",
+                "verbal_post_transition_instruction": "Continue for 60 meters.",
+                "street_names": ["Hornby Street"],
+                "bearing_after": 224,
+                "time": 12.466,
+                "length": 0.059,
+                "cost": 15.619,
+                "begin_shape_index": 0,
+                "end_shape_index": 6,
+                "verbal_multi_cue": true,
+                "travel_mode": "bicycle",
+                "travel_type": "hybrid"
+              },
+              {
+                "type": 15,
+                "instruction": "Turn left onto Robson Street.",
+                "verbal_transition_alert_instruction": "Turn left onto Robson Street.",
+                "verbal_succinct_transition_instruction": "Turn left.",
+                "verbal_pre_transition_instruction": "Turn left onto Robson Street.",
+                "verbal_post_transition_instruction": "Continue for 800 meters.",
+                "street_names": ["Robson Street"],
+                "bearing_before": 224,
+                "bearing_after": 128,
+                "time": 160.038,
+                "length": 0.794,
+                "cost": 364.074,
+                "begin_shape_index": 6,
+                "end_shape_index": 57,
+                "travel_mode": "bicycle",
+                "travel_type": "hybrid"
+              },
+              {
+                "type": 9,
+                "instruction": "Bear right onto the cycleway.",
+                "verbal_transition_alert_instruction": "Bear right onto the cycleway.",
+                "verbal_succinct_transition_instruction": "Bear right. Then Turn left onto the cycleway.",
+                "verbal_pre_transition_instruction": "Bear right onto the cycleway. Then Turn left onto the cycleway.",
+                "verbal_post_transition_instruction": "Continue for less than 10 meters.",
+                "bearing_before": 135,
+                "bearing_after": 177,
+                "time": 3.3,
+                "length": 0.009,
+                "cost": 11.211,
+                "begin_shape_index": 57,
+                "end_shape_index": 60,
+                "verbal_multi_cue": true,
+                "travel_mode": "bicycle",
+                "travel_type": "hybrid"
+              },
+              {
+                "type": 15,
+                "instruction": "Turn left onto the cycleway.",
+                "verbal_transition_alert_instruction": "Turn left onto the cycleway.",
+                "verbal_succinct_transition_instruction": "Turn left.",
+                "verbal_pre_transition_instruction": "Turn left onto the cycleway.",
+                "verbal_post_transition_instruction": "Continue for 400 meters.",
+                "bearing_before": 162,
+                "bearing_after": 44,
+                "time": 92.074,
+                "length": 0.365,
+                "cost": 133.703,
+                "begin_shape_index": 60,
+                "end_shape_index": 77,
+                "travel_mode": "bicycle",
+                "travel_type": "hybrid"
+              },
+              {
+                "type": 10,
+                "instruction": "Turn right onto Dunsmuir Street.",
+                "verbal_transition_alert_instruction": "Turn right onto Dunsmuir Street.",
+                "verbal_succinct_transition_instruction": "Turn right.",
+                "verbal_pre_transition_instruction": "Turn right onto Dunsmuir Street.",
+                "verbal_post_transition_instruction": "Continue for 800 meters.",
+                "street_names": ["Dunsmuir Street"],
+                "bearing_before": 44,
+                "bearing_after": 136,
+                "time": 146.959,
+                "length": 0.847,
+                "cost": 192.836,
+                "begin_shape_index": 77,
+                "end_shape_index": 109,
+                "travel_mode": "bicycle",
+                "travel_type": "hybrid"
+              },
+              {
+                "type": 8,
+                "instruction": "Continue on the cycleway.",
+                "verbal_transition_alert_instruction": "Continue on the cycleway.",
+                "verbal_pre_transition_instruction": "Continue on the cycleway. Then Continue on Union Street.",
+                "verbal_post_transition_instruction": "Continue for less than 10 meters.",
+                "bearing_before": 86,
+                "bearing_after": 86,
+                "time": 0.399,
+                "length": 0.002,
+                "cost": 5.494,
+                "begin_shape_index": 109,
+                "end_shape_index": 111,
+                "verbal_multi_cue": true,
+                "travel_mode": "bicycle",
+                "travel_type": "hybrid"
+              },
+              {
+                "type": 8,
+                "instruction": "Continue on Union Street.",
+                "verbal_transition_alert_instruction": "Continue on Union Street.",
+                "verbal_pre_transition_instruction": "Continue on Union Street. Then Turn right onto Main Street.",
+                "verbal_post_transition_instruction": "Continue for less than 10 meters.",
+                "street_names": ["Union Street"],
+                "bearing_before": 86,
+                "bearing_after": 107,
+                "time": 1.399,
+                "length": 0.007,
+                "cost": 6.718,
+                "begin_shape_index": 111,
+                "end_shape_index": 112,
+                "verbal_multi_cue": true,
+                "travel_mode": "bicycle",
+                "travel_type": "hybrid"
+              },
+              {
+                "type": 10,
+                "instruction": "Turn right onto Main Street.",
+                "verbal_transition_alert_instruction": "Turn right onto Main Street.",
+                "verbal_succinct_transition_instruction": "Turn right.",
+                "verbal_pre_transition_instruction": "Turn right onto Main Street.",
+                "verbal_post_transition_instruction": "Continue for 200 meters.",
+                "street_names": ["Main Street"],
+                "bearing_before": 107,
+                "bearing_after": 182,
+                "time": 50.724,
+                "length": 0.234,
+                "cost": 163.731,
+                "begin_shape_index": 112,
+                "end_shape_index": 120,
+                "travel_mode": "bicycle",
+                "travel_type": "hybrid"
+              },
+              {
+                "type": 5,
+                "instruction": "Your destination is on the right.",
+                "verbal_transition_alert_instruction": "Your destination will be on the right.",
+                "verbal_pre_transition_instruction": "Your destination is on the right.",
+                "bearing_before": 182,
+                "time": 0.0,
+                "length": 0.0,
+                "cost": 0.0,
+                "begin_shape_index": 120,
+                "end_shape_index": 120,
+                "travel_mode": "bicycle",
+                "travel_type": "hybrid"
+              }
+            ],
+            "summary": {
+              "has_time_restrictions": false,
+              "has_toll": false,
+              "has_highway": false,
+              "has_ferry": false,
+              "min_lat": 49.275487,
+              "min_lon": -123.121747,
+              "max_lat": 49.282975,
+              "max_lon": -123.099927,
+              "time": 467.363,
+              "length": 2.318,
+              "cost": 893.391
+            },
+            "shape": "_y~~|Av}uyiFr@jAfAjBPxAXzBzLtT|AhCn@}AvGaLhGiKxKcRlBaDdByCjBcDh@_AdCiE`JoOlNmVx@yAnBgDjBiDv@sAdNiVfNaVd@w@bCgEzAqCTa@hNeWvMcVb@u@lA}BhB{Cv@uAn@mAjMaUjN{VVc@lBiDdBaD`@s@`NoVlNkW^q@pBqDtAgCd@w@`MmT`O{Wl@eAvBaEjB}Ch@_AjMwT~LaUhAsBh@eAtAaChBRZi@H[iB}Cu@sAk@{@qAq@oUea@cJuOgWsc@o@eAwDyGcCgEaWac@w@uAeAgBu_@}p@c@w@kB_DoBcDl@cAh@eA~GmKrD_Df@w@Pa@~D}Gf@_AvRo^`JwOrLqSzFmKlLoWfIkU|BkHzEeP`EqOlB}JnDuQfFc_@jCgXnBmY~@sYz@u_@v@k^\\mSEwVa@sY{@mh@iAgs@uA{n@i@eY?QAWd@_EnABtA@lb@\\jCFv@@|BA`m@Zza@bA"
+          }
+        ],
+        "summary": {
+          "has_time_restrictions": false,
+          "has_toll": false,
+          "has_highway": false,
+          "has_ferry": false,
+          "min_lat": 49.275487,
+          "min_lon": -123.121747,
+          "max_lat": 49.282975,
+          "max_lon": -123.099927,
+          "time": 467.363,
+          "length": 2.318,
+          "cost": 893.391
+        },
+        "status_message": "Found route between points",
+        "status": 0,
+        "units": "kilometers",
+        "language": "en-US"
+      }
+    }
+  ]
+}

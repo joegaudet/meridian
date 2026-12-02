@@ -1,0 +1,25 @@
+{
+  "results": [
+    {
+      "placeId": "2da082218b6f7538e52250999c8f8ef1",
+      "location": {
+        "x": -117.194769,
+        "y": 34.057289
+      },
+      "categories": [
+        {
+          "categoryId": "63be6904847c3692a84b9b90",
+          "label": "Technology Business"
+        }
+      ],
+      "name": "Esri International",
+      "icon": {
+        "url": "https://static.arcgis.com/icons/places/Default_Shop_or_Service_15.svg"
+      }
+    }
+  ],
+  "pagination": {
+    "previousUrl": "https://places-api.arcgis.com/arcgis/rest/services/places-service/v1/places/near-point?x=-117.194769&y=34.057289&radius=50.0&offset=0&pageSize=10",
+    "nextUrl": "https://places-api.arcgis.com/arcgis/rest/services/places-service/v1/places/near-point?x=-117.194769&y=34.057289&radius=50.0&offset=20&pageSize=10"
+  }
+}
