@@ -1,0 +1,9 @@
+Meridian
+Copyright (c) 2026 Joe Gaudet. MIT licensed; see LICENSE.md.
+
+Meridian is a port of the component API of @vis.gl/react-maplibre (vis.gl contributors, MIT) to
+Ember. It copies the names and the behaviour of that API, and no code.
+
+Meridian renders maps with MapLibre GL JS (BSD-3-Clause), which the application installs.
+Each provider adapter calls the public HTTP API of its provider. Meridian depends on no provider
+SDK. The terms of each provider apply to the data that its API returns.
