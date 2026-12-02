@@ -335,6 +335,73 @@ meridian.supports('routing.isochrone') // true</code></pre>
           </article>
         </div>
 
+        <h3 id="live-examples">Live examples</h3>
+        <p>
+          Each example is a Meridian component in the guide. It calls a public server from your
+          browser, so an answer can be slow.
+        </p>
+        <div class="examples">
+          <figure>
+            <h4>Place search</h4>
+            <p>Type a name, then select a place. The map moves to it.</p>
+            <iframe
+              src="guide/#/embed/place-search"
+              title="Live example: place search"
+              loading="lazy"
+              height="460"
+            ></iframe>
+            <figcaption>
+              Photon answers: live, no key.
+              <a href="guide/#/ui/place-autocomplete">The place autocomplete in the guide</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <h4>Directions</h4>
+            <p>A route between two places, with its distance, its time and its steps.</p>
+            <iframe
+              src="guide/#/embed/directions"
+              title="Live example: directions"
+              loading="lazy"
+              height="460"
+            ></iframe>
+            <figcaption>
+              The Valhalla demo server answers: live, no key.
+              <a href="guide/#/ui/directions">The directions components in the guide</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <h4>Reverse geocode</h4>
+            <p>Click the map to see the address of that point.</p>
+            <iframe
+              src="guide/#/embed/reverse-geocode"
+              title="Live example: reverse geocode"
+              loading="lazy"
+              height="460"
+            ></iframe>
+            <figcaption>
+              Photon answers: live, no key.
+              <a href="guide/#/providers/geocoding">Geocoding in the guide</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <h4>Isochrone</h4>
+            <p>
+              The area that you can reach on foot in 5, 10 and 15 minutes. Click the map to move the
+              point.
+            </p>
+            <iframe
+              src="guide/#/embed/isochrone"
+              title="Live example: isochrone"
+              loading="lazy"
+              height="460"
+            ></iframe>
+            <figcaption>
+              The Valhalla demo server answers: live, no key.
+              <a href="guide/#/providers/routing">Routing in the guide</a>
+            </figcaption>
+          </figure>
+        </div>
+
         <h3>Eleven adapters</h3>
         <p>
           Each adapter is one package. It calls the REST API of the provider with

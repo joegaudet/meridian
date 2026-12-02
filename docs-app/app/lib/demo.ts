@@ -1,4 +1,4 @@
-import type { StyleSpecification } from 'maplibre-gl'
+import type { Map as MapLibreMap, StyleSpecification } from 'maplibre-gl'
 import config from 'docs-app/config/environment'
 
 /** `true` in the test suite. No test calls the network. */
@@ -41,3 +41,9 @@ export function recordedFetch(routes: { match: string; body: unknown }[]): typeo
 
 /** The default style of the examples: OpenFreeMap Liberty, or the empty style in the test suite. */
 export const MAP_STYLE = demoStyle()
+
+/** The map that loaded last. The test suite fires map events on it, for example a click. */
+export const loaded: { map?: MapLibreMap } = {}
+
+/** An `@onLoad` handler that records the map in `loaded`. */
+export const recordMap = (map: MapLibreMap) => (loaded.map = map)

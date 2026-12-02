@@ -47,3 +47,18 @@ The plan had spikes S1 to S8 and five open questions with defaults. The build an
   Routes and Geolocation APIs with a map that is not a Google map. The Google adapter README
   says this on its first line.
 - CI tests Ember 7.3, 6.12 and 5.12. All 52 Ember tests pass on 5.12.
+
+## Addendum (2026-12-02): stories and live examples on the marketing page
+
+- **Jig stories.** Each component and each adapter has a story in `test-app/stories/`. The
+  workshop uses live open providers; the test run uses recorded responses and blocks the live
+  servers. Pages publishes the workshop at `/meridian/stories/`, and the Jig site links to it.
+- **Jig needs Ember 6.12.** `@jig-ts/ember` 0.2.0 imports `renderComponent` from
+  `@ember/renderer`, which Ember 5.12 does not have. So the stories are outside `test-app/app/`
+  (Embroider bundles every file there), and `pnpm test:stories` is a separate build of the same
+  test page (`MERIDIAN_STORY_TESTS=1` selects `tests/suite-stories.ts`). CI runs it on Ember 7.3
+  and 6.12. The `ember` job still tests Meridian on 7.3, 6.12 and 5.12.
+- **Live examples on the marketing page.** Place search, directions, reverse geocoding and
+  isochrones are real Meridian components in the guide app, at `guide/#/embed/<name>`. The
+  marketing page shows them in iframes. They call Photon and the Valhalla demo server; the
+  guide tests use recorded responses.

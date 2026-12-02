@@ -10,3 +10,5 @@ test-app/tmp/
 docs-app/tmp/
 docs-app/dist/
 docs/site/guide/
+docs/site/stories/
+test-app/dist-jig/

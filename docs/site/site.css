@@ -680,3 +680,51 @@ pre .token.comment {
   background: var(--pico-card-sectioning-background-color);
   border-radius: 0 8px 8px 0;
 }
+
+/* The live examples: each one is a page of the guide in a frame. One column on a phone. */
+.examples {
+  display: grid;
+  gap: var(--space-gap);
+}
+
+@media (min-width: 992px) {
+  .examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.examples figure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+.examples h4 {
+  margin-bottom: 0.25rem;
+}
+
+/* The texts have the same space, so the frames of a row start on one line. */
+.examples figure > p {
+  flex: 1;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--pico-muted-color);
+}
+
+/* A fixed height, so the page does not move when the example loads. */
+.examples iframe {
+  display: block;
+  width: 100%;
+  height: 460px;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: 12px;
+  background: var(--pico-card-background-color);
+}
+
+.examples figcaption {
+  margin-top: 0.5rem;
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--pico-muted-color);
+}

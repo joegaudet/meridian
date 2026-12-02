@@ -15,6 +15,7 @@ Run the gate; do not assume it. Use Node 24: prefix each command with
 - `pnpm test` (Vitest: the plain TypeScript packages)
 - `pnpm test:scripts`
 - `pnpm test:ember` (the Ember packages, in `test-app`, in headless Chrome with WebGL)
+- `pnpm test:stories` (each Jig story in `test-app/stories/` as a test; needs Ember 6.12+)
 - `pnpm test:guide` (each guide page and example, in `docs-app`)
 
 ## Rules
@@ -25,7 +26,10 @@ Run the gate; do not assume it. Use Node 24: prefix each command with
 - A provider adapter calls the provider REST API with `fetch`. It does not use a provider SDK.
 - An adapter passes the shared suite in `packages/conformance`.
 - Coordinates in results are always `{ lat, lng }`. Arguments accept every `LngLatLike` form.
-- A package ships whole: its tests, its guide page with a live example, and a changeset.
+- A package ships whole: its tests, its guide page with a live example, a Jig story, and a
+  changeset.
+- A story uses `test-app/stories/support/demo.ts` for its map style and provider data: live in
+  the workshop, recorded in the test run.
 - Write all prose in ASD-STE100 Simplified Technical English.
 
 ## Provider APIs

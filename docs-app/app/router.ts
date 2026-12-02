@@ -7,5 +7,8 @@ export default class Router extends EmberRouter {
 }
 
 Router.map(function () {
+  // One example with no guide header, for an `<iframe>`. It comes before `page`, which has the
+  // same shape of URL.
+  this.route('embed', { path: '/embed/:name' })
   this.route('page', { path: '/:section/:page' })
 })

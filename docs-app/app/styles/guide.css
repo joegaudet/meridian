@@ -260,3 +260,95 @@ a {
     padding: 1rem;
   }
 }
+
+/* MapLibre draws its popups and its attribution on a light surface in the two schemes. */
+.maplibregl-popup-content,
+.maplibregl-ctrl-attrib {
+  color: #1f2933;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* An embed: one example, edge to edge, for an <iframe>. The frame gives the height. */
+.embed {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-size: 0.9rem;
+}
+
+.embed__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background: var(--guide-surface);
+  border-bottom: 1px solid var(--guide-border);
+}
+
+.embed__map {
+  flex: 1;
+  min-height: 0;
+}
+
+/* A list beside the map. In a narrow frame, the list is below the map. */
+.embed__body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  min-height: 0;
+}
+
+.embed__side {
+  padding: 0.25rem 0.75rem;
+  overflow: auto;
+  border-right: 1px solid var(--guide-border);
+}
+
+.embed__legend {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The swatches have the colors of the areas on the light map. */
+.embed__legend li::before {
+  content: '';
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.3rem;
+  vertical-align: -0.1rem;
+  border: 1px solid #1d4ed8;
+  background: #a5bdf1;
+}
+
+.embed__legend li:nth-child(2)::before {
+  background: #c5d4f4;
+}
+
+.embed__legend li:nth-child(3)::before {
+  background: #e1e9f8;
+}
+
+@media (max-width: 34rem) {
+  .embed__body {
+    grid-template: minmax(0, 3fr) minmax(0, 2fr) / minmax(0, 1fr);
+  }
+
+  .embed__side {
+    order: 1;
+    border-top: 1px solid var(--guide-border);
+    border-right: 0;
+  }
+}

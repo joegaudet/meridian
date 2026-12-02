@@ -33,7 +33,9 @@
 
     <script type="module">
       import { start } from './test-helper'
-      import.meta.glob('./**/*.{js,ts,gjs,gts}', { eager: true })
+      // `./suite` is tests/suite.ts, or tests/suite-stories.ts when MERIDIAN_STORY_TESTS=1
+      // (see vite.config.mjs).
+      import './suite'
       start()
     </script>
 
