@@ -64,12 +64,23 @@ export function createHttp(config: HttpConfig): Http {
     }
     const text = await response.text()
     let body: unknown = text
+    let json = true
     try {
       body = text === '' ? null : JSON.parse(text)
     } catch {
       // Not JSON: keep the text.
+      json = false
     }
     if (!response.ok) throw new ProviderError(provider, response.status, body)
+    // Each provider API gives JSON. Another body is usually the HTML page of a wrong proxy URL.
+    if (!json) {
+      throw new ProviderError(
+        provider,
+        response.status,
+        body,
+        `${provider} responded with a body that is not JSON`,
+      )
+    }
     return body as T
   }
 

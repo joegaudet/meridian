@@ -114,7 +114,7 @@ export default class DeliveryTracker extends Component {
       </span>
       <button type="button" {{on "click" this.restart}}>Start again</button>
     </div>
-    <div style="display: grid; grid-template-columns: minmax(0, 1fr) 17rem">
+    <div class="split" style="--split: minmax(0, 1fr) 17rem">
       <MeridianMap
         @mapStyle={{MAP_STYLE}}
         @initialViewState={{hash lng=-123.111 lat=49.279 zoom=13.5}}

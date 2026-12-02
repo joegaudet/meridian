@@ -109,3 +109,18 @@ describe('createHttp errors', () => {
     expect(String(error.cause ?? '')).not.toContain('SECRET')
   })
 })
+
+describe('createHttp with a body that is not JSON', () => {
+  it('throws ProviderError for a 2xx response, for example the HTML page of a wrong proxy', async () => {
+    const { fetch } = fakeFetch(200, '<!doctype html><title>App</title>')
+    const http = createHttp({
+      provider: 'demo',
+      defaultBaseUrl: 'https://x.test',
+      options: { fetch },
+    })
+    const error = (await http.get('/a').catch((e: unknown) => e)) as ProviderError
+    expect(error).toBeInstanceOf(ProviderError)
+    expect(error.status).toBe(200)
+    expect(error.message).toMatch(/not JSON/)
+  })
+})

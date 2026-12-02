@@ -128,7 +128,7 @@ export default class StoreLocator extends Component {
       />
       <span role="status">{{if this.origin "Sorted by distance." "All stores."}}</span>
     </div>
-    <div style="display: grid; grid-template-columns: 16rem minmax(0, 1fr)">
+    <div class="split" style="--split: 16rem minmax(0, 1fr)">
       <ul style="max-height: 26rem; overflow: auto; margin: 0; padding: 0.5rem; list-style: none">
         {{#each this.rows key="store" as |row|}}
           <li id="store-{{row.store.id}}" style="margin-bottom: 0.4rem">

@@ -236,7 +236,17 @@ a {
   border-bottom: 1px solid var(--guide-border);
 }
 
+/* Two columns for an example with a list and a map. `--split` gives the columns. */
+.split {
+  display: grid;
+  grid-template-columns: var(--split, minmax(0, 1fr) minmax(0, 1fr));
+}
+
 @media (max-width: 48rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .guide {
     grid-template: 'header' auto 'main' 1fr 'nav' auto / minmax(0, 1fr);
   }

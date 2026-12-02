@@ -146,7 +146,7 @@ export default class RealEstateSearch extends Component {
       </label>
       <span role="status">{{money this.maxPrice}}: {{this.listings.length}} listings</span>
     </div>
-    <div style="display: grid; grid-template-columns: 17rem minmax(0, 1fr)">
+    <div class="split" style="--split: 17rem minmax(0, 1fr)">
       <ul style="max-height: 26rem; overflow: auto; margin: 0; padding: 0.5rem; list-style: none">
         {{#each this.listings key="id" as |listing|}}
           <li style="margin-bottom: 0.4rem">
