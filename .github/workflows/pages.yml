@@ -12,7 +12,7 @@ on:
     paths:
       - 'docs/site/**'
       - 'docs-app/**'
-      - 'test-app/stories/**'
+      - 'test-app/tests/stories/**'
       - 'test-app/jig/**'
       - 'packages/*/src/**'
       - '.github/workflows/pages.yml'

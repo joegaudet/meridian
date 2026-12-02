@@ -1,0 +1,75 @@
+import { ComponentHarness, Harness, role } from '@harnessed-ts/core'
+import type { EnvConfig, Selector } from '@harnessed-ts/core'
+import { withName } from './named'
+import { MarkerHarness } from './marker.harness'
+import { PopupHarness } from './popup.harness'
+import {
+  FullscreenControlHarness,
+  GeolocateControlHarness,
+  GlobeControlHarness,
+  LogoControlHarness,
+  NavigationControlHarness,
+  TerrainControlHarness,
+} from './controls.harness'
+import { GeocoderControlHarness } from './place-autocomplete.harness'
+
+/**
+ * A `<MeridianMap>`: its canvas is a `region` named "Map". The markers, popups and controls are
+ * next to the canvas, so this harness gives them in its own parent scope: to tell two maps
+ * apart, give a `parentScope` that holds one map (for example a `testId` on `<MeridianMap>`).
+ *
+ * Sources, layers and the camera are pixels in the canvas. Read them through the map instance
+ * (`@onLoad`) in a test.
+ */
+@Harness({ host: role('region', { name: 'Map' }) })
+export class MapHarness extends ComponentHarness {
+  /** The map with another canvas name, for a map with a `locale`. */
+  static named(env: EnvConfig, name: string | RegExp, parentScope: readonly Selector[] = []) {
+    return withName(MapHarness, 'region', env, name, parentScope)
+  }
+
+  /** `true` when the map canvas is on the screen. */
+  async isShown(): Promise<boolean> {
+    return (await this.self.count()) > 0
+  }
+
+  #beside<T>(Harness: new (env: EnvConfig, parentScope?: readonly Selector[]) => T): T {
+    return new Harness(this._env, this._parentScope)
+  }
+
+  markers(): MarkerHarness {
+    return this.#beside(MarkerHarness)
+  }
+
+  popups(): PopupHarness {
+    return this.#beside(PopupHarness)
+  }
+
+  navigation(): NavigationControlHarness {
+    return this.#beside(NavigationControlHarness)
+  }
+
+  geolocate(): GeolocateControlHarness {
+    return this.#beside(GeolocateControlHarness)
+  }
+
+  fullscreen(): FullscreenControlHarness {
+    return this.#beside(FullscreenControlHarness)
+  }
+
+  globe(): GlobeControlHarness {
+    return this.#beside(GlobeControlHarness)
+  }
+
+  terrain(): TerrainControlHarness {
+    return this.#beside(TerrainControlHarness)
+  }
+
+  logo(): LogoControlHarness {
+    return this.#beside(LogoControlHarness)
+  }
+
+  geocoder(): GeocoderControlHarness {
+    return this.#beside(GeocoderControlHarness)
+  }
+}

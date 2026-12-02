@@ -50,7 +50,7 @@ The plan had spikes S1 to S8 and five open questions with defaults. The build an
 
 ## Addendum (2026-12-02): stories and live examples on the marketing page
 
-- **Jig stories.** Each component and each adapter has a story in `test-app/stories/`. The
+- **Jig stories.** Each component and each adapter has a story in `test-app/tests/stories/`. The
   workshop uses live open providers; the test run uses recorded responses and blocks the live
   servers. Pages publishes the workshop at `/meridian/stories/`, and the Jig site links to it.
 - **Jig needs Ember 6.12.** `@jig-ts/ember` 0.2.0 imports `renderComponent` from

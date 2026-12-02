@@ -1,5 +1,7 @@
 import { module, test } from 'qunit'
-import { click, fillIn, render, triggerKeyEvent } from '@ember/test-helpers'
+import { render } from '@ember/test-helpers'
+import { ember } from '@harnessed-ts/ember'
+import { PlaceAutocompleteHarness } from '@meridian-ts/test-support'
 import { a11yAudit } from 'ember-a11y-testing/test-support'
 import type { Place } from '@meridian-ts/core'
 import { PlaceAutocomplete } from '@meridian-ts/ember'
@@ -24,14 +26,19 @@ module('Integration | PlaceAutocomplete', function (hooks) {
         />
       </template>,
     )
+    const search = new PlaceAutocompleteHarness(ember())
     assert.dom('input[role="combobox"]').hasAttribute('aria-expanded', 'false')
     assert.dom('input').hasAttribute('aria-autocomplete', 'list')
     assert.dom('input').hasAttribute('placeholder', 'Find')
     assert.dom('[role="listbox"]').doesNotExist()
 
-    await fillIn('input', 'stan')
+    await search.type('stan')
     assert.dom('input').hasAttribute('aria-expanded', 'true')
     assert.dom('[role="listbox"] [role="option"]').exists({ count: 2 })
+    assert.deepEqual(await search.options(), [
+      'Stanley Park, Testland',
+      'Stanley Cup Bar, Testland',
+    ])
     assert.dom('[role="option"]:first-child').hasText('Stanley Park, Testland')
     const listId = document.querySelector('[role="listbox"]')!.id
     assert.dom('input').hasAttribute('aria-controls', listId)
@@ -55,7 +62,8 @@ module('Integration | PlaceAutocomplete', function (hooks) {
         />
       </template>,
     )
-    await fillIn('input', 'st')
+    const search = new PlaceAutocompleteHarness(ember())
+    await search.type('st')
     assert.strictEqual(calls.length, 0)
     assert.dom('[role="listbox"]').doesNotExist()
   })
@@ -69,23 +77,24 @@ module('Integration | PlaceAutocomplete', function (hooks) {
         <PlaceAutocomplete @provider={{provider}} @onSelect={{onSelect}} @debounce={{0}} />
       </template>,
     )
-    await fillIn('input', 'stan')
-    await triggerKeyEvent('input', 'keydown', 'ArrowDown')
+    const search = new PlaceAutocompleteHarness(ember())
+    await search.type('stan')
+    await search.press('ArrowDown')
     const first = document.querySelector('[role="option"]')!
     assert.dom('input').hasAttribute('aria-activedescendant', first.id)
     assert.dom(first).hasAttribute('aria-selected', 'true')
-    await triggerKeyEvent('input', 'keydown', 'ArrowDown')
-    await triggerKeyEvent('input', 'keydown', 'ArrowDown')
+    await search.press('ArrowDown')
+    await search.press('ArrowDown')
     assert.dom('[role="option"]:first-child').hasAttribute('aria-selected', 'true', 'it wraps')
-    await triggerKeyEvent('input', 'keydown', 'ArrowUp')
+    await search.press('ArrowUp')
     assert.dom('[role="option"]:last-child').hasAttribute('aria-selected', 'true')
-    await triggerKeyEvent('input', 'keydown', 'Enter')
+    await search.press('Enter')
 
     assert.deepEqual(
       selected.map(p => p.name),
       ['Stanley Cup Bar'],
     )
-    assert.dom('input').hasValue('Stanley Cup Bar, Testland')
+    assert.strictEqual(await search.value(), 'Stanley Cup Bar, Testland')
     assert.dom('[role="listbox"]').doesNotExist()
     assert.dom('input').hasAttribute('aria-expanded', 'false')
   })
@@ -99,11 +108,12 @@ module('Integration | PlaceAutocomplete', function (hooks) {
         <PlaceAutocomplete @provider={{provider}} @onSelect={{onSelect}} @debounce={{0}} />
       </template>,
     )
-    await fillIn('input', 'stan')
-    await triggerKeyEvent('input', 'keydown', 'Escape')
+    const search = new PlaceAutocompleteHarness(ember())
+    await search.type('stan')
+    await search.press('Escape')
     assert.dom('[role="listbox"]').doesNotExist()
-    await fillIn('input', 'stanl')
-    await click('[role="option"]:first-child')
+    await search.type('stanl')
+    await search.select(/Stanley Park/)
     assert.strictEqual(selected[0]?.name, 'Stanley Park')
   })
 
@@ -119,12 +129,15 @@ module('Integration | PlaceAutocomplete', function (hooks) {
         </PlaceAutocomplete>
       </template>,
     )
-    await fillIn('input', 'stan')
+    const search = new PlaceAutocompleteHarness(ember())
+    await search.type('stan')
     assert.dom('[role="option"] [data-test-custom]').exists({ count: 2 })
-    await fillIn('input', 'zzz')
+    await search.type('zzz')
     assert.dom('[data-test-empty]').hasText('Nothing')
-    await fillIn('input', 'fail')
+    assert.strictEqual(await search.emptyText(), 'Nothing')
+    await search.type('fail')
     assert.dom('[data-test-error]').hasText('provider failed')
+    assert.strictEqual(await search.error(), 'provider failed')
   })
 
   test('@search replaces the provider', async function (assert) {
@@ -135,7 +148,8 @@ module('Integration | PlaceAutocomplete', function (hooks) {
         <PlaceAutocomplete @search={{search}} @onSelect={{onSelect}} @debounce={{0}} />
       </template>,
     )
-    await fillIn('input', 'abc')
-    assert.dom('[role="option"]').hasText('Result for abc, Testland')
+    const box = new PlaceAutocompleteHarness(ember())
+    await box.type('abc')
+    assert.deepEqual(await box.options(), ['Result for abc, Testland'])
   })
 })

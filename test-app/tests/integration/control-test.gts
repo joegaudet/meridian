@@ -4,6 +4,13 @@ import { tracked } from '@glimmer/tracking'
 import { on } from '@ember/modifier'
 import { hash } from '@ember/helper'
 import type { ControlPosition, IControl } from 'maplibre-gl'
+import { ember } from '@harnessed-ts/ember'
+import {
+  FullscreenControlHarness,
+  GeolocateControlHarness,
+  GlobeControlHarness,
+  NavigationControlHarness,
+} from '@meridian-ts/test-support'
 import { MeridianMap, type MapLib } from '@meridian-ts/ember'
 import { capture, EMPTY_STYLE, setupRenderingTest } from 'test-app/tests/helpers'
 
@@ -29,7 +36,13 @@ module('Integration | Controls', function (hooks) {
       </template>,
     )
     assert.dom('.maplibregl-ctrl-top-right .maplibregl-ctrl-zoom-in').exists()
-    assert.dom('.maplibregl-ctrl-compass').doesNotExist('@showCompass is an option')
+    assert.false(
+      await new NavigationControlHarness(ember()).hasCompass(),
+      '@showCompass is an option',
+    )
+    assert.false(await new GeolocateControlHarness(ember()).isAbsent())
+    assert.false(await new FullscreenControlHarness(ember()).isAbsent())
+    assert.false(await new GlobeControlHarness(ember()).isAbsent())
     assert.dom('.maplibregl-ctrl-top-left .maplibregl-ctrl-geolocate').exists()
     assert.dom('.maplibregl-ctrl-top-left .maplibregl-ctrl-fullscreen').exists()
     assert.dom('.maplibregl-ctrl-bottom-left .maplibregl-ctrl-scale').includesText('mi')
@@ -60,7 +73,7 @@ module('Integration | Controls', function (hooks) {
     assert.dom('.maplibregl-ctrl-top-right .maplibregl-ctrl-zoom-in').doesNotExist()
     state.show = false
     await settled()
-    assert.dom('.maplibregl-ctrl-zoom-in').doesNotExist()
+    assert.true(await new NavigationControlHarness(ember()).isAbsent())
   })
 
   test('the block of <map.Control> is a custom control', async function (assert) {

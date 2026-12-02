@@ -1,9 +1,15 @@
+import { createRequire } from 'node:module'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { babelCompatSupport, templateCompatSupport } from '@embroider/compat/babel'
 
+const require = createRequire(import.meta.url)
+
 export default {
   plugins: [
+    // Harness files (`*.harness.ts`) use standard decorators; the app uses legacy ones. This
+    // plugin compiles the harness files first, and leaves every other file to the plugins below.
+    require.resolve('@harnessed-ts/core/babel'),
     [
       '@babel/plugin-transform-typescript',
       {

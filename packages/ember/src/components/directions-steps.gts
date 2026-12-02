@@ -15,7 +15,7 @@ const steps = (route: Route): RouteStep[] => route.legs.flatMap(leg => leg.steps
 
 /** The turn-by-turn steps of a route, as an ordered list. */
 const DirectionsSteps: TOC<DirectionsStepsSignature> = <template>
-  <ol class="meridian-steps" ...attributes>
+  <ol class="meridian-steps" aria-label="Route steps" ...attributes>
     {{#each (steps @route) as |step index|}}
       <li class="meridian-steps__step" data-maneuver={{step.maneuver}}>
         {{#if (has-block)}}

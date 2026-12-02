@@ -36,6 +36,9 @@
     },
     {
       "path": "./packages/aws"
+    },
+    {
+      "path": "./packages/test-support"
     }
   ]
 }

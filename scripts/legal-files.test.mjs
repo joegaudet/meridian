@@ -20,7 +20,7 @@ const packages = readdirSync(join(ROOT, 'packages'))
   .filter(({ manifest }) => !manifest.private)
 
 test('there are published packages to check', () => {
-  assert.ok(packages.length >= 15, `found ${packages.length}`)
+  assert.ok(packages.length >= 16, `found ${packages.length}`)
 })
 
 for (const { dir, manifest } of packages) {

@@ -6,7 +6,6 @@
   "license": "MIT",
   "exports": {
     "./tests/*": "./tests/*",
-    "./stories/*": "./stories/*",
     "./*": "./app/*"
   },
   "scripts": {
@@ -42,7 +41,11 @@
     "@glimmer/tracking": "^1.1.2",
     "@glint/ember-tsc": "^1.14.2",
     "@glint/template": "^1.9.0",
+    "@harnessed-ts/core": "^0.10.0",
+    "@harnessed-ts/dom": "^0.10.0",
+    "@harnessed-ts/ember": "^0.10.0",
     "@jig-ts/ember": "^0.2.0",
+    "@jig-ts/harnessed": "^0.2.0",
     "@jig-ts/test": "^0.2.0",
     "@jig-ts/vite": "^0.2.0",
     "@loaders.gl/core": "^4.4.3",
@@ -63,8 +66,11 @@
     "@meridian-ts/pelias": "workspace:*",
     "@meridian-ts/photon": "workspace:*",
     "@meridian-ts/stadia": "workspace:*",
+    "@meridian-ts/test-support": "workspace:*",
     "@meridian-ts/valhalla": "workspace:*",
     "@rollup/plugin-babel": "^7.1.0",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/user-event": "^14.6.1",
     "@types/geojson": "^7946.0.16",
     "@types/qunit": "^2.19.14",
     "axe-core": "^4.14.0",
