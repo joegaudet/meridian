@@ -1,0 +1,38 @@
+import Component from '@glimmer/component'
+import { tracked } from '@glimmer/tracking'
+import { on } from '@ember/modifier'
+import { fn, hash } from '@ember/helper'
+import type { Map as MapLibreMap } from 'maplibre-gl'
+import { MeridianMap } from '@meridian-ts/ember'
+import { MAP_STYLE } from 'docs-app/lib/demo'
+
+export default class Instance extends Component {
+  @tracked count?: number
+
+  // `queryRenderedFeatures` and `flyTo` are MapLibre methods. Meridian has no component for them.
+  countFeatures = (map: MapLibreMap) => (this.count = map.queryRenderedFeatures().length)
+  rotate = (map: MapLibreMap) => map.flyTo({ bearing: map.getBearing() + 90, pitch: 45 })
+
+  <template>
+    <MeridianMap
+      @mapStyle={{MAP_STYLE}}
+      @initialViewState={{hash lng=-123.12 lat=49.28 zoom=13}}
+      as |map|
+    >
+      <map.Control @position="top-left">
+        <div class="maplibregl-ctrl-group">
+          <button
+            type="button"
+            style="width: auto; padding: 0 10px"
+            {{on "click" (fn this.rotate map.instance)}}
+          >Rotate</button>
+          <button
+            type="button"
+            style="width: auto; padding: 0 10px"
+            {{on "click" (fn this.countFeatures map.instance)}}
+          >Count the features{{#if this.count}}: {{this.count}}{{/if}}</button>
+        </div>
+      </map.Control>
+    </MeridianMap>
+  </template>
+}

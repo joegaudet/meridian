@@ -1,6 +1,7 @@
 # Meridian: plan
 
-Date: 2026-12-02. Status: draft plan, no code yet.
+Date: 2026-12-02. Status: built. [ADR 0012](./adr/0012-build-results.md) records what the build
+changed from this plan.
 
 Meridian is the Ember Workbench library for maps and locations. It gives three things:
 
@@ -16,35 +17,35 @@ The decisions come from 30 answers on 2026-12-02. The ADRs in [`adr/`](./adr/) g
 
 ## 1. Decisions (from the 30 answers)
 
-| #   | Topic            | Decision                                                                                                    |
-| --- | ---------------- | ----------------------------------------------------------------------------------------------------------- |
-| 1   | Source           | Port `@vis.gl/react-maplibre`. MapLibre only, no Mapbox GL engine.                                          |
-| 2   | Name             | **Meridian**. A survey name that refers to locations, not only to maps.                                     |
-| 3   | Ember target     | v2 addon, `.gts`, Vite and Embroider, Ember 5.12 and later.                                                 |
-| 4   | Repo             | New pnpm monorepo `~/dev/meridian` from the OSS template (changesets, `oss-release`).                       |
-| 5   | Parity           | Full parity in 1.0: map, source, layer, marker, popup, all controls, custom control, terrain.               |
-| 6   | API style        | Yielded components: `<MeridianMap as \|map\|>` yields `<map.Source>`, `<map.Marker>` and the others.        |
-| 7   | Escape hatch     | The block yields the `maplibregl.Map` instance, and `@onLoad` sends it. No service.                         |
-| 8   | View state       | Controlled (`@viewState` with `@onMove`) and uncontrolled (`@initialViewState`).                            |
-| 9   | Engine load      | `maplibre-gl` is a peer dependency. The addon loads it with a dynamic `import()`.                           |
-| 10  | Tile sources     | Tested examples for OpenFreeMap, PMTiles, MapTiler, Stadia, Martin, tileserver-gl, raster, WMS, WMTS.       |
-| 11  | Coordinates      | Structural types. All objects with `lat` and `lng` work, and `[lng, lat]` arrays. Millwork values fit.      |
-| 12  | Provider layer   | One TypeScript interface for each capability. `defineMeridian({...})` selects the adapters.                 |
-| 13  | Capabilities     | Geocoding, places, routing, and other services (elevation, time zone, static image, IP location).           |
-| 14  | Adapters         | Nominatim, Photon, Pelias, MapTiler, Stadia, Mapbox, Google, HERE, Esri, AWS. One package each.             |
-| 15  | Stages           | Milestones: open, then hosted, then commercial, then enterprise. One 1.0 with all of them.                  |
-| 16  | Adapter tests    | Contract tests on recorded fixtures. An optional job calls the live API when a key is in the environment.   |
-| 17  | UI               | Headless primitives, and also place autocomplete, geocoder control and directions.                          |
-| 18  | Styles           | No styles by default. An optional theme CSS file with custom properties.                                    |
-| 19  | API keys         | Each adapter accepts a public key or a `baseUrl` for the consumer's proxy. Meridian ships no proxy.         |
-| 20  | SSR              | Safe no-op: an empty container on the server. The provider layer works on the server (`fetch` only).        |
-| 21  | Extras           | Clusters, draw and edit, deck.gl overlay and H3 hexagon clusters. All in 1.0, as optional packages.         |
-| 22  | Hexagons         | deck.gl `H3HexagonLayer` through a declarative component.                                                   |
-| 23  | Examples         | The React example set, tile server recipes, provider recipes and full applications.                         |
-| 24  | Site             | `joegaudet.com/meridian/`, a bench card in `joegaudet.github.io`, the Workbench gems motif.                 |
-| 25  | Async API        | Plain async functions with `AbortSignal`. A thin reactive resource for templates, with debounce.            |
-| 26  | Plan output      | This file and the ADRs. No code and no commit before approval.                                              |
-| 27  | Autonomy         | After approval: all milestones with no check-ins, a commit at each gate pass, draft PRs. No merge, no publish. |
+| #   | Topic          | Decision                                                                                                       |
+| --- | -------------- | -------------------------------------------------------------------------------------------------------------- |
+| 1   | Source         | Port `@vis.gl/react-maplibre`. MapLibre only, no Mapbox GL engine.                                             |
+| 2   | Name           | **Meridian**. A survey name that refers to locations, not only to maps.                                        |
+| 3   | Ember target   | v2 addon, `.gts`, Vite and Embroider, Ember 5.12 and later.                                                    |
+| 4   | Repo           | New pnpm monorepo `~/dev/meridian` from the OSS template (changesets, `oss-release`).                          |
+| 5   | Parity         | Full parity in 1.0: map, source, layer, marker, popup, all controls, custom control, terrain.                  |
+| 6   | API style      | Yielded components: `<MeridianMap as \|map\|>` yields `<map.Source>`, `<map.Marker>` and the others.           |
+| 7   | Escape hatch   | The block yields the `maplibregl.Map` instance, and `@onLoad` sends it. No service.                            |
+| 8   | View state     | Controlled (`@viewState` with `@onMove`) and uncontrolled (`@initialViewState`).                               |
+| 9   | Engine load    | `maplibre-gl` is a peer dependency. The addon loads it with a dynamic `import()`.                              |
+| 10  | Tile sources   | Tested examples for OpenFreeMap, PMTiles, MapTiler, Stadia, Martin, tileserver-gl, raster, WMS, WMTS.          |
+| 11  | Coordinates    | Structural types. All objects with `lat` and `lng` work, and `[lng, lat]` arrays. Millwork values fit.         |
+| 12  | Provider layer | One TypeScript interface for each capability. `defineMeridian({...})` selects the adapters.                    |
+| 13  | Capabilities   | Geocoding, places, routing, and other services (elevation, time zone, static image, IP location).              |
+| 14  | Adapters       | Nominatim, Photon, Pelias, MapTiler, Stadia, Mapbox, Google, HERE, Esri, AWS. One package each.                |
+| 15  | Stages         | Milestones: open, then hosted, then commercial, then enterprise. One 1.0 with all of them.                     |
+| 16  | Adapter tests  | Contract tests on recorded fixtures. An optional job calls the live API when a key is in the environment.      |
+| 17  | UI             | Headless primitives, and also place autocomplete, geocoder control and directions.                             |
+| 18  | Styles         | No styles by default. An optional theme CSS file with custom properties.                                       |
+| 19  | API keys       | Each adapter accepts a public key or a `baseUrl` for the consumer's proxy. Meridian ships no proxy.            |
+| 20  | SSR            | Safe no-op: an empty container on the server. The provider layer works on the server (`fetch` only).           |
+| 21  | Extras         | Clusters, draw and edit, deck.gl overlay and H3 hexagon clusters. All in 1.0, as optional packages.            |
+| 22  | Hexagons       | deck.gl `H3HexagonLayer` through a declarative component.                                                      |
+| 23  | Examples       | The React example set, tile server recipes, provider recipes and full applications.                            |
+| 24  | Site           | `joegaudet.com/meridian/`, a bench card in `joegaudet.github.io`, the Workbench gems motif.                    |
+| 25  | Async API      | Plain async functions with `AbortSignal`. A thin reactive resource for templates, with debounce.               |
+| 26  | Plan output    | This file and the ADRs. No code and no commit before approval.                                                 |
+| 27  | Autonomy       | After approval: all milestones with no check-ins, a commit at each gate pass, draft PRs. No merge, no publish. |
 
 ---
 
@@ -63,23 +64,23 @@ The decisions come from 30 answers on 2026-12-02. The ADRs in [`adr/`](./adr/) g
 
 ### 3.1 Packages
 
-| Package                    | Contents                                                                       | Peers                     |
-| -------------------------- | ------------------------------------------------------------------------------ | ------------------------- |
-| `@meridian-ts/core`        | Coordinate types, capability interfaces, `defineMeridian`, errors. Plain TS.   | none                      |
-| `@meridian-ts/ember`       | Map components, controls, clusters, resources, UI components, `theme.css`.     | `ember-source`, `maplibre-gl` |
-| `@meridian-ts/draw`        | `<map.Draw>` on terra-draw.                                                    | `terra-draw`              |
-| `@meridian-ts/deck`        | `<map.Deck>` overlay, `<deck.Layer>`, `<deck.HexCluster>`.                     | `@deck.gl/*`, `h3-js`     |
-| `@meridian-ts/nominatim`   | Adapter.                                                                       | none                      |
-| `@meridian-ts/photon`      | Adapter.                                                                       | none                      |
-| `@meridian-ts/pelias`      | Adapter. The Stadia adapter uses it for geocoding.                             | none                      |
-| `@meridian-ts/maptiler`    | Adapter.                                                                       | none                      |
-| `@meridian-ts/stadia`      | Adapter.                                                                       | none                      |
-| `@meridian-ts/mapbox`      | Adapter.                                                                       | none                      |
-| `@meridian-ts/google`      | Adapter.                                                                       | none                      |
-| `@meridian-ts/here`        | Adapter.                                                                       | none                      |
-| `@meridian-ts/esri`        | Adapter.                                                                       | none                      |
-| `@meridian-ts/aws`         | Adapter.                                                                       | none                      |
-| `conformance` (private)    | The shared contract test suite for adapters.                                   | none                      |
+| Package                  | Contents                                                                     | Peers                         |
+| ------------------------ | ---------------------------------------------------------------------------- | ----------------------------- |
+| `@meridian-ts/core`      | Coordinate types, capability interfaces, `defineMeridian`, errors. Plain TS. | none                          |
+| `@meridian-ts/ember`     | Map components, controls, clusters, resources, UI components, `theme.css`.   | `ember-source`, `maplibre-gl` |
+| `@meridian-ts/draw`      | `<Draw @map>` on terra-draw.                                                 | `terra-draw`                  |
+| `@meridian-ts/deck`      | `<Deck @map>` overlay, `<deck.Layer>`, `<deck.HexCluster>`.                  | `@deck.gl/*`, `h3-js`         |
+| `@meridian-ts/nominatim` | Adapter.                                                                     | none                          |
+| `@meridian-ts/photon`    | Adapter.                                                                     | none                          |
+| `@meridian-ts/pelias`    | Adapter. The Stadia adapter uses it for geocoding.                           | none                          |
+| `@meridian-ts/maptiler`  | Adapter.                                                                     | none                          |
+| `@meridian-ts/stadia`    | Adapter.                                                                     | none                          |
+| `@meridian-ts/mapbox`    | Adapter.                                                                     | none                          |
+| `@meridian-ts/google`    | Adapter.                                                                     | none                          |
+| `@meridian-ts/here`      | Adapter.                                                                     | none                          |
+| `@meridian-ts/esri`      | Adapter.                                                                     | none                          |
+| `@meridian-ts/aws`       | Adapter.                                                                     | none                          |
+| `conformance` (private)  | The shared contract test suite for adapters.                                 | none                          |
 
 - Each adapter calls the provider REST API with `fetch`. It does not use the provider SDK. Thus
   the adapters stay small and they work on the server.
@@ -92,17 +93,17 @@ The decisions come from 30 answers on 2026-12-02. The ADRs in [`adr/`](./adr/) g
 The names agree with the React library. The root is `MeridianMap` because `Map` hides the
 JavaScript `Map` global in a `.gts` file.
 
-| React                                   | Meridian                                      |
-| --------------------------------------- | --------------------------------------------- |
-| `<Map>`                                 | `<MeridianMap as \|map\|>`                    |
-| `<Source>`                              | `<map.Source as \|source\|>`                  |
-| `<Layer>`                               | `<source.Layer>` and `<map.Layer @source=…>`  |
-| `<Marker>`                              | `<map.Marker>` (block content is the marker)  |
-| `<Popup>`                               | `<map.Popup>` (block content is the popup)    |
-| `<NavigationControl>` and other controls | `<map.NavigationControl>`, `GeolocateControl`, `FullscreenControl`, `ScaleControl`, `AttributionControl`, `TerrainControl`, `LogoControl` |
-| `useControl`                            | `<map.Control @create={{fn}} @position=… />`  |
-| `useMap`, `MapProvider`                 | `map.instance` in the block, and `@onLoad`    |
-| `terrain`, `sky`, `projection`, `light` props | The same arguments on `<MeridianMap>`   |
+| React                                         | Meridian                                                                                                                                  |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `<Map>`                                       | `<MeridianMap as \|map\|>`                                                                                                                |
+| `<Source>`                                    | `<map.Source as \|source\|>`                                                                                                              |
+| `<Layer>`                                     | `<source.Layer>` and `<map.Layer @source=…>`                                                                                              |
+| `<Marker>`                                    | `<map.Marker>` (block content is the marker)                                                                                              |
+| `<Popup>`                                     | `<map.Popup>` (block content is the popup)                                                                                                |
+| `<NavigationControl>` and other controls      | `<map.NavigationControl>`, `GeolocateControl`, `FullscreenControl`, `ScaleControl`, `AttributionControl`, `TerrainControl`, `LogoControl` |
+| `useControl`                                  | `<map.Control @create={{fn}} @position=… />`                                                                                              |
+| `useMap`, `MapProvider`                       | `map.instance` in the block, and `@onLoad`                                                                                                |
+| `terrain`, `sky`, `projection`, `light` props | The same arguments on `<MeridianMap>`                                                                                                     |
 
 ```gts
 <MeridianMap
@@ -178,15 +179,15 @@ const [place] = await meridian.geocoding.forward('1600 Pennsylvania Ave', { sign
 
 Capability interfaces (all functions accept `{ signal }`):
 
-| Capability  | Functions                                                             | Result type            |
-| ----------- | --------------------------------------------------------------------- | ---------------------- |
-| `geocoding` | `forward(query)`, `reverse(lngLat)`, `autocomplete(text)`             | `Place[]`              |
-| `places`    | `search(text, opts)`, `nearby(lngLat, opts)`, `details(id)`           | `Place[]`, `Place`     |
-| `routing`   | `directions(waypoints, opts)`, `isochrone(lngLat, opts)`, `matrix(origins, destinations)` | `Route[]`, GeoJSON polygons, `Matrix` |
-| `elevation` | `at(lngLats)`                                                         | `number[]`             |
-| `timezone`  | `at(lngLat)`                                                          | IANA zone id           |
-| `staticMap` | `url(opts)`                                                           | URL string             |
-| `ipLocation`| `locate()`                                                            | `Place`                |
+| Capability   | Functions                                                                                 | Result type                           |
+| ------------ | ----------------------------------------------------------------------------------------- | ------------------------------------- |
+| `geocoding`  | `forward(query)`, `reverse(lngLat)`, `autocomplete(text)`                                 | `Place[]`                             |
+| `places`     | `search(text, opts)`, `nearby(lngLat, opts)`, `details(id)`                               | `Place[]`, `Place`                    |
+| `routing`    | `directions(waypoints, opts)`, `isochrone(lngLat, opts)`, `matrix(origins, destinations)` | `Route[]`, GeoJSON polygons, `Matrix` |
+| `elevation`  | `at(lngLats)`                                                                             | `number[]`                            |
+| `timezone`   | `at(lngLat)`                                                                              | IANA zone id                          |
+| `staticMap`  | `url(opts)`                                                                               | URL string                            |
+| `ipLocation` | `locate()`                                                                                | `Place`                               |
 
 - `Place` has `id`, `name`, `label`, `location`, `bbox`, `address` parts, `categories`, and
   `raw` (the provider response).
@@ -195,18 +196,18 @@ Capability interfaces (all functions accept `{ signal }`):
 
 Planned support (from provider knowledge; M0 confirms each cell against the provider docs):
 
-| Adapter   | Geocoding | Autocomplete | Places | Directions | Isochrone | Matrix | Elevation | Time zone | Static map | IP |
-| --------- | --------- | ------------ | ------ | ---------- | --------- | ------ | --------- | --------- | ---------- | -- |
-| Nominatim | yes       | no (policy)  | no     | no         | no        | no     | no        | no        | no         | no |
-| Photon    | yes       | yes          | no     | no         | no        | no     | no        | no        | no         | no |
-| Pelias    | yes       | yes          | yes    | no         | no        | no     | no        | no        | no         | no |
+| Adapter   | Geocoding | Autocomplete | Places | Directions | Isochrone | Matrix | Elevation | Time zone | Static map | IP  |
+| --------- | --------- | ------------ | ------ | ---------- | --------- | ------ | --------- | --------- | ---------- | --- |
+| Nominatim | yes       | no (policy)  | no     | no         | no        | no     | no        | no        | no         | no  |
+| Photon    | yes       | yes          | no     | no         | no        | no     | no        | no        | no         | no  |
+| Pelias    | yes       | yes          | yes    | no         | no        | no     | no        | no        | no         | no  |
 | MapTiler  | yes       | yes          | no     | no         | no        | no     | yes       | no        | yes        | yes |
-| Stadia    | yes       | yes          | yes    | yes        | yes       | yes    | yes       | yes       | yes        | no |
-| Mapbox    | yes       | yes          | yes    | yes        | yes       | yes    | yes       | no        | yes        | no |
+| Stadia    | yes       | yes          | yes    | yes        | yes       | yes    | yes       | yes       | yes        | no  |
+| Mapbox    | yes       | yes          | yes    | yes        | yes       | yes    | yes       | no        | yes        | no  |
 | Google    | yes       | yes          | yes    | yes        | no        | yes    | yes       | yes       | yes        | yes |
-| HERE      | yes       | yes          | yes    | yes        | yes       | yes    | no        | no        | yes        | no |
-| Esri      | yes       | yes          | yes    | yes        | yes       | yes    | yes       | no        | no         | no |
-| AWS       | yes       | yes          | yes    | yes        | yes       | yes    | no        | no        | yes        | no |
+| HERE      | yes       | yes          | yes    | yes        | yes       | yes    | no        | no        | yes        | no  |
+| Esri      | yes       | yes          | yes    | yes        | yes       | yes    | yes       | no        | no         | no  |
+| AWS       | yes       | yes          | yes    | yes        | yes       | yes    | no        | no        | yes        | no  |
 
 **Warning:** the Google Maps Platform terms limit the use of Google Places content on a map
 that is not a Google map. The Google adapter docs say this on the first line.
@@ -233,20 +234,20 @@ suggestions = query(this, () => ({
 
 ### 3.6 UI components
 
-| Component                 | Function                                                                    |
-| ------------------------- | --------------------------------------------------------------------------- |
-| `<PlaceAutocomplete>`     | An accessible combobox (WAI-ARIA pattern). `@provider`, `@onSelect`. Blocks for the input and each option. |
-| `<map.GeocoderControl>`   | `<PlaceAutocomplete>` in a map control. On select, the camera moves to the place. |
-| `<map.Directions>`        | `@waypoints` and `@provider`. It renders the route layer and yields the routes. |
-| `<DirectionsSteps>`       | The list of turn-by-turn steps for one route.                               |
+| Component               | Function                                                                                                   |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `<PlaceAutocomplete>`   | An accessible combobox (WAI-ARIA pattern). `@provider`, `@onSelect`. Blocks for the input and each option. |
+| `<map.GeocoderControl>` | `<PlaceAutocomplete>` in a map control. On select, the camera moves to the place.                          |
+| `<map.Directions>`      | `@waypoints` and `@provider`. It renders the route layer and yields the routes.                            |
+| `<DirectionsSteps>`     | The list of turn-by-turn steps for one route.                                                              |
 
 No component has styles by default. `theme.css` gives a default look with CSS custom properties.
 
 ### 3.7 Extras
 
-- **Draw:** `<map.Draw @mode="polygon" @features={{this.features}} @onChange={{this.save}} />`
+- **Draw:** `<Draw @map={{map}} @mode="polygon" @features={{this.features}} @onChange={{this.save}} />`
   on terra-draw. The features are GeoJSON.
-- **deck.gl:** `<map.Deck as |deck|>` adds a `MapboxOverlay` control.
+- **deck.gl:** `<Deck @map={{map}} as |deck|>` adds a `MapboxOverlay` control.
   `<deck.Layer @type={{ScatterplotLayer}} @data=… />` is one deck layer. An argument change makes
   a new layer instance with the same `id`, which is the deck.gl update pattern.
 - **Hexagons:** `<deck.HexCluster @data={{this.points}} @getPosition=… />` puts the points in H3
@@ -266,16 +267,16 @@ No component has styles by default. `theme.css` gives a default look with CSS cu
 
 M0 answers each of these with a test and an ADR update.
 
-| Spike | Question                                                                                         |
-| ----- | ------------------------------------------------------------------------------------------------ |
-| S1    | Does a dynamic `import('maplibre-gl')` and its CSS work in a v2 addon under Vite and Embroider? |
-| S2    | Can the tests run MapLibre (WebGL) in headless Chromium in CI? What do the tests assert on?      |
+| Spike | Question                                                                                                                                                        |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| S1    | Does a dynamic `import('maplibre-gl')` and its CSS work in a v2 addon under Vite and Embroider?                                                                 |
+| S2    | Can the tests run MapLibre (WebGL) in headless Chromium in CI? What do the tests assert on?                                                                     |
 | S3    | Controlled view state: how does `@viewState` stop the camera with no feedback loop? The React library replaces the map transform; find the smallest equivalent. |
-| S4    | Does `{{in-element}}` into a marker or popup element stay stable when MapLibre moves the element? |
-| S5    | After `setStyle`, do the sources and layers come back in the correct order (`beforeId`)?         |
-| S6    | Does deck.gl `MapboxOverlay` (interleaved) work with the selected `maplibre-gl` floor?           |
-| S7    | Which `maplibre-gl` floor? Proposal: 5.0 and later (globe projection). The React library supports 4.0 and later. |
-| S8    | Confirm each cell of the support table in 3.4 against the provider docs. Confirm the Google terms. |
+| S4    | Does `{{in-element}}` into a marker or popup element stay stable when MapLibre moves the element?                                                               |
+| S5    | After `setStyle`, do the sources and layers come back in the correct order (`beforeId`)?                                                                        |
+| S6    | Does deck.gl `MapboxOverlay` (interleaved) work with the selected `maplibre-gl` floor?                                                                          |
+| S7    | Which `maplibre-gl` floor? Proposal: 5.0 and later (globe projection). The React library supports 4.0 and later.                                                |
+| S8    | Confirm each cell of the support table in 3.4 against the provider docs. Confirm the Google terms.                                                              |
 
 Other risks:
 
@@ -288,18 +289,18 @@ Other risks:
 
 ## 5. Milestones
 
-| M   | Scope                                                                                              | Done when                                                         |
-| --- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| M0  | Scope claim (yours). Repo from the template. Spikes S1 to S8. ADR updates.                         | The spikes have tests. CI is green.                               |
-| M1  | `MeridianMap`, `Source`, `Layer`, layer events, view state, `@protocols`, SSR no-op.               | Render tests pass. A GeoJSON example and a PMTiles example run.   |
-| M2  | `Marker`, `Popup`, all controls, `Control`, terrain, `Cluster`. Parity check against the React API. | Each React example has a passing Meridian port.                   |
-| M3  | `@meridian-ts/core` interfaces, `defineMeridian`, conformance suite, `query` resource. Nominatim, Photon, Pelias. | The conformance suite passes for the three adapters.    |
-| M4  | MapTiler and Stadia adapters.                                                                      | Conformance suite passes.                                         |
-| M5  | UI: `PlaceAutocomplete`, `GeocoderControl`, `Directions`, `DirectionsSteps`, `theme.css`.          | Interaction and accessibility tests pass.                         |
-| M6  | Mapbox and Google adapters.                                                                        | Conformance suite passes.                                         |
-| M7  | HERE, Esri and AWS adapters.                                                                       | Conformance suite passes.                                         |
-| M8  | `@meridian-ts/draw` and `@meridian-ts/deck` with `HexCluster`.                                     | Render tests pass. One example each.                              |
-| M9  | Site and guide at `/meridian/`, all examples, the full applications. Release 1.0 with `oss-release`. | The site is live and the packages are on npm.                   |
+| M   | Scope                                                                                                             | Done when                                                       |
+| --- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| M0  | Scope claim (yours). Repo from the template. Spikes S1 to S8. ADR updates.                                        | The spikes have tests. CI is green.                             |
+| M1  | `MeridianMap`, `Source`, `Layer`, layer events, view state, `@protocols`, SSR no-op.                              | Render tests pass. A GeoJSON example and a PMTiles example run. |
+| M2  | `Marker`, `Popup`, all controls, `Control`, terrain, `Cluster`. Parity check against the React API.               | Each React example has a passing Meridian port.                 |
+| M3  | `@meridian-ts/core` interfaces, `defineMeridian`, conformance suite, `query` resource. Nominatim, Photon, Pelias. | The conformance suite passes for the three adapters.            |
+| M4  | MapTiler and Stadia adapters.                                                                                     | Conformance suite passes.                                       |
+| M5  | UI: `PlaceAutocomplete`, `GeocoderControl`, `Directions`, `DirectionsSteps`, `theme.css`.                         | Interaction and accessibility tests pass.                       |
+| M6  | Mapbox and Google adapters.                                                                                       | Conformance suite passes.                                       |
+| M7  | HERE, Esri and AWS adapters.                                                                                      | Conformance suite passes.                                       |
+| M8  | `@meridian-ts/draw` and `@meridian-ts/deck` with `HexCluster`.                                                    | Render tests pass. One example each.                            |
+| M9  | Site and guide at `/meridian/`, all examples, the full applications. Release 1.0 with `oss-release`.              | The site is live and the packages are on npm.                   |
 
 - TDD for all behavior: the test first, red, then green.
 - A commit at each gate pass. Draft PRs. No merge and no publish by Claude.

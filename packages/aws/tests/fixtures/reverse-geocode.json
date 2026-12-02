@@ -1,0 +1,47 @@
+{
+  "ResultItems": [
+    {
+      "PlaceId": "<Redacted>",
+      "PlaceType": "PointAddress",
+      "Title": "510 W Georgia St, Vancouver, BC V6B 0M3, Canada",
+      "Address": {
+        "Label": "510 W Georgia St, Vancouver, BC V6B 0M3, Canada",
+        "Country": {
+          "Code2": "CA",
+          "Code3": "CAN",
+          "Name": "Canada"
+        },
+        "Region": {
+          "Code": "BC",
+          "Name": "British Columbia"
+        },
+        "SubRegion": {
+          "Name": "Metro Vancouver"
+        },
+        "Locality": "Vancouver",
+        "District": "Downtown Vancouver",
+        "PostalCode": "V6B 0M3",
+        "Street": "W Georgia St",
+        "StreetComponents": [
+          {
+            "BaseName": "Georgia",
+            "Type": "St",
+            "TypePlacement": "AfterBaseName",
+            "TypeSeparator": " ",
+            "Prefix": "W",
+            "Language": "en"
+          }
+        ],
+        "AddressNumber": "510"
+      },
+      "Position": [-123.11694, 49.28126],
+      "Distance": 0,
+      "MapView": [-123.11813, 49.27786, -123.11076, 49.28246],
+      "AccessPoints": [
+        {
+          "Position": [-123.11656, 49.28151]
+        }
+      ]
+    }
+  ]
+}

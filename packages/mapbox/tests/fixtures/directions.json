@@ -1,0 +1,78 @@
+{
+  "routes": [
+    {
+      "duration": 88.4,
+      "distance": 830.4,
+      "weight": 88.4,
+      "weight_name": "routability",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-6.80897, 62.00008],
+          [-6.8047, 62.00069],
+          [-6.7996, 62.00181],
+          [-6.80149, 62.00293],
+          [-6.80207, 62.00349],
+          [-6.80226, 62.00375],
+          [-6.80237, 62.00414]
+        ]
+      },
+      "legs": [
+        {
+          "via_waypoints": [],
+          "duration": 99.824,
+          "weight": 131.349,
+          "distance": 580.039,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "out": 1,
+                  "location": [13.424671, 52.508812],
+                  "bearings": [120, 210, 300],
+                  "entry": [false, true, true],
+                  "in": 0,
+                  "stop_sign": true
+                }
+              ],
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [13.42467, 52.50881],
+                  [13.42326, 52.50686]
+                ]
+              },
+              "maneuver": {
+                "bearing_after": 202,
+                "type": "turn",
+                "modifier": "left",
+                "bearing_before": 299,
+                "location": [13.424671, 52.508812],
+                "instruction": "Turn left onto Adalbertstraße"
+              },
+              "duration": 59.1,
+              "distance": 236.9,
+              "driving_side": "right",
+              "weight": 59.1,
+              "name": "Adalbertstraße",
+              "mode": "driving"
+            }
+          ],
+          "summary": ""
+        }
+      ]
+    }
+  ],
+  "waypoints": [
+    {
+      "name": "Köpenicker Straße",
+      "location": [13.426579, 52.508068]
+    },
+    {
+      "name": "Engeldamm",
+      "location": [13.427292, 52.506902]
+    }
+  ],
+  "code": "Ok",
+  "uuid": "cjd51uqn5005447p8nte2zc4w"
+}

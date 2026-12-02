@@ -1,0 +1,17 @@
+{
+  "country": "Switzerland",
+  "country_code": "CH",
+  "country_bounds": [5.95538, 45.818852, 10.490936, 47.809357],
+  "country_languages": ["de", "fr", "it"],
+  "continent": "Europe",
+  "continent_code": "EU",
+  "eu": false,
+  "city": "Zurich",
+  "latitude": 47.36667,
+  "longitude": 8.55,
+  "postal": "8000",
+  "region": "Zurich",
+  "region_code": "ZH",
+  "timezone": "Europe/Zurich",
+  "elevation": 433
+}

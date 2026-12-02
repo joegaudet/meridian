@@ -1,0 +1,121 @@
+{
+  "name": "@meridian-ts/deck",
+  "version": "0.0.0",
+  "description": "deck.gl layers on a Meridian map, declarative, with H3 hexagon clusters.",
+  "keywords": [
+    "ember-addon",
+    "ember",
+    "maplibre",
+    "meridian",
+    "deck.gl",
+    "h3",
+    "hexagon",
+    "webgl"
+  ],
+  "license": "MIT",
+  "author": "Joe Gaudet <joe@joegaudet.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joegaudet/meridian.git",
+    "directory": "packages/deck"
+  },
+  "homepage": "https://joegaudet.com/meridian/",
+  "bugs": "https://github.com/joegaudet/meridian/issues",
+  "exports": {
+    ".": {
+      "types": "./declarations/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./addon-main.js": "./addon-main.cjs"
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "declarations/*"
+      ]
+    }
+  },
+  "files": [
+    "addon-main.cjs",
+    "declarations",
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE.md",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "rm -rf declarations && rollup --config",
+    "start": "rm -rf declarations && rollup --config --watch",
+    "typecheck": "ember-tsc --noEmit",
+    "prepack": "node ../../scripts/legal-files.mjs . && pnpm run build"
+  },
+  "dependencies": {
+    "@ember/test-waiters": "^4.1.2",
+    "@embroider/addon-shim": "^1.10.3",
+    "@meridian-ts/core": "workspace:^",
+    "@types/geojson": "^7946.0.16",
+    "decorator-transforms": "^2.4.0"
+  },
+  "peerDependencies": {
+    "@glimmer/component": ">= 2.0.0",
+    "@meridian-ts/ember": "workspace:^",
+    "ember-source": ">= 5.12.0",
+    "maplibre-gl": ">= 5.0.0",
+    "@deck.gl/core": "^9.0.0",
+    "@deck.gl/mapbox": "^9.0.0",
+    "@deck.gl/geo-layers": "^9.0.0",
+    "h3-js": "^4.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@babel/plugin-transform-typescript": "^7.29.7",
+    "@babel/runtime": "^7.29.7",
+    "@deck.gl/core": "^9.4.2",
+    "@deck.gl/extensions": "^9.4.2",
+    "@deck.gl/geo-layers": "^9.4.2",
+    "@deck.gl/layers": "^9.4.2",
+    "@deck.gl/mapbox": "^9.4.2",
+    "@deck.gl/mesh-layers": "^9.4.2",
+    "@ember/library-tsconfig": "^3.0.0",
+    "@embroider/addon-dev": "^8.4.2",
+    "@glimmer/component": "^2.2.1",
+    "@glimmer/tracking": "^1.1.2",
+    "@glint/ember-tsc": "^1.14.2",
+    "@glint/template": "^1.9.0",
+    "@loaders.gl/core": "^4.4.3",
+    "@luma.gl/core": "~9.4.0",
+    "@luma.gl/engine": "~9.4.0",
+    "@math.gl/web-mercator": "^4.1.0",
+    "@meridian-ts/ember": "workspace:^",
+    "@rollup/plugin-babel": "^7.1.0",
+    "babel-plugin-ember-template-compilation": "^4.0.1",
+    "ember-source": "~7.3.0",
+    "h3-js": "^4.5.0",
+    "maplibre-gl": "^5.0.0",
+    "rollup": "^4.64.6",
+    "typescript": "~6.0.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "ember": {
+    "edition": "octane"
+  },
+  "ember-addon": {
+    "version": 2,
+    "type": "addon",
+    "main": "addon-main.cjs"
+  },
+  "peerDependenciesMeta": {
+    "@deck.gl/geo-layers": {
+      "optional": true
+    },
+    "h3-js": {
+      "optional": true
+    }
+  }
+}

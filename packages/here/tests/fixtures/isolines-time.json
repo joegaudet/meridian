@@ -1,0 +1,28 @@
+{
+  "departure": {
+    "place": {
+      "type": "place",
+      "location": {
+        "lat": 52.5157611,
+        "lng": 13.3774232
+      },
+      "originalLocation": {
+        "lat": 52.51578,
+        "lng": 13.37749
+      }
+    }
+  },
+  "isolines": [
+    {
+      "range": {
+        "type": "time",
+        "value": 600
+      },
+      "polygons": [
+        {
+          "outer": "BGsrqlkD630vZAgnJ2KmgBwVA2KlgBA3gE4KlgBmgB1KmgB2K4KmgBA02G2KmgBmgB2K-qBAmgB4K4KmgBA4gE3KmgBlgB4KlgB3K3KlgBA9qB1KlgBvVA1KmgBAwhI2KmgBwVuV2KmgBA-qB4KmgBmgB4KmgB3KuVrgCsgCtVwVvVuVA4KmgBA-qB2KmgBwVuV2KmgB1KmgBlgB4K3gEAlgB4K3KmgB4KmgBuVuV4KmgBA-qB2KmgBwVuV2KmgBA-qB1KmgBrgCuVvVuVlgB4KlgB3KtVtVlgB3KlgB4K9qB8qB1KmgB2KmgBwVwV2KmgB1KmgBlgB2K9qBAlgB1K3KlgB4KlgBuVvVAtV7qB9qBrgCtVvVtVpgCtVrgCrgCrgCvV3KlgB4KlgBuVtV4KlgBA3gE3KlgBrgCtV3KlgBA9qB1KlgBvVArgCsgCtVA3KlgBA3gE4KlgB-qB7qBsgCvV2KlgB1KlgBvVtV1KlgBA9qB2KlgBqrDnrD4KlgBA9qB2KlgBwVA2KmgBA-qB4KmgBuVAwVvVmgB1KkgB2K4KmgB3KmgBpgCsgC3KmgBA81C4KmgBuVuV4KmgBA8qB2KmgBmgB4K4gEAmgB3KAtVtVtV3KlgBAh4O3KlgBtVvV3KlgBAzrF4KlgBmgB3KmgBsF4KkQA6a"
+        }
+      ]
+    }
+  ]
+}

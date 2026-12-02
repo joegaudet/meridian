@@ -1,0 +1,58 @@
+{
+  "placeDetails": {
+    "placeId": "2880ba4b89db36eb3470e4c557f81a5c",
+    "categories": [
+      {
+        "categoryId": "4bf58dd8d48988d124941735",
+        "label": "Office"
+      }
+    ],
+    "name": "Esri Building N",
+    "location": {
+      "x": -117.194769,
+      "y": 34.057289
+    },
+    "description": {},
+    "address": {
+      "streetAddress": "380 New York St",
+      "extended": {},
+      "locality": "Redlands",
+      "designatedMarketArea": "Los Angeles",
+      "region": "CA",
+      "postcode": 92373,
+      "poBox": {},
+      "country": "US",
+      "adminRegion": {},
+      "postTown": {},
+      "neighborhood": [],
+      "censusBlockId": {}
+    },
+    "additionalLocations": {
+      "dropOff": {},
+      "frontDoor": {},
+      "road": {},
+      "roof": {}
+    },
+    "contactInfo": {
+      "telephone": {},
+      "website": {},
+      "fax": {},
+      "email": {}
+    },
+    "socialMedia": {
+      "facebookId": {},
+      "twitter": {},
+      "instagram": {}
+    },
+    "hours": {
+      "opening": {},
+      "popular": {},
+      "openingText": {}
+    },
+    "rating": {
+      "price": {},
+      "user": {}
+    },
+    "chains": []
+  }
+}

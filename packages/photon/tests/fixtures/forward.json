@@ -1,0 +1,43 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "W",
+        "osm_id": 37063023,
+        "osm_key": "leisure",
+        "osm_value": "park",
+        "type": "other",
+        "name": "Stanley Park",
+        "district": "West End",
+        "city": "Vancouver",
+        "county": "Metro Vancouver Regional District",
+        "state": "British Columbia",
+        "country": "Canada",
+        "countrycode": "CA",
+        "extent": [-123.158835, 49.3140767, -123.116406, 49.2899772]
+      },
+      "geometry": { "type": "Point", "coordinates": [-123.1413263, 49.3020684] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "N",
+        "osm_id": 4894508598,
+        "osm_key": "amenity",
+        "osm_value": "bicycle_rental",
+        "type": "house",
+        "name": "Stanley Park - Vancouver Aquarium",
+        "street": "Avison Way",
+        "city": "Vancouver",
+        "county": "Metro Vancouver Regional District",
+        "state": "British Columbia",
+        "country": "Canada",
+        "postcode": "V6G 4M9",
+        "countrycode": "CA"
+      },
+      "geometry": { "type": "Point", "coordinates": [-123.1303286, 49.2992547] }
+    }
+  ]
+}

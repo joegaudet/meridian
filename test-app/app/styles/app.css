@@ -1,0 +1,5 @@
+/* The type of the test app and of the Jig stories. */
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}

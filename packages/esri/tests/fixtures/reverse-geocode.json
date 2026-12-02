@@ -1,0 +1,40 @@
+{
+  "address": {
+    "Match_addr": "InlandPsych",
+    "LongLabel": "InlandPsych, 255 Terracina Blvd, Ste 204, Redlands, CA, 92373, USA",
+    "ShortLabel": "InlandPsych",
+    "Addr_type": "POI",
+    "Type": "Doctor",
+    "PlaceName": "InlandPsych",
+    "AddNum": "255",
+    "Address": "255 Terracina Blvd",
+    "Block": "",
+    "Sector": "",
+    "Neighborhood": "",
+    "District": "",
+    "City": "Redlands",
+    "MetroArea": "",
+    "Subregion": "San Bernardino County",
+    "Region": "California",
+    "RegionAbbr": "CA",
+    "Territory": "",
+    "Postal": "92373",
+    "PostalExt": "",
+    "CntryName": "United States",
+    "CountryCode": "USA",
+    "X": -117.205525,
+    "Y": 34.038232,
+    "InputX": -117.205525,
+    "InputY": 34.038232,
+    "StrucType": "Commercial",
+    "StrucDet": ""
+  },
+  "location": {
+    "x": -117.205525,
+    "y": 34.038232,
+    "spatialReference": {
+      "wkid": 4326,
+      "latestWkid": 4326
+    }
+  }
+}

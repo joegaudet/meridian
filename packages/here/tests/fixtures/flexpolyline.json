@@ -1,0 +1,558 @@
+[
+  {
+    "line": 1,
+    "encoded": "Bw8BhGkCg-impzk4v21M",
+    "precision": 0,
+    "thirdDimPrecision": 15,
+    "thirdDim": 1,
+    "coordinates": [[-97.0, 34.0, 228.3904203537464]]
+  },
+  {
+    "line": 62,
+    "encoded": "BnjBpjxi1qBrl2iwtB4jo_6rzD",
+    "precision": 7,
+    "thirdDimPrecision": 8,
+    "thirdDim": 6,
+    "coordinates": [[-71.5694645, -76.3407446, 619.38847804]]
+  },
+  {
+    "line": 123,
+    "encoded": "B_Bvlx9vkm9j4lCnl09-_x57iRwlB",
+    "precision": 15,
+    "thirdDimPrecision": 0,
+    "thirdDim": 3,
+    "coordinates": [[-39.267910031467096, -9.620616147069011, 600.0]]
+  },
+  {
+    "line": 184,
+    "encoded": "BGqpwzqG9-kpduoinrDlhv79C",
+    "precision": 6,
+    "thirdDimPrecision": 0,
+    "thirdDim": 0,
+    "coordinates": [
+      [106.225813, -15.354351],
+      [162.440476, -64.563202]
+    ]
+  },
+  {
+    "line": 245,
+    "encoded": "B-G3sv9mlr4vkHz7h603ou10EwyMlllsw3htlnGwti0--0j95Tr4E",
+    "precision": 14,
+    "thirdDimPrecision": 1,
+    "thirdDim": 5,
+    "coordinates": [
+      [-40.19683065290444, -26.15433616589754, 644.0],
+      [-75.23501136832799, 85.36425864528158, 400.2]
+    ]
+  },
+  {
+    "line": 306,
+    "encoded": "BmlBuy50kKh79g_D8wk7sz7cp5kihKm6hxH6vjjqhoI635toKoqlyqDhj9mr2miB",
+    "precision": 6,
+    "thirdDimPrecision": 9,
+    "thirdDim": 2,
+    "coordinates": [
+      [170.210087, -66.599857, 495.857355022],
+      [1.878418, -62.650382, 637.613346827],
+      [174.071055, -6.778218, 49.901589978]
+    ]
+  },
+  {
+    "line": 367,
+    "encoded": "B9L9xlkio7hh_Btiyrj079klBszpChn1q369t0Jy7_ph_7_0yCplrC-2mql_wn3zBz7hm6ih5qrB84mD",
+    "precision": 13,
+    "thirdDimPrecision": 2,
+    "thirdDim": 7,
+    "coordinates": [
+      [-110.8889287330591, -65.3622955926567, 376.86],
+      [-127.845343400488, 80.0479008234386, -7.99],
+      [-36.8478190118945, 3.8087369299928, 518.23]
+    ]
+  },
+  {
+    "line": 428,
+    "encoded": "BlqBk_20euuy_Bi59rvmwvJ39svgC97x9Rxk2st3tDo6o9Q611sDxzp5rwx6UuuguKgw1qEqw8vsnxW",
+    "precision": 5,
+    "thirdDimPrecision": 10,
+    "thirdDim": 4,
+    "coordinates": [
+      [160.68082, 10.41639, 521.4199020433],
+      [-177.3873, -83.55544, 515.5287191368],
+      [-88.7047, -65.74971, -629.5907107825],
+      [-33.97983, -43.02971, -590.8699187948]
+    ]
+  },
+  {
+    "line": 489,
+    "encoded": "B9I67kjmr9v-vC9w66oy6sqKtypB_pm-4y2tqSxspkljmzrY0ilB73mtvtti7oEknomkuymyjC-82Eo7w4wmpw0gEz6285y7m22BjnX",
+    "precision": 13,
+    "thirdDimPrecision": 2,
+    "thirdDim": 1,
+    "coordinates": [
+      [140.6548826966461, -18.1639842280719, -212.87],
+      [108.4156455501085, -61.0229313062872, -23.01],
+      [-132.3265818759265, 57.8455736535194, 749.62],
+      [93.9808930402643, -38.3734828066064, 630.72]
+    ]
+  },
+  {
+    "line": 550,
+    "encoded": "BkvBgHR77klw3Q",
+    "precision": 4,
+    "thirdDimPrecision": 11,
+    "thirdDim": 6,
+    "coordinates": [[0.0112, -0.0009, -0.08984283582]]
+  },
+  {
+    "line": 611,
+    "encoded": "B8Nyq9wxkQ3k45uP6D",
+    "precision": 12,
+    "thirdDimPrecision": 3,
+    "thirdDim": 3,
+    "coordinates": [[0.008666233513, -0.000259420236, 0.061]]
+  },
+  {
+    "line": 672,
+    "encoded": "BDNFwBF",
+    "precision": 3,
+    "thirdDimPrecision": 0,
+    "thirdDim": 0,
+    "coordinates": [
+      [-0.007, -0.003],
+      [0.017, -0.006]
+    ]
+  },
+  {
+    "line": 733,
+    "encoded": "B7S22s0iG29__r0Bw9B72j41jCvvt9xiCr6B",
+    "precision": 11,
+    "thirdDimPrecision": 4,
+    "thirdDim": 5,
+    "coordinates": [
+      [0.00102046059, 0.00878706651, 0.0984],
+      [-0.01033432579, -0.00237984541, 0.005]
+    ]
+  },
+  {
+    "line": 794,
+    "encoded": "BjxBDOvrls2nwDDdrvivh1UIGgruvs_I",
+    "precision": 3,
+    "thirdDimPrecision": 12,
+    "thirdDim": 2,
+    "coordinates": [
+      [-0.002, 0.007, -0.060258716344],
+      [-0.004, -0.008, -0.071349227438],
+      [0.0, -0.005, -0.066527621886]
+    ]
+  },
+  {
+    "line": 855,
+    "encoded": "B6Xpu-0hHo9-rgEl2Q978jqD9oos6Cm7H6sxhoG1txg7Fp6F",
+    "precision": 10,
+    "thirdDimPrecision": 5,
+    "thirdDim": 7,
+    "coordinates": [
+      [-0.0118308069, 0.0067304916, -0.08547],
+      [-0.0173946532, 0.0019918149, -0.04528],
+      [-0.0069063639, -0.007813263, -0.07509]
+    ]
+  },
+  {
+    "line": 916,
+    "encoded": "Bi2BBAlvzr7i10BCAqs4yjnmCBC_iy7567EGBgu65n_quC",
+    "precision": 2,
+    "thirdDimPrecision": 13,
+    "thirdDim": 4,
+    "coordinates": [
+      [-0.01, 0.0, -0.0904675387123],
+      [0.0, 0.0, -0.086697510251],
+      [-0.01, 0.01, -0.0950639860318],
+      [0.02, 0.0, 0.0395282832002]
+    ]
+  },
+  {
+    "line": 977,
+    "encoded": "B6Ujq56tC98jx-B4pGvv6vuC-5txnC3iDxukinDqgoqB6pCg8xhwNnmrmX75K",
+    "precision": 10,
+    "thirdDimPrecision": 5,
+    "thirdDim": 1,
+    "coordinates": [
+      [-0.0040809122, -0.0032786383, 0.03228],
+      [-0.0081962906, 0.0004723664, 0.01648],
+      [-0.0135999619, 0.0005415893, 0.02829],
+      [0.0090518333, -0.0006746767, -0.02705]
+    ]
+  },
+  {
+    "line": 1038,
+    "encoded": "Bh7BAA6ln82W",
+    "precision": 1,
+    "thirdDimPrecision": 14,
+    "thirdDim": 6,
+    "coordinates": [[0.0, 0.0, 3.81095517e-6]]
+  },
+  {
+    "line": 1099,
+    "encoded": "B5ZrsBmbB",
+    "precision": 9,
+    "thirdDimPrecision": 6,
+    "thirdDim": 3,
+    "coordinates": [[-7.1e-7, 4.35e-7, -1e-6]]
+  },
+  {
+    "line": 1160,
+    "encoded": "BAAAAA",
+    "precision": 0,
+    "thirdDimPrecision": 0,
+    "thirdDim": 0,
+    "coordinates": [
+      [0.0, 0.0],
+      [0.0, 0.0]
+    ]
+  },
+  {
+    "line": 1221,
+    "encoded": "B4ezDnBlCoCuC8B",
+    "precision": 8,
+    "thirdDimPrecision": 7,
+    "thirdDim": 5,
+    "coordinates": [
+      [-5.8e-7, -2e-7, -3.5e-6],
+      [-2.2e-7, 1.9e-7, -5e-7]
+    ]
+  },
+  {
+    "line": 1282,
+    "encoded": "Bg9BAA_gk354PAAs5_130HAAgxno-gQ",
+    "precision": 0,
+    "thirdDimPrecision": 15,
+    "thirdDim": 2,
+    "coordinates": [
+      [0.0, 0.0, -8.46920296e-6],
+      [0.0, 0.0, -4.36314329e-6],
+      [0.0, 0.0, 4.24265487e-6]
+    ]
+  },
+  {
+    "line": 1343,
+    "encoded": "B3jBdQv3BaNmZNDnD",
+    "precision": 7,
+    "thirdDimPrecision": 8,
+    "thirdDim": 7,
+    "coordinates": [
+      [-1.5e-6, 8e-7, -8.88e-6],
+      [-2e-7, 1e-7, -4.85e-6],
+      [-9e-7, -1e-7, -5.37e-6]
+    ]
+  },
+  {
+    "line": 1404,
+    "encoded": "BvCm7st1gD7vkv0zBAzq-xyoC0q_kzuBAj1_p4nB_o9w2SA",
+    "precision": 15,
+    "thirdDimPrecision": 0,
+    "thirdDim": 4,
+    "coordinates": [
+      [1.621842355e-6, -8.66371838e-7, 0.0],
+      [4.04151561e-7, -8.4576852e-8, 0.0],
+      [-2.62906441e-7, -3.98378212e-7, 0.0]
+    ]
+  },
+  {
+    "line": 1465,
+    "encoded": "B3gBaI2QXT6VYG77CBMg9C",
+    "precision": 7,
+    "thirdDimPrecision": 8,
+    "thirdDim": 1,
+    "coordinates": [
+      [1.3e-6, 4e-7, 2.67e-6],
+      [1e-7, -6e-7, 6.16e-6],
+      [1.3e-6, -3e-7, -8.54e-6],
+      [1.2e-6, 3e-7, 6.34e-6]
+    ]
+  },
+  {
+    "line": 1526,
+    "encoded": "BuHmv78a5r4q_DAg77jjGw7-yvHA1ojg2L377hvGA8hq-zKu05w5HA",
+    "precision": 14,
+    "thirdDimPrecision": 1,
+    "thirdDim": 6,
+    "coordinates": [
+      [1.4104307e-7, -6.6760893e-7, 0.0],
+      [1.16403875e-6, 5.8854651e-7, 0.0],
+      [-7.9681512e-7, -4.9703617e-7, 0.0],
+      [9.854879e-7, 8.1119366e-7, 0.0]
+    ]
+  },
+  {
+    "line": 1587,
+    "encoded": "B2lBAAA",
+    "precision": 6,
+    "thirdDimPrecision": 9,
+    "thirdDim": 3,
+    "coordinates": [[0.0, 0.0, 0.0]]
+  },
+  {
+    "line": 1648,
+    "encoded": "BN3yCzR",
+    "precision": 13,
+    "thirdDimPrecision": 0,
+    "thirdDim": 0,
+    "coordinates": [[-1.324e-10, -2.82e-11]]
+  },
+  {
+    "line": 1709,
+    "encoded": "B1qBAAPAAQ",
+    "precision": 5,
+    "thirdDimPrecision": 10,
+    "thirdDim": 5,
+    "coordinates": [
+      [0.0, 0.0, -8e-10],
+      [0.0, 0.0, 0.0]
+    ]
+  },
+  {
+    "line": 1770,
+    "encoded": "BtJylDztBAebA",
+    "precision": 13,
+    "thirdDimPrecision": 2,
+    "thirdDim": 2,
+    "coordinates": [
+      [1.625e-10, -7.3e-11, 0.0],
+      [1.64e-10, -7.44e-11, 0.0]
+    ]
+  },
+  {
+    "line": 1831,
+    "encoded": "B0vBAAsBAAsDAAtE",
+    "precision": 4,
+    "thirdDimPrecision": 11,
+    "thirdDim": 7,
+    "coordinates": [
+      [0.0, 0.0, 2.2e-10],
+      [0.0, 0.0, 7.6e-10],
+      [0.0, 0.0, 5e-11]
+    ]
+  },
+  {
+    "line": 1892,
+    "encoded": "BsOnIvCAezBAmCiDA",
+    "precision": 12,
+    "thirdDimPrecision": 3,
+    "thirdDim": 4,
+    "coordinates": [
+      [-1.32e-10, -4e-11, 0.0],
+      [-1.17e-10, -6.6e-11, 0.0],
+      [-8.2e-11, -1.7e-11, 0.0]
+    ]
+  },
+  {
+    "line": 1953,
+    "encoded": "B0sBAAvDAAoDAAlBAA6B",
+    "precision": 4,
+    "thirdDimPrecision": 11,
+    "thirdDim": 1,
+    "coordinates": [
+      [0.0, 0.0, -5.6e-10],
+      [0.0, 0.0, -4e-11],
+      [0.0, 0.0, -2.3e-10],
+      [0.0, 0.0, 6e-11]
+    ]
+  },
+  {
+    "line": 2014,
+    "encoded": "BrTZIAmBNAKOAnBJA",
+    "precision": 11,
+    "thirdDimPrecision": 4,
+    "thirdDim": 6,
+    "coordinates": [
+      [-1.3e-10, 4e-11, 0.0],
+      [6e-11, -3e-11, 0.0],
+      [1.1e-10, 4e-11, 0.0],
+      [-9e-11, -1e-11, 0.0]
+    ]
+  },
+  {
+    "line": 2075,
+    "encoded": "BzxBAAA",
+    "precision": 3,
+    "thirdDimPrecision": 12,
+    "thirdDim": 3,
+    "coordinates": [[0.0, 0.0, 0.0]]
+  },
+  {
+    "line": 2136,
+    "encoded": "BKAA",
+    "precision": 10,
+    "thirdDimPrecision": 0,
+    "thirdDim": 0,
+    "coordinates": [[0.0, 0.0]]
+  },
+  {
+    "line": 2197,
+    "encoded": "By2BAAAAAA",
+    "precision": 2,
+    "thirdDimPrecision": 13,
+    "thirdDim": 5,
+    "coordinates": [
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0]
+    ]
+  },
+  {
+    "line": 2258,
+    "encoded": "BqVAAAAAA",
+    "precision": 10,
+    "thirdDimPrecision": 5,
+    "thirdDim": 2,
+    "coordinates": [
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0]
+    ]
+  },
+  {
+    "line": 2319,
+    "encoded": "Bx7BAAAAAAAAA",
+    "precision": 1,
+    "thirdDimPrecision": 14,
+    "thirdDim": 7,
+    "coordinates": [
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0]
+    ]
+  },
+  {
+    "line": 2380,
+    "encoded": "BpaAAAAAAAAA",
+    "precision": 9,
+    "thirdDimPrecision": 6,
+    "thirdDim": 4,
+    "coordinates": [
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0]
+    ]
+  },
+  {
+    "line": 2441,
+    "encoded": "Bx4BAAAAAAAAAAAA",
+    "precision": 1,
+    "thirdDimPrecision": 14,
+    "thirdDim": 1,
+    "coordinates": [
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0]
+    ]
+  },
+  {
+    "line": 2502,
+    "encoded": "BofAAAAAAAAAAAA",
+    "precision": 8,
+    "thirdDimPrecision": 7,
+    "thirdDim": 6,
+    "coordinates": [
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0]
+    ]
+  },
+  {
+    "line": 2563,
+    "encoded": "Bw9BAAA",
+    "precision": 0,
+    "thirdDimPrecision": 15,
+    "thirdDim": 3,
+    "coordinates": [[0.0, 0.0, 0.0]]
+  },
+  {
+    "line": 2624,
+    "encoded": "BHAA",
+    "precision": 7,
+    "thirdDimPrecision": 0,
+    "thirdDim": 0,
+    "coordinates": [[0.0, 0.0]]
+  },
+  {
+    "line": 2685,
+    "encoded": "B_CAAA",
+    "precision": 15,
+    "thirdDimPrecision": 0,
+    "thirdDim": 5,
+    "coordinates": [[0.0, 0.0, 0.0]]
+  },
+  {
+    "line": 2746,
+    "encoded": "BnhBAAAAAA",
+    "precision": 7,
+    "thirdDimPrecision": 8,
+    "thirdDim": 2,
+    "coordinates": [
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0]
+    ]
+  },
+  {
+    "line": 2807,
+    "encoded": "B-HAAAAAA",
+    "precision": 14,
+    "thirdDimPrecision": 1,
+    "thirdDim": 7,
+    "coordinates": [
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0]
+    ]
+  },
+  {
+    "line": 2868,
+    "encoded": "BmmBAAAAAAAAA",
+    "precision": 6,
+    "thirdDimPrecision": 9,
+    "thirdDim": 4,
+    "coordinates": [
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0]
+    ]
+  },
+  {
+    "line": 2929,
+    "encoded": "B-EAAAAAAAAA",
+    "precision": 14,
+    "thirdDimPrecision": 1,
+    "thirdDim": 1,
+    "coordinates": [
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0]
+    ]
+  },
+  {
+    "line": 2990,
+    "encoded": "BlrBAAAAAAAAAAAA",
+    "precision": 5,
+    "thirdDimPrecision": 10,
+    "thirdDim": 6,
+    "coordinates": [
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0]
+    ]
+  },
+  {
+    "line": 3051,
+    "encoded": "B9JAAAAAAAAAAAA",
+    "precision": 13,
+    "thirdDimPrecision": 2,
+    "thirdDim": 3,
+    "coordinates": [
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0]
+    ]
+  }
+]

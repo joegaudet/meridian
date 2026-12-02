@@ -1,0 +1,25 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "W",
+        "osm_id": 601851234,
+        "osm_key": "leisure",
+        "osm_value": "park",
+        "type": "other",
+        "name": "Robson Square",
+        "district": "Downtown",
+        "city": "Vancouver",
+        "county": "Metro Vancouver Regional District",
+        "state": "British Columbia",
+        "country": "Canada",
+        "postcode": "V6Z 3B7",
+        "countrycode": "CA",
+        "extent": [-123.1221937, 49.2836478, -123.1193149, 49.2817201]
+      },
+      "geometry": { "type": "Point", "coordinates": [-123.1206682, 49.2827594] }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [-118.471584, 34.023345],
+        "type": "Point"
+      },
+      "properties": {
+        "name": "1827 21st Street",
+        "mapbox_id": "{mapbox_id}",
+        "feature_type": "address",
+        "address": "1827 21st Street",
+        "full_address": "1827 21st Street, Santa Monica, Kalifornien 90404, Vereinigte Staaten",
+        "place_formatted": "Santa Monica, Kalifornien 90404, Vereinigte Staaten",
+        "context": {
+          "country": {
+            "id": "COUNTRY_ID",
+            "name": "Vereinigte Staaten",
+            "country_code": "US",
+            "country_code_alpha_3": "USA"
+          },
+          "region": {
+            "id": "REGION_ID",
+            "name": "Kalifornien",
+            "region_code": "CA",
+            "region_code_full": "US-CA"
+          },
+          "postcode": {
+            "name": "90404"
+          },
+          "district": {
+            "id": "DISTRICT_ID",
+            "name": "Los Angeles County"
+          },
+          "place": {
+            "id": "PLACE_ID",
+            "name": "Santa Monica"
+          },
+          "neighborhood": {
+            "id": "NEIGHBORHOOD_ID",
+            "name": "Pico"
+          },
+          "address": {
+            "id": "ADDRESS_ID",
+            "name": "1827 21st Street",
+            "address_number": "1827",
+            "street_name": "21st Street"
+          },
+          "street": {
+            "id": "STREET_ID",
+            "name": "21st Street"
+          }
+        },
+        "coordinates": {
+          "latitude": 34.023345,
+          "longitude": -118.471584,
+          "accuracy": "rooftop",
+          "routable_points": [
+            {
+              "name": "Address",
+              "latitude": 34.023233,
+              "longitude": -118.471854
+            }
+          ]
+        },
+        "language": "de",
+        "maki": "marker",
+        "metadata": {}
+      }
+    }
+  ],
+  "attribution": "© 2026 Mapbox and its suppliers. All rights reserved. Use of this data is subject to the Mapbox Terms of Service. (https://www.mapbox.com/about/maps/)"
+}

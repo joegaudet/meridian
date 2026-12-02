@@ -1,0 +1,53 @@
+{
+  "name": "@meridian-ts/nominatim",
+  "version": "0.0.0",
+  "description": "Meridian adapter for Nominatim (OpenStreetMap): forward and reverse geocoding.",
+  "keywords": [
+    "meridian",
+    "nominatim",
+    "geocoding openstreetmap",
+    "gis"
+  ],
+  "license": "MIT",
+  "author": "Joe Gaudet joe@joegaudet.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joegaudet/meridian.git",
+    "directory": "packages/nominatim"
+  },
+  "homepage": "https://joegaudet.com/meridian/",
+  "bugs": "https://github.com/joegaudet/meridian/issues",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE.md",
+    "NOTICE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "prepack": "node ../../scripts/legal-files.mjs ."
+  },
+  "dependencies": {
+    "@meridian-ts/core": "workspace:^"
+  },
+  "devDependencies": {
+    "@meridian-ts/conformance": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

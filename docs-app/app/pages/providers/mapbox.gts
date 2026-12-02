@@ -1,0 +1,107 @@
+import { mapbox } from '@meridian-ts/mapbox'
+import Code from 'docs-app/components/code'
+import Example from 'docs-app/components/example'
+import Functions from './functions.gts'
+import MapboxExample from './examples/mapbox.gts'
+import source from './examples/mapbox.gts?raw'
+
+const INSTALL = `pnpm add @meridian-ts/core @meridian-ts/mapbox`
+
+const CONFIG = `import { defineMeridian } from '@meridian-ts/core'
+import { mapbox } from '@meridian-ts/mapbox'
+
+const provider = mapbox({ accessToken: 'YOUR_MAPBOX_ACCESS_TOKEN' })
+
+export const meridian = defineMeridian({
+  geocoding: provider,
+  places: provider,
+  routing: provider,
+  staticMap: provider,
+})
+
+const places = await meridian.geocoding.forward('Los Angeles')`
+
+const PROVIDER = mapbox()
+
+<template>
+  <h2>Install</h2>
+  <Code @code={{INSTALL}} />
+  <Code @code={{CONFIG}} />
+
+  <h2>Options</h2>
+  <table>
+    <thead><tr><th scope="col">Option</th><th scope="col">Function</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>accessToken</code></th><td>The Mapbox access token. The adapter
+          sends it as the
+          <code>access_token</code>
+          query parameter. Omit it when
+          <code>baseUrl</code>
+          is your proxy.</td></tr>
+      <tr><th scope="row"><code>baseUrl</code></th><td>Your proxy. The adapter then sends no token.</td></tr>
+      <tr><th scope="row"><code>fetch</code></th><td>A replacement for the global
+          <code>fetch</code>, for a test.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Functions</h2>
+  <Functions @provider={{PROVIDER}} />
+
+  <h2>Limits and decisions</h2>
+  <ul>
+    <li>There is no
+      <code>elevation</code>. Mapbox has no endpoint that gives the elevation of a point.</li>
+    <li><code>places.details</code>
+      sends a new
+      <code>session_token</code>
+      with each request. Mapbox makes this parameter mandatory, and counts each request as one
+      search session.</li>
+    <li><code>places.nearby</code>
+      accepts one category. Without a category, it uses the reverse lookup of the Search Box API,
+      and ignores
+      <code>radius</code>.</li>
+    <li><code>routing.isochrone</code>
+      needs
+      <code>minutes</code>
+      or
+      <code>meters</code>. It makes one request for
+      <code>minutes</code>
+      and one request for
+      <code>meters</code>.</li>
+    <li><code>geocoding.reverse</code>
+      applies
+      <code>limit</code>
+      to the results.</li>
+    <li><code>staticMap.url</code>: the default
+      <code>style</code>
+      is
+      <code>mapbox/streets-v12</code>.</li>
+  </ul>
+
+  <h2>Key</h2>
+  <p>
+    To restrict the token, make a token for your application and add
+    <a href="https://docs.mapbox.com/accounts/guides/tokens/#url-restrictions">URL restrictions</a>
+    to it. To keep the token on your server, pass the URL of your proxy as
+    <code>baseUrl</code>, and omit
+    <code>accessToken</code>.
+  </p>
+
+  <p role="note">
+    <strong>Warning:</strong>
+    without
+    <code>baseUrl</code>, the URL that
+    <code>staticMap.url</code>
+    gives contains the key. Use a key that you restricted at the provider, or a proxy. A proxy must
+    send the path without change. It must not decode
+    <code>%2F</code>
+    in a path.
+  </p>
+
+  <h2>Example</h2>
+  <Example @title="Geocoding and directions with Mapbox" @source={{source}} @map={{false}}>
+    <:default><MapboxExample /></:default>
+    <:note>Recorded response. Add your token to call the live API:
+      <code>mapbox({ accessToken: 'YOUR_TOKEN' })</code>.</:note>
+  </Example>
+</template>

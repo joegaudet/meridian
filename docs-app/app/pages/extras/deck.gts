@@ -1,0 +1,112 @@
+import Example from 'docs-app/components/example'
+import Code from 'docs-app/components/code'
+import DeckExample from './examples/deck.gts'
+import deckSource from './examples/deck.gts?raw'
+
+const INSTALL = `pnpm add @meridian-ts/deck @deck.gl/core @deck.gl/mapbox @deck.gl/layers`
+
+const TRIGGERS = `const radius = (city: City) => Math.sqrt(city.population) * this.scale
+
+<deck.Layer
+  @type={{ScatterplotLayer}}
+  @data={{this.cities}}
+  @props={{hash
+    getRadius=this.radius
+    updateTriggers=(hash getRadius=this.scale)
+  }}
+/>`
+
+const PICK = `<deck.Layer
+  @type={{ScatterplotLayer}}
+  @data={{this.cities}}
+  @props={{hash getPosition=this.position pickable=true onClick=this.showCity}}
+/>`
+
+<template>
+  <p>
+    <code>@meridian-ts/deck</code>
+    puts
+    <a href="https://deck.gl/">deck.gl</a>
+    layers on a Meridian map. deck.gl draws a very large number of points, lines and shapes on the
+    GPU. The component loads
+    <code>@deck.gl/mapbox</code>
+    with a dynamic import. You import the layer classes that you use.
+  </p>
+  <Code @code={{INSTALL}} />
+
+  <h2>The overlay and its layers</h2>
+  <p>
+    Put
+    <code>&lt;Deck&gt;</code>
+    in the block of the map, and give it the
+    <code>map</code>
+    value of the block. Each
+    <code>&lt;deck.Layer&gt;</code>
+    in its block is one layer of the overlay, in template sequence. A layer is on the overlay while
+    its component is in the template.
+  </p>
+  <table>
+    <thead><tr><th scope="col">Argument</th><th scope="col">Value</th></tr></thead>
+    <tbody>
+      <tr><td><code>@type</code></td><td>A deck.gl layer class, for example
+          <code>ScatterplotLayer</code>.</td></tr>
+      <tr><td><code>@data</code></td><td>The data of the layer.</td></tr>
+      <tr><td><code>@props</code></td><td>All other props of the layer: accessors, colours,
+          <code>pickable</code>,
+          <code>onClick</code>.</td></tr>
+      <tr><td><code>@id</code></td><td>The layer id. The default is a unique id.</td></tr>
+    </tbody>
+  </table>
+  <Example @title="A ScatterplotLayer and an ArcLayer" @source={{deckSource}}>
+    <DeckExample />
+  </Example>
+
+  <h2>How a change works</h2>
+  <p>
+    When an argument changes, the component makes a new layer object with the same id. This is the
+    deck.gl method: deck.gl compares the props of the two objects and keeps the data on the GPU. The
+    slider in the example changes
+    <code>getRadius</code>, and deck.gl changes only the radius.
+  </p>
+  <p>
+    Keep
+    <code>@data</code>
+    and the accessor functions stable: define them one time, not in a getter that makes a new value
+    for each render. When an accessor function reads a value that changes, tell deck.gl with
+    <code>updateTriggers</code>.
+  </p>
+  <Code @code={{TRIGGERS}} />
+
+  <h2>Interleaved</h2>
+  <p>
+    By default, deck.gl draws in its own canvas above the map. With
+    <code>@interleaved=\{{true}}</code>, deck.gl draws into the WebGL context of the map. Then a
+    deck.gl layer can go between the layers of the style: give it the
+    <code>beforeId</code>
+    prop with the id of a style layer. 3D shapes of the map and of deck.gl also hide each other
+    correctly. The
+    <a href="https://deck.gl/docs/api-reference/mapbox/mapbox-overlay">MapboxOverlay page</a>
+    of the deck.gl documentation describes the two modes.
+  </p>
+  <p>
+    The component reads
+    <code>@interleaved</code>
+    and
+    <code>@options</code>
+    one time, when the overlay starts. To change the mode later, render the component again, as the
+    example does.
+  </p>
+
+  <h2>Clicks</h2>
+  <p>
+    Set
+    <code>pickable</code>
+    on a layer, and give it
+    <code>onClick</code>
+    or
+    <code>onHover</code>. The handler gets the deck.gl picking information: its
+    <code>object</code>
+    is the item of your data.
+  </p>
+  <Code @code={{PICK}} />
+</template>

@@ -1,0 +1,11 @@
+{
+  "matrixId": "d3f94d55-65a0-4b73-94f7-f65817b09980",
+  "matrix": {
+    "numOrigins": 3,
+    "numDestinations": 3,
+    "distances": [0, 4708189, 2835632, 4702095, 0, 2829359, 2837455, 2835478, 0]
+  },
+  "regionDefinition": {
+    "type": "world"
+  }
+}

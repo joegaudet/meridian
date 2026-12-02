@@ -1,0 +1,55 @@
+{
+  "name": "@meridian-ts/stadia",
+  "version": "0.0.0",
+  "description": "Meridian adapter for Stadia Maps: geocoding, routing, elevation, time zone and static maps.",
+  "keywords": [
+    "meridian",
+    "stadia",
+    "geocoding routing stadiamaps",
+    "gis"
+  ],
+  "license": "MIT",
+  "author": "Joe Gaudet joe@joegaudet.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joegaudet/meridian.git",
+    "directory": "packages/stadia"
+  },
+  "homepage": "https://joegaudet.com/meridian/",
+  "bugs": "https://github.com/joegaudet/meridian/issues",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE.md",
+    "NOTICE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "prepack": "node ../../scripts/legal-files.mjs ."
+  },
+  "dependencies": {
+    "@meridian-ts/core": "workspace:^",
+    "@meridian-ts/pelias": "workspace:^",
+    "@meridian-ts/valhalla": "workspace:^"
+  },
+  "devDependencies": {
+    "@meridian-ts/conformance": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

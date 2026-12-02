@@ -1,0 +1,99 @@
+{
+  "places": [
+    {
+      "types": [
+        "vegetarian_restaurant",
+        "vegan_restaurant",
+        "chinese_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "formattedAddress": "367 Pitt St, Sydney NSW 2000, Australia",
+      "websiteUri": "http://www.motherchusvegetarian.com.au/",
+      "displayName": {
+        "text": "Mother Chu's Vegetarian Kitchen",
+        "languageCode": "en"
+      },
+      "id": "ChIJS8Y8Fj2uEmsRGAFKBuB7qPk",
+      "location": {
+        "latitude": -33.8771,
+        "longitude": 151.2076
+      },
+      "addressComponents": [
+        {
+          "longText": "367",
+          "shortText": "367",
+          "types": ["street_number"],
+          "languageCode": "en-US"
+        },
+        {
+          "longText": "Pitt Street",
+          "shortText": "Pitt St",
+          "types": ["route"],
+          "languageCode": "en"
+        },
+        {
+          "longText": "Sydney",
+          "shortText": "Sydney",
+          "types": ["locality", "political"],
+          "languageCode": "en"
+        },
+        {
+          "longText": "New South Wales",
+          "shortText": "NSW",
+          "types": ["administrative_area_level_1", "political"],
+          "languageCode": "en"
+        },
+        {
+          "longText": "Australia",
+          "shortText": "AU",
+          "types": ["country", "political"],
+          "languageCode": "en"
+        },
+        {
+          "longText": "2000",
+          "shortText": "2000",
+          "types": ["postal_code"],
+          "languageCode": "en-US"
+        }
+      ],
+      "viewport": {
+        "low": {
+          "latitude": -33.8785,
+          "longitude": 151.2062
+        },
+        "high": {
+          "latitude": -33.8758,
+          "longitude": 151.2089
+        }
+      }
+    },
+    {
+      "types": [
+        "vegan_restaurant",
+        "thai_restaurant",
+        "vegetarian_restaurant",
+        "indian_restaurant",
+        "italian_restaurant",
+        "american_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "formattedAddress": "175 First Ave, Five Dock NSW 2046, Australia",
+      "websiteUri": "http://www.veggosizzle.com.au/",
+      "displayName": {
+        "text": "Veggo Sizzle - Vegan & Vegetarian Restaurant, Five Dock, Sydney",
+        "languageCode": "en"
+      },
+      "id": "ChIJtwapWjeuEmsRcxV5JARHpSk",
+      "location": {
+        "latitude": -33.8676,
+        "longitude": 151.1294
+      }
+    }
+  ]
+}

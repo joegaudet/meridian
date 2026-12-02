@@ -1,0 +1,56 @@
+{
+  "routes": [
+    {
+      "id": "1793a897-0843-4957-ab63-c61e0f13aff2",
+      "sections": [
+        {
+          "id": "c3e300ab-a880-4fab-9bb2-702355b2bf6b",
+          "type": "vehicle",
+          "actions": [
+            {
+              "action": "depart",
+              "duration": 126,
+              "instruction": "Head toward Chausseestraße on Invalidenstraße. Go for 1.2 km.",
+              "offset": 0
+            },
+            {
+              "action": "arrive",
+              "duration": 0,
+              "instruction": "Arrive at Invalidenstraße.",
+              "offset": 78
+            }
+          ],
+          "departure": {
+            "time": "2019-12-05T15:15:56+01:00",
+            "place": {
+              "type": "place",
+              "location": {
+                "lat": 52.53100287169218,
+                "lng": 13.38464098982513
+              }
+            }
+          },
+          "arrival": {
+            "time": "2019-12-05T15:18:02+01:00",
+            "place": {
+              "type": "place",
+              "location": {
+                "lat": 52.52639072947204,
+                "lng": 13.368653766810894
+              }
+            }
+          },
+          "summary": {
+            "duration": 126,
+            "length": 1200,
+            "currentWeight": 2530
+          },
+          "polyline": "BG2znmkDi89wZ9ChKAA1IvfAArH5cAArHvbAA1CrJAArF5SAAtP9yBAAT1E3E3QAA_BrH3M9sBAA_F5SAA3KlkBAA1EtNAApB_DAAhC1EAApB1I_D5OAA3ErPAApFtTAAtN_wBAA1GtVAA5U3lCAA_DhOAA3KliBAAtXjvCAArDtLAA1EhQAA1CrJAA_BrFAAvbl9CAAhIvZ_FtTrDtLAAV1I1CtNAA1E3QAArLnoB1G5YAAhGhSpBrFAAhC1GAA1FxT",
+          "transport": {
+            "mode": "car"
+          }
+        }
+      ]
+    }
+  ]
+}

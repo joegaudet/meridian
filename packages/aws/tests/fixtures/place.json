@@ -1,0 +1,51 @@
+{
+  "PlaceId": "<Redacted>",
+  "PlaceType": "PointOfInterest",
+  "Title": "London Eye",
+  "Address": {
+    "Label": "London Eye, County Hall, Westminster Bridge Road, London, SE1 7, United Kingdom",
+    "Country": {
+      "Code2": "GB",
+      "Code3": "GBR",
+      "Name": "United Kingdom"
+    },
+    "Region": {
+      "Name": "England"
+    },
+    "SubRegion": {
+      "Code": "LDN",
+      "Name": "London"
+    },
+    "Locality": "London",
+    "District": "Waterloo",
+    "PostalCode": "SE1 7",
+    "Street": "County Hall, Westminster Bridge Road",
+    "StreetComponents": [
+      {
+        "BaseName": "County Hall, Westminster Bridge Road",
+        "Language": "en-GB"
+      }
+    ]
+  },
+  "Position": [-0.11953, 51.50336],
+  "Categories": [
+    {
+      "Id": "tourist_attraction",
+      "Name": "Tourist Attraction",
+      "LocalizedName": "Tourist Attraction",
+      "Primary": true
+    },
+    {
+      "Id": "landmark-attraction",
+      "Name": "Landmark-Attraction",
+      "LocalizedName": "Landmark-Attraction",
+      "Primary": false
+    },
+    {
+      "Id": "residential_area-building",
+      "Name": "Residential Area-Building",
+      "LocalizedName": "Residential Area/Building",
+      "Primary": false
+    }
+  ]
+}

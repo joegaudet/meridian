@@ -1,0 +1,84 @@
+{
+  "routes": {
+    "fieldAliases": {},
+    "geometryType": "esriGeometryPolyline",
+    "spatialReference": {
+      "wkid": 4326,
+      "latestWkid": 4326
+    },
+    "features": [
+      {
+        "attributes": {
+          "Name": "Location 1 - Location 3",
+          "Total_TravelTime": 14.758,
+          "Total_Miles": 5.491,
+          "Total_Kilometers": 8.837
+        },
+        "geometry": {
+          "paths": [[[-122.68838, 45.51262]], [[-122.69019, 45.52206]]]
+        }
+      }
+    ]
+  },
+  "directions": [
+    {
+      "routeId": 1,
+      "routeName": "Location 1 - Location 3",
+      "summary": {
+        "totalLength": 5.491,
+        "totalTime": 14.758,
+        "totalDriveTime": 14.758,
+        "envelope": {
+          "xmin": -122.69257,
+          "ymin": 45.51262,
+          "xmax": -122.61497,
+          "ymax": 45.53422,
+          "spatialReference": {
+            "wkid": 4326,
+            "latestWkid": 4326
+          }
+        }
+      },
+      "features": [
+        {
+          "attributes": {
+            "length": 0,
+            "time": 0,
+            "text": "Salga desde Location 1",
+            "ETA": 1607894119000,
+            "arriveTimeUTC": 1607922919000,
+            "maneuverType": "esriDMTDepart"
+          },
+          "compressedGeometry": "+gm5a9-1vvvvvh+nnn9tf+0+0",
+          "strings": [
+            {
+              "string": "9:15 PM",
+              "stringType": "esriDSTEstimatedArrivalTime"
+            },
+            {
+              "string": "Location 1",
+              "stringType": "esriDSTStreetName"
+            }
+          ]
+        },
+        {
+          "attributes": {
+            "length": 0.024,
+            "time": 0.054,
+            "text": "Vaya hacia el noreste",
+            "ETA": 1607894119000,
+            "arriveTimeUTC": 1607922919000,
+            "maneuverType": "esriDMTStraight"
+          },
+          "compressedGeometry": "+gm5a9-1vvvvvh+nnn9tf+8a+j6+1h7+59i",
+          "strings": [
+            {
+              "string": "9:15 PM",
+              "stringType": "esriDSTEstimatedArrivalTime"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

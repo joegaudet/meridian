@@ -1,0 +1,71 @@
+{
+  "bbox": [-77.036547, 38.897675, -77.036547, 38.897675],
+  "features": [
+    {
+      "geometry": {
+        "coordinates": [-77.036547, 38.897675],
+        "type": "Point"
+      },
+      "properties": {
+        "accuracy": "point",
+        "confidence": 1,
+        "continent": "North America",
+        "continent_gid": "whosonfirst:continent:102191575",
+        "country": "United States",
+        "country_a": "USA",
+        "country_code": "US",
+        "country_gid": "whosonfirst:country:85633793",
+        "county": "District of Columbia",
+        "county_a": "DI",
+        "county_gid": "whosonfirst:county:1377370667",
+        "gid": "openaddresses:address:us/dc/statewide:aa53d4bd0fe295be",
+        "housenumber": "1600",
+        "id": "us/dc/statewide:aa53d4bd0fe295be",
+        "label": "1600 Pennsylvania Avenue NW, Washington, DC, USA",
+        "layer": "address",
+        "locality": "Washington",
+        "locality_gid": "whosonfirst:locality:85931779",
+        "match_type": "exact",
+        "name": "1600 Pennsylvania Avenue NW",
+        "neighbourhood": "White House Grounds",
+        "neighbourhood_gid": "whosonfirst:neighbourhood:1108724059",
+        "postalcode": "20500",
+        "region": "District of Columbia",
+        "region_a": "DC",
+        "region_gid": "whosonfirst:region:85688741",
+        "source": "openaddresses",
+        "source_id": "us/dc/statewide:aa53d4bd0fe295be",
+        "street": "Pennsylvania Avenue NW"
+      },
+      "type": "Feature"
+    }
+  ],
+  "geocoding": {
+    "attribution": "https://stadiamaps.com/attribution",
+    "engine": {
+      "name": "Theseus",
+      "version": "1.0"
+    },
+    "query": {
+      "lang": {
+        "defaulted": true,
+        "iso6391": "en",
+        "iso6393": "eng",
+        "name": "English",
+        "via": "default"
+      },
+      "parsed_text": {
+        "housenumber": "1600",
+        "street": "pennsylvania ave nw"
+      },
+      "parser": "libpostal",
+      "private": false,
+      "querySize": 20,
+      "size": 10,
+      "text": "1600 Pennsylvania Ave NW"
+    },
+    "timestamp": 1679043782383,
+    "version": "0.2"
+  },
+  "type": "FeatureCollection"
+}

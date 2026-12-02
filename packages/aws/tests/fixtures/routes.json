@@ -1,0 +1,74 @@
+{
+  "LegGeometryFormat": "Simple",
+  "Notices": [],
+  "Routes": [
+    {
+      "Legs": [
+        {
+          "Geometry": {
+            "LineString": [
+              [-123.1180883, 49.2824349],
+              [-123.0203051, 49.2328499]
+            ]
+          },
+          "TravelMode": "Car",
+          "Type": "Vehicle",
+          "VehicleLegDetails": {
+            "AfterTravelSteps": [],
+            "Arrival": {
+              "Place": {
+                "ChargingStation": false,
+                "OriginalPosition": [-123.020098, 49.232872],
+                "Position": [-123.0203051, 49.2328499]
+              }
+            },
+            "Departure": {
+              "Place": {
+                "ChargingStation": false,
+                "OriginalPosition": [-123.1181051, 49.282423],
+                "Position": [-123.1180883, 49.2824349]
+              }
+            },
+            "TravelSteps": [
+              {
+                "Distance": 1288,
+                "Duration": 102,
+                "Type": "Depart"
+              },
+              {
+                "Distance": 262,
+                "Duration": 24,
+                "Type": "Ramp"
+              },
+              {
+                "Distance": 1356,
+                "Duration": 134,
+                "Type": "Turn"
+              },
+              {
+                "Distance": 7092,
+                "Duration": 568,
+                "Type": "Keep"
+              },
+              {
+                "Distance": 65,
+                "Duration": 26,
+                "Type": "Turn"
+              },
+              {
+                "Distance": 50,
+                "Duration": 18,
+                "Type": "Turn"
+              },
+              {
+                "Distance": 0,
+                "Duration": 0,
+                "Type": "Arrive"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

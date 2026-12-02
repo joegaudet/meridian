@@ -1,0 +1,53 @@
+{
+  "ResultItems": [
+    {
+      "PlaceId": "<Redacted>",
+      "PlaceType": "PointOfInterest",
+      "Title": "Stanley Park",
+      "Address": {
+        "Label": "Stanley Park, Stanley Park Dr, Vancouver, BC V6G, Canada",
+        "Country": {
+          "Code2": "CA",
+          "Code3": "CAN",
+          "Name": "Canada"
+        },
+        "Region": {
+          "Code": "BC",
+          "Name": "British Columbia"
+        },
+        "SubRegion": {
+          "Name": "Metro Vancouver"
+        },
+        "Locality": "Vancouver",
+        "District": "Stanley Park",
+        "PostalCode": "V6G",
+        "Street": "Stanley Park Dr",
+        "StreetComponents": [
+          {
+            "BaseName": "Stanley Park",
+            "Type": "Dr",
+            "TypePlacement": "AfterBaseName",
+            "TypeSeparator": " ",
+            "Language": "en"
+          }
+        ]
+      },
+      "Position": [-123.13593, 49.29716],
+      "Distance": 4405,
+      "Categories": [
+        {
+          "Id": "park-recreation_area",
+          "Name": "Park-Recreation Area",
+          "LocalizedName": "Park-Recreation Area",
+          "Primary": true
+        },
+        {
+          "Id": "tourist_attraction",
+          "Name": "Tourist Attraction",
+          "LocalizedName": "Tourist Attraction",
+          "Primary": false
+        }
+      ]
+    }
+  ]
+}
