@@ -31,3 +31,7 @@ To restrict the token, make a token for your application and add
 - `places.nearby` accepts one category. Without a category, it uses the reverse lookup of the
   Search Box API, and ignores `radius`.
 - `routing.isochrone` makes one request for `minutes` and one request for `meters`.
+
+**Warning:** without `baseUrl`, the URL that `staticMap.url` gives contains the key. Use a key that you restricted at the provider, or a proxy.
+
+A proxy must send the path without change. It must not decode `%2F` in a path.

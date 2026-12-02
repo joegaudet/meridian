@@ -19,3 +19,5 @@ To use a proxy that adds the key, pass `baseUrl`.
 The place functions search the `venue` layer. Pelias has no documented category filter, so
 they ignore `categories`. `places.nearby` uses `/v1/reverse`, which permits a radius of 5 km
 at most.
+
+A proxy must send the path without change. It must not decode `%2F` in a path.

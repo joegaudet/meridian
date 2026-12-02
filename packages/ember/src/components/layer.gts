@@ -35,6 +35,7 @@ export default class Layer extends Component<LayerSignature> {
   readonly id = this.args.id ?? uniqueId('layer')
   private applied: Partial<LayerSignature['Args']> = {}
   private listening = false
+  private identity = ''
 
   private spec(): LayerSpecification {
     const { args } = this
@@ -52,12 +53,17 @@ export default class Layer extends Component<LayerSignature> {
     // Read: after a style load, the layer is not on the map.
     void ctx.styleEpoch
     const { paint, layout, filter, minzoom, maxzoom, beforeId } = this.args
-    if (!ctx.alive) return
+    // MapLibre has no method to change these, so a change makes the layer again.
+    const { type, source, sourceLayer, metadata } = this.args
+    const identity = JSON.stringify([type, source, sourceLayer, metadata])
+    if (!ctx.ready) return
     const { map } = ctx
     this.listen()
+    if (map.getLayer(this.id) && identity !== this.identity) map.removeLayer(this.id)
     if (!map.getLayer(this.id)) {
       map.addLayer(this.spec(), beforeId && map.getLayer(beforeId) ? beforeId : undefined)
       this.applied = { paint, layout, filter, minzoom, maxzoom, beforeId }
+      this.identity = identity
       return
     }
     const before = this.applied
@@ -68,7 +74,10 @@ export default class Layer extends Component<LayerSignature> {
     if (before.minzoom !== minzoom || before.maxzoom !== maxzoom) {
       map.setLayerZoomRange(this.id, minzoom ?? 0, maxzoom ?? 24)
     }
-    if (before.beforeId !== beforeId) map.moveLayer(this.id, beforeId)
+    if (before.beforeId !== beforeId) {
+      // An id that is not in the style is an error in MapLibre: put the layer on top then.
+      map.moveLayer(this.id, beforeId && map.getLayer(beforeId) ? beforeId : undefined)
+    }
     return
   }
 
@@ -84,7 +93,7 @@ export default class Layer extends Component<LayerSignature> {
           map.getCanvas().style.cursor = this.args.cursor
         }
         if (this.args.cursor !== undefined && event === 'mouseleave') {
-          map.getCanvas().style.cursor = ''
+          map.getCanvas().style.cursor = this.args.ctx.cursor
         }
         this.args[arg]?.(e)
       }

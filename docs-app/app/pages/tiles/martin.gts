@@ -1,0 +1,92 @@
+import Code from 'docs-app/components/code'
+
+const TILEJSON = `<MeridianMap @mapStyle={{STYLE}} as |map|>
+  {{! The TileJSON of the "points" source. It gives the tile URL and the zoom range. }}
+  <map.Source @type="vector" @url="http://localhost:3000/points" as |source|>
+    <source.Layer @type="circle" @sourceLayer="points" @paint={{hash circle-color="#dc2626"}} />
+  </map.Source>
+</MeridianMap>`
+
+const TILES = `const TILES = ['http://localhost:3000/points/{z}/{x}/{y}']
+
+<template>
+  <MeridianMap @mapStyle={{STYLE}} as |map|>
+    <map.Source @type="vector" @tiles={{TILES}} @maxzoom={{14}} as |source|>
+      <source.Layer @type="circle" @sourceLayer="points" @paint={{hash circle-color="#dc2626"}} />
+    </map.Source>
+  </MeridianMap>
+</template>`
+
+const COMPOSITE = `<map.Source @type="vector" @url="http://localhost:3000/points,lines" as |source|>
+  <source.Layer @type="line" @sourceLayer="lines" @paint={{hash line-color="#2563eb"}} />
+  <source.Layer @type="circle" @sourceLayer="points" @paint={{hash circle-color="#dc2626"}} />
+</map.Source>`
+
+const STYLE = `<MeridianMap @mapStyle="http://localhost:3000/style/maplibre_demo" />`
+
+const SOURCE = '{sourceID}'
+const SOURCE_TILES = '{sourceID}/{z}/{x}/{y}'
+const COMPOSITE_SOURCE = '{source1},…,{sourceN}'
+const STYLE_SOURCE = 'style/{style}'
+
+<template>
+  <p>
+    <a href="https://maplibre.org/martin/">Martin</a>
+    is a tile server from the MapLibre project. It makes vector tiles from PostGIS tables and
+    functions, and it serves MBTiles and PMTiles files. Its default port is 3000.
+  </p>
+
+  <h2>The endpoints</h2>
+  <p>
+    The
+    <a href="https://maplibre.org/martin/using/">endpoint list</a>
+    of Martin gives these URLs.
+  </p>
+  <table>
+    <thead><tr><th scope="col">URL</th><th scope="col">Content</th></tr></thead>
+    <tbody>
+      <tr><td><code>/catalog</code></td><td>The list of all sources</td></tr>
+      <tr><td><code>/{{SOURCE}}</code></td><td>The TileJSON of one source</td></tr>
+      <tr><td><code>/{{SOURCE_TILES}}</code></td><td>The tiles of one source</td></tr>
+      <tr><td><code>/{{COMPOSITE_SOURCE}}</code></td><td>The TileJSON of a composite source</td></tr>
+      <tr><td><code>/{{STYLE_SOURCE}}</code></td><td>A style that Martin serves</td></tr>
+    </tbody>
+  </table>
+
+  <h2>A source from its TileJSON</h2>
+  <p>
+    Give the TileJSON URL to
+    <code>@url</code>. For a table source, the name of the source layer is the name of the table.
+    For a function source, it is the name of the function.
+  </p>
+  <Code @code={{TILEJSON}} />
+
+  <h2>A source from the tile URL</h2>
+  <p>
+    You can also give the tile URL template to
+    <code>@tiles</code>. Then MapLibre does not request the TileJSON, so set the zoom range.
+  </p>
+  <Code @code={{TILES}} />
+
+  <h2>Composite sources</h2>
+  <p>
+    Put a comma between source names to get them in one tile. This decreases the number of requests.
+    Each source is a source layer with the name of that source. The
+    <a href="https://maplibre.org/martin/using-with-maplibre/">MapLibre page</a>
+    of the Martin documentation shows this.
+  </p>
+  <Code @code={{COMPOSITE}} />
+
+  <h2>A style from Martin</h2>
+  <p>
+    Martin can serve style files. Give the style URL to
+    <code>@mapStyle</code>.
+  </p>
+  <Code @code={{STYLE}} />
+
+  <h2>CORS</h2>
+  <p>
+    The browser requests the tiles from the origin of your application. If Martin is on a different
+    origin, make sure that it sends CORS headers for your origin.
+  </p>
+</template>

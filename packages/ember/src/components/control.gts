@@ -68,8 +68,15 @@ export default class Control<Extra = object> extends Component<ControlSignature<
     return control
   }
 
+  private announced = false
+
+  // After the render: the consumer can set state in `@onCreate`.
   private announce = (): undefined => {
-    if (this.control) this.args.onCreate?.(this.control)
+    const control = this.control
+    if (control && !this.announced) {
+      this.announced = true
+      queueMicrotask(() => this.args.onCreate?.(control))
+    }
     return
   }
 

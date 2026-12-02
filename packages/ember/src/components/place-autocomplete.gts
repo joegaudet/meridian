@@ -36,8 +36,8 @@ export interface PlaceAutocompleteSignature {
 
 /**
  * A place search box: a combobox (the WAI-ARIA pattern with a listbox popup). It has no styles;
- * `@meridian-ts/ember/theme.css` gives a default look. Attributes go to the `<input>`: give it
- * an `aria-label` or a `<label>`.
+ * `@meridian-ts/ember/theme.css` gives a default look. Attributes go to the `<input>`. The
+ * input has no name of its own: give it an `aria-label`, or an `id` and a `<label for>`.
  */
 export default class PlaceAutocomplete extends Component<PlaceAutocompleteSignature> {
   private id = guidFor(this)
@@ -69,9 +69,18 @@ export default class PlaceAutocomplete extends Component<PlaceAutocompleteSignat
     return error instanceof Error ? error : new Error(String(error))
   }
 
-  /** The list shows when there is something to show: places, the empty state or an error. */
-  private get expanded(): boolean {
-    return this.open && (this.results.value !== undefined || this.error !== undefined)
+  /**
+   * `true` when the popup shows something: places, an error, or the `:empty` block. A template
+   * knows if the consumer gave that block, so the template passes it.
+   */
+  private isExpanded = (hasEmptyBlock: boolean): boolean => {
+    if (!this.open) return false
+    if (this.error) return true
+    return this.places.length > 0 || (hasEmptyBlock && this.results.value !== undefined)
+  }
+
+  private get listId(): string | undefined {
+    return this.open && !this.error && this.places.length > 0 ? `${this.id}-list` : undefined
   }
 
   private get activeId(): string | undefined {
@@ -128,66 +137,67 @@ export default class PlaceAutocomplete extends Component<PlaceAutocompleteSignat
   private keepFocus = (event: Event) => event.preventDefault()
 
   <template>
-    <div
-      class="meridian-autocomplete"
-      data-open={{if this.expanded "true"}}
-      data-loading={{if this.results.isLoading "true"}}
-    >
-      <input
-        class="meridian-autocomplete__input"
-        type="text"
-        role="combobox"
-        autocomplete="off"
-        spellcheck="false"
-        aria-label="Search places"
-        aria-autocomplete="list"
-        aria-expanded={{if this.expanded "true" "false"}}
-        aria-controls="{{this.id}}-list"
-        aria-activedescendant={{this.activeId}}
-        value={{this.text}}
-        {{on "input" this.input}}
-        {{on "keydown" this.keydown}}
-        {{on "blur" this.close}}
-        ...attributes
-      />
-      {{#if this.expanded}}
-        {{#if this.error}}
-          <div class="meridian-autocomplete__status" role="alert">
-            {{#if (has-block "error")}}
-              {{yield this.error to="error"}}
-            {{else}}
-              {{this.error.message}}
-            {{/if}}
-          </div>
-        {{else if this.places.length}}
-          <ul
-            class="meridian-autocomplete__list"
-            id="{{this.id}}-list"
-            role="listbox"
-            aria-label={{if @listLabel @listLabel "Places"}}
-          >
-            {{#each this.places as |place index|}}
-              {{! The keyboard works on the input, which owns the list (the combobox pattern). }}
-              <li
-                class="meridian-autocomplete__option"
-                id={{this.optionId index}}
-                role="option"
-                aria-selected={{if (this.isActive index) "true" "false"}}
-                {{on "mousedown" this.keepFocus}}
-                {{on "click" (fn this.select place)}}
-              >
-                {{#if (has-block "option")}}
-                  {{yield place (this.isActive index) to="option"}}
-                {{else}}
-                  {{place.label}}
-                {{/if}}
-              </li>
-            {{/each}}
-          </ul>
-        {{else if (has-block "empty")}}
-          <div class="meridian-autocomplete__status" role="status">{{yield to="empty"}}</div>
+    {{#let (this.isExpanded (has-block "empty")) as |expanded|}}
+      <div
+        class="meridian-autocomplete"
+        data-open={{if expanded "true"}}
+        data-loading={{if this.results.isLoading "true"}}
+      >
+        <input
+          class="meridian-autocomplete__input"
+          type="text"
+          role="combobox"
+          autocomplete="off"
+          spellcheck="false"
+          aria-autocomplete="list"
+          aria-expanded={{if expanded "true" "false"}}
+          aria-controls={{this.listId}}
+          aria-activedescendant={{this.activeId}}
+          value={{this.text}}
+          {{on "input" this.input}}
+          {{on "keydown" this.keydown}}
+          {{on "blur" this.close}}
+          ...attributes
+        />
+        {{#if expanded}}
+          {{#if this.error}}
+            <div class="meridian-autocomplete__status" role="alert">
+              {{#if (has-block "error")}}
+                {{yield this.error to="error"}}
+              {{else}}
+                {{this.error.message}}
+              {{/if}}
+            </div>
+          {{else if this.places.length}}
+            <ul
+              class="meridian-autocomplete__list"
+              id={{this.listId}}
+              role="listbox"
+              aria-label={{if @listLabel @listLabel "Places"}}
+            >
+              {{#each this.places as |place index|}}
+                {{! The keyboard works on the input, which owns the list (the combobox pattern). }}
+                <li
+                  class="meridian-autocomplete__option"
+                  id={{this.optionId index}}
+                  role="option"
+                  aria-selected={{if (this.isActive index) "true" "false"}}
+                  {{on "mousedown" this.keepFocus}}
+                  {{on "click" (fn this.select place)}}
+                >
+                  {{#if (has-block "option")}}
+                    {{yield place (this.isActive index) to="option"}}
+                  {{else}}
+                    {{place.label}}
+                  {{/if}}
+                </li>
+              {{/each}}
+            </ul>
+          {{else}}
+            <div class="meridian-autocomplete__status" role="status">{{yield to="empty"}}</div>
+          {{/if}}
         {{/if}}
-      {{/if}}
-    </div>
+      </div>
+    {{/let}}
   </template>
 }

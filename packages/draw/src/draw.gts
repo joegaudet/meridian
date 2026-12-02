@@ -60,7 +60,18 @@ const isUserFeature = (feature: DrawFeature) =>
 export default class Draw extends Component<DrawSignature> {
   @tracked private draw?: TerraDraw
   private shown?: DrawFeature[]
+  private epoch = this.args.map.context.styleEpoch
   private pending = false
+  private paused?: DrawFeature[]
+
+  // A new style drops the sources and layers of terra-draw, and terra-draw fails when they
+  // are gone. So stop it while they exist, and keep its features for the start after the load.
+  private pause = () => {
+    const draw = this.draw
+    if (!draw?.enabled) return
+    this.paused = draw.getSnapshot().filter(isUserFeature)
+    draw.stop()
+  }
 
   constructor(owner: unknown, args: DrawSignature['Args']) {
     super(owner as never, args)
@@ -101,6 +112,8 @@ export default class Draw extends Component<DrawSignature> {
         if (!this.isDestroying && draw.enabled) this.emit(draw)
       })
     })
+    map.context.beforeStyleChange.add(this.pause)
+    map.context.beforeRemove.add(this.stop)
     this.draw = draw
     this.args.onReady?.(draw)
   }
@@ -116,7 +129,17 @@ export default class Draw extends Component<DrawSignature> {
     const draw = this.draw
     const mode = this.args.mode ?? 'static'
     const features = this.args.features
-    if (!draw || !draw.enabled) return
+    const { context } = this.args.map
+    const epoch = context.styleEpoch
+    if (!draw || !context.ready) return
+    if (epoch !== this.epoch) {
+      // The new style has loaded. `pause` stopped terra-draw before the old style went away.
+      this.epoch = epoch
+      if (!draw.enabled) draw.start()
+      if (this.paused) draw.addFeatures(this.paused)
+      this.paused = undefined
+    }
+    if (!draw.enabled) return
     if (features && features !== this.shown) {
       this.shown = features
       draw.clear()
@@ -124,6 +147,11 @@ export default class Draw extends Component<DrawSignature> {
     }
     if (draw.getMode() !== mode) draw.setMode(mode)
     return
+  }
+
+  // Also before `map.remove()`: terra-draw draws on a later frame, and fails on a removed map.
+  private stop = () => {
+    if (this.draw?.enabled) this.draw.stop()
   }
 
   private clear = () => this.draw?.clear()
@@ -135,7 +163,10 @@ export default class Draw extends Component<DrawSignature> {
 
   override willDestroy() {
     super.willDestroy()
-    if (this.draw?.enabled && this.args.map.context.alive) this.draw.stop()
+    const { context } = this.args.map
+    context.beforeStyleChange.delete(this.pause)
+    context.beforeRemove.delete(this.stop)
+    if (context.alive) this.stop()
   }
 
   <template>

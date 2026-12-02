@@ -1,0 +1,101 @@
+import { maptiler } from '@meridian-ts/maptiler'
+import Code from 'docs-app/components/code'
+import Example from 'docs-app/components/example'
+import Functions from './functions.gts'
+import MaptilerExample from './examples/maptiler.gts'
+import source from './examples/maptiler.gts?raw'
+
+const INSTALL = `pnpm add @meridian-ts/core @meridian-ts/maptiler`
+
+const CONFIG = `import { defineMeridian } from '@meridian-ts/core'
+import { maptiler } from '@meridian-ts/maptiler'
+
+const provider = maptiler({ apiKey: 'YOUR_MAPTILER_API_KEY' })
+
+export const meridian = defineMeridian({
+  geocoding: provider,
+  elevation: provider,
+  staticMap: provider,
+  ipLocation: provider,
+})
+
+const places = await meridian.geocoding.forward('Zurich')`
+
+const PROVIDER = maptiler()
+
+<template>
+  <h2>Install</h2>
+  <Code @code={{INSTALL}} />
+  <Code @code={{CONFIG}} />
+
+  <h2>Options</h2>
+  <table>
+    <thead><tr><th scope="col">Option</th><th scope="col">Function</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>apiKey</code></th><td>The MapTiler API key. The adapter sends it as
+          the
+          <code>key</code>
+          query parameter. Omit it when
+          <code>baseUrl</code>
+          is your proxy.</td></tr>
+      <tr><th scope="row"><code>baseUrl</code></th><td>Your proxy. The adapter then sends no key.</td></tr>
+      <tr><th scope="row"><code>fetch</code></th><td>A replacement for the global
+          <code>fetch</code>, for a test.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Functions</h2>
+  <Functions @provider={{PROVIDER}} />
+
+  <h2>Limits and decisions</h2>
+  <ul>
+    <li>MapTiler accepts only ISO 639-1 language codes. Thus the adapter sends
+      <code>en</code>
+      for
+      <code>en-GB</code>.</li>
+    <li><code>geocoding.reverse</code>
+      applies
+      <code>limit</code>
+      to the results, because MapTiler accepts a limit larger than 1 only with one type filter.</li>
+    <li><code>elevation.at</code>
+      makes one request, and MapTiler accepts 50 positions in a request.</li>
+    <li><code>staticMap.url</code>: the default
+      <code>style</code>
+      is
+      <code>streets-v4</code>.</li>
+    <li>MapTiler gives no id for an IP location. The
+      <code>id</code>
+      of that place is its coordinates.</li>
+  </ul>
+
+  <h2>Key</h2>
+  <p>
+    To restrict the key, set the allowed HTTP origins of the key in your
+    <a href="https://docs.maptiler.com/guides/developer/credentials/api-key/#secure-key">MapTiler
+      account</a>. To keep the key on your server, pass the URL of your proxy as
+    <code>baseUrl</code>, and omit
+    <code>apiKey</code>.
+  </p>
+
+  <p role="note">
+    <strong>Warning:</strong>
+    without
+    <code>baseUrl</code>, the URL that
+    <code>staticMap.url</code>
+    gives contains the key. Use a key that you restricted at the provider, or a proxy. A proxy must
+    send the path without change. It must not decode
+    <code>%2F</code>
+    in a path.
+  </p>
+
+  <h2>Example</h2>
+  <Example
+    @title="Geocoding, elevation and IP location with MapTiler"
+    @source={{source}}
+    @map={{false}}
+  >
+    <:default><MaptilerExample /></:default>
+    <:note>Recorded response. Add your key to call the live API:
+      <code>maptiler({ apiKey: 'YOUR_KEY' })</code>.</:note>
+  </Example>
+</template>

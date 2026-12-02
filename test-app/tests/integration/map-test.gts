@@ -2,7 +2,7 @@ import { module, test } from 'qunit'
 import { render, settled } from '@ember/test-helpers'
 import { tracked } from '@glimmer/tracking'
 import { hash } from '@ember/helper'
-import { MeridianMap, type MoveEvent, type ViewState } from '@meridian-ts/ember'
+import { MeridianMap, type MapLib, type MoveEvent, type ViewState } from '@meridian-ts/ember'
 import { capture, EMPTY_STYLE, setupRenderingTest } from 'test-app/tests/helpers'
 
 module('Integration | MeridianMap', function (hooks) {
@@ -220,8 +220,8 @@ module('Integration | MeridianMap', function (hooks) {
   })
 
   test('it shows the loading block before the map is ready', async function (assert) {
-    let release!: (lib: unknown) => void
-    const mapLib = new Promise(resolve => (release = resolve))
+    let release!: (lib: MapLib) => void
+    const mapLib = new Promise<MapLib>(resolve => (release = resolve))
     const done = render(
       <template>
         <MeridianMap

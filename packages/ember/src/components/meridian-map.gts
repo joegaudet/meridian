@@ -8,6 +8,7 @@ import type {
   LngLatBoundsLike,
   Map as MapLibreMap,
   MapOptions,
+  PointLike,
   StyleSpecification,
   RequestParameters,
   GetResourceResponse,
@@ -34,6 +35,23 @@ import Control, {
 } from './control.gts'
 
 const waiter = buildWaiter('@meridian-ts/ember:map')
+
+const EMPTY_STYLE: StyleSpecification = { version: 8, sources: {}, layers: [] }
+
+// The reset value of each setting, for an argument that the template removes. `null` is not
+// correct for all: MapLibre reads `setRenderWorldCopies(null)` as `false`.
+const RESET: Record<string, unknown> = {
+  minZoom: null,
+  maxZoom: null,
+  minPitch: null,
+  maxPitch: null,
+  maxBounds: null,
+  renderWorldCopies: undefined,
+  projection: { type: 'mercator' },
+  sky: undefined,
+  // The defaults of the MapLibre style specification.
+  light: { anchor: 'viewport', color: '#ffffff', intensity: 0.5, position: [1.15, 210, 30] },
+}
 
 /** A custom protocol, for example the `pmtiles` protocol. See `maplibregl.addProtocol`. */
 export type Protocol = (
@@ -125,6 +143,12 @@ export interface MeridianMapSignature {
     light?: Parameters<MapLibreMap['setLight']>[0]
     /** The source must be a `<map.Source>` or a source of the style. */
     terrain?: Parameters<MapLibreMap['setTerrain']>[0]
+    /**
+     * Ids of layers of the style. The pointer events of the map then have `features`: the
+     * features of these layers at the pointer. A `<map.Layer>` needs none of this: it has its
+     * own `@onClick`.
+     */
+    interactiveLayerIds?: string[]
     /** The CSS cursor of the map canvas. */
     cursor?: string
     onLoad?: (map: MapLibreMap) => void
@@ -147,35 +171,44 @@ export default class MeridianMap extends Component<MeridianMapSignature> {
   @tracked private ctx?: MapContext
   private applied: Record<string, unknown> = {}
   private appliedEpoch = -1
-  private reconciling = false
+  /** `true` while Meridian changes the map to follow the arguments. */
+  private applying = false
 
   private attach = modifier((element: HTMLDivElement) => {
-    let cancelled = false
+    // The teardown must reach the map from its first moment: `this.ctx` is set only after the
+    // style loads, and a style can load late or never.
+    const state: { cancelled: boolean; map?: MapLibreMap; ctx?: MapContext } = { cancelled: false }
     const token = waiter.beginAsync()
     let done = false
     const finish = () => {
       if (!done) waiter.endAsync(token)
       done = true
     }
-    void this.start(element, () => cancelled, finish).catch((error: unknown) => {
+    void this.start(element, state, finish).catch((error: unknown) => {
       finish()
       this.onError({ error })
     })
     return () => {
-      cancelled = true
+      state.cancelled = true
       finish()
-      const ctx = this.ctx
-      if (ctx) {
-        ctx.alive = false
-        ctx.map.remove()
+      if (state.ctx) {
+        for (const hook of state.ctx.beforeRemove) hook()
+        state.ctx.alive = false
+      }
+      if (state.map) {
+        state.map.remove()
         this.args.onRemove?.()
       }
     }
   })
 
-  private async start(element: HTMLDivElement, cancelled: () => boolean, finish: () => void) {
+  private async start(
+    element: HTMLDivElement,
+    state: { cancelled: boolean; map?: MapLibreMap; ctx?: MapContext },
+    finish: () => void,
+  ) {
     const lib = await loadLib(this.args.mapLib)
-    if (cancelled()) return
+    if (state.cancelled) return
     for (const [name, protocol] of Object.entries(this.args.protocols ?? {})) {
       lib.addProtocol(name, protocol)
     }
@@ -186,8 +219,9 @@ export default class MeridianMap extends Component<MeridianMapSignature> {
       ...(bounds ? { bounds, fitBoundsOptions } : {}),
       ...toCamera({ ...view, ...this.args.viewState }),
       container: element,
-      style: this.args.mapStyle ?? { version: 8, sources: {}, layers: [] },
+      style: this.args.mapStyle ?? EMPTY_STYLE,
     })
+    state.map = map
     this.applied = { mapStyle: this.args.mapStyle, ...this.settings() }
     for (const handler of HANDLERS) {
       if (this.args[handler] === false) map[handler].disable()
@@ -198,29 +232,44 @@ export default class MeridianMap extends Component<MeridianMapSignature> {
       // MapLibre logs an error only when no listener exists, so `error` has its own listener.
       if (event === 'error') continue
       map.on(event as 'click', (e: object) => {
+        if (state.cancelled) return
         const handler = this.args[arg] as ((e: object) => void) | undefined
         if (CAMERA_EVENTS.has(event)) {
+          // A camera move that Meridian makes to follow the arguments is not news for the
+          // consumer. It also happens in a render, where the consumer must not set state.
+          if (this.applying) return
           handler?.(Object.assign(e, { viewState: readViewState(map) }))
           if (event === 'move') this.reconcile(map)
         } else {
+          if (handler) this.addFeatures(map, e)
           handler?.(e)
         }
       })
     }
-    map.on('error', this.onError)
+    map.on('error', event => {
+      if (!state.cancelled) this.onError(event)
+    })
 
     const ctx = new MapContext(map, lib)
+    state.ctx = ctx
     map.on('style.load', () => {
+      ctx.styleLoading = false
       if (this.ctx) ctx.styleEpoch++
     })
     await map.once('style.load')
-    if (cancelled()) {
-      map.remove()
-      return
-    }
+    if (state.cancelled) return
     this.ctx = ctx
     finish()
     this.args.onLoad?.(map)
+  }
+
+  /** Puts the features of `@interactiveLayerIds` on a pointer event. */
+  private addFeatures(map: MapLibreMap, event: object) {
+    const ids = this.args.interactiveLayerIds
+    const point = (event as { point?: PointLike }).point
+    if (!ids?.length || !point || !map.style?.loaded()) return
+    const layers = ids.filter(id => map.getLayer(id))
+    Object.assign(event, { features: map.queryRenderedFeatures(point, { layers }) })
   }
 
   private onError = (event: { error: unknown }) => {
@@ -241,13 +290,13 @@ export default class MeridianMap extends Component<MeridianMapSignature> {
    * not agree with the camera now, the consumer did not accept the move: put the camera back.
    */
   private reconcile(map: MapLibreMap) {
-    if (this.reconciling || this.args.viewState === undefined) return
+    if (this.applying || this.args.viewState === undefined) return
     if (cameraMatches(map, this.args.viewState)) return
-    this.reconciling = true
+    this.applying = true
     try {
       map.jumpTo(toCamera(this.args.viewState))
     } finally {
-      this.reconciling = false
+      this.applying = false
     }
   }
 
@@ -255,18 +304,32 @@ export default class MeridianMap extends Component<MeridianMapSignature> {
   private sync = (): undefined => {
     const ctx = this.ctx
     if (!ctx) return
+    // A setting can move the camera (a lower `@maxZoom`, `@maxBounds`, `@viewState`). The
+    // camera events of those moves do not go to the consumer.
+    this.applying = true
+    try {
+      this.apply(ctx)
+    } finally {
+      this.applying = false
+    }
+    return
+  }
+
+  private apply(ctx: MapContext) {
     const { map } = ctx
     const { applied, args } = this
 
     if (!sameJson(args.mapStyle, applied.mapStyle)) {
       // No diff: the components that the map yields add their sources and layers again when
       // `style.load` fires. A diff does not fire it.
-      map.setStyle(args.mapStyle ?? null, { diff: false })
+      for (const hook of ctx.beforeStyleChange) hook()
+      ctx.styleLoading = true
+      map.setStyle(args.mapStyle ?? EMPTY_STYLE, { diff: false })
       applied.mapStyle = args.mapStyle
     }
     for (const [name, setter] of Object.entries(SETTERS) as [keyof typeof SETTERS, string][]) {
       if (!sameJson(args[name], applied[name])) {
-        ;(map[setter as 'setMinZoom'] as (value: unknown) => void)(args[name] ?? null)
+        ;(map[setter as 'setMinZoom'] as (value: unknown) => void)(args[name] ?? RESET[name])
         applied[name] = args[name]
       }
     }
@@ -278,19 +341,24 @@ export default class MeridianMap extends Component<MeridianMapSignature> {
       }
     }
     if (args.cursor !== applied.cursor) {
-      map.getCanvas().style.cursor = args.cursor ?? ''
+      ctx.cursor = args.cursor ?? ''
+      map.getCanvas().style.cursor = ctx.cursor
       applied.cursor = args.cursor
     }
 
-    const newStyle = ctx.styleEpoch !== this.appliedEpoch
-    this.appliedEpoch = ctx.styleEpoch
+    // These need a loaded style. `style.load` raises the epoch, and this runs again.
+    const epoch = ctx.styleEpoch
+    if (ctx.styleLoading) return
+    const newStyle = epoch !== this.appliedEpoch
+    this.appliedEpoch = epoch
     for (const [name, setter] of Object.entries(STYLE_SETTERS) as [
       keyof typeof STYLE_SETTERS,
       string,
     ][]) {
       const value = args[name]
-      if ((newStyle && value !== undefined) || !sameJson(value, applied[name])) {
-        if (value !== undefined) (map[setter as 'setSky'] as (value: unknown) => void)(value)
+      const changed = !sameJson(value, applied[name])
+      if ((newStyle && value !== undefined) || changed) {
+        ;(map[setter as 'setSky'] as (value: unknown) => void)(value ?? RESET[name])
         applied[name] = value
       }
     }
@@ -300,21 +368,15 @@ export default class MeridianMap extends Component<MeridianMapSignature> {
     if (newStyle || !sameJson(terrain, applied.terrain)) {
       applied.terrain = terrain
       void Promise.resolve().then(() => {
-        if (!ctx.alive) return
+        if (!ctx.ready) return
         if (!terrain) map.setTerrain(null)
         else if (map.getSource(terrain.source)) map.setTerrain(terrain)
       })
     }
 
     if (args.viewState !== undefined && !cameraMatches(map, args.viewState)) {
-      this.reconciling = true
-      try {
-        map.jumpTo(toCamera(args.viewState))
-      } finally {
-        this.reconciling = false
-      }
+      map.jumpTo(toCamera(args.viewState))
     }
-    return
   }
 
   <template>

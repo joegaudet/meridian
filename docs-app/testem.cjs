@@ -20,6 +20,9 @@ if (typeof module !== 'undefined') {
     launch_in_ci: ['Chrome'],
     launch_in_dev: ['Chrome'],
     browser_start_timeout: 120,
+    // The guide has all examples in one page load, with deck.gl and terra-draw. Headless Chrome
+    // with software WebGL can be silent for more than the default 10 seconds.
+    browser_disconnect_timeout: 120,
     ...(chrome && { browser_paths: { Chrome: chrome } }),
     browser_args: {
       Chrome: {

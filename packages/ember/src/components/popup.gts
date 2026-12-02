@@ -48,7 +48,9 @@ export default class Popup extends Component<PopupSignature> {
       const popup = new ctx.lib.Popup(options)
         .setLngLat(toLngLat(lngLat))
         .setDOMContent(this.element)
-      popup.on('open', () => this.args.onOpen?.())
+      // `addTo` sends `open` at once, in the render. The consumer can set state in its handler,
+      // so call it after the render.
+      popup.on('open', () => queueMicrotask(() => this.args.onOpen?.()))
       popup.on('close', () => {
         if (!this.removing) this.args.onClose?.()
       })

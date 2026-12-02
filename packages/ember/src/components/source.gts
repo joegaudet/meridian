@@ -98,7 +98,7 @@ export default class Source extends Component<SourceSignature> {
     // Read: after a style load, the source is not on the map.
     void ctx.styleEpoch
     const spec = this.spec()
-    if (!ctx.alive) return
+    if (!ctx.ready) return
     const { map } = ctx
     const source = map.getSource(this.id)
     if (!source) {

@@ -12,6 +12,7 @@
 // Elevation: https://developers.arcgis.com/rest/elevation/elevation-at-many-points-post/
 // Polygon rings: https://developers.arcgis.com/rest/services-reference/enterprise/geometry-objects/
 import {
+  pathSegment,
   createHttp,
   MeridianError,
   ProviderError,
@@ -323,7 +324,7 @@ export function esri(options: EsriOptions): Provider {
       details: async (id, o = {}) => {
         const body = await get<{ placeDetails: EsriPlace }>(
           places,
-          `/places/${encodeURIComponent(id)}`,
+          `/places/${pathSegment(id)}`,
           { requestedFields: 'name,categories,address,location' },
           o,
         )

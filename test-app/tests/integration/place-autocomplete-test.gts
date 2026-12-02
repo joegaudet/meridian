@@ -33,13 +33,13 @@ module('Integration | PlaceAutocomplete', function (hooks) {
     assert.dom('input').hasAttribute('aria-expanded', 'true')
     assert.dom('[role="listbox"] [role="option"]').exists({ count: 2 })
     assert.dom('[role="option"]:first-child').hasText('Stanley Park, Testland')
-    const listId = this.element.querySelector('[role="listbox"]')!.id
+    const listId = document.querySelector('[role="listbox"]')!.id
     assert.dom('input').hasAttribute('aria-controls', listId)
     assert.deepEqual(
       calls.map(c => c.text),
       ['stan'],
     )
-    await a11yAudit(this.element)
+    await a11yAudit()
   })
 
   test('it makes no request for text shorter than @minLength', async function (assert) {
@@ -71,7 +71,7 @@ module('Integration | PlaceAutocomplete', function (hooks) {
     )
     await fillIn('input', 'stan')
     await triggerKeyEvent('input', 'keydown', 'ArrowDown')
-    const first = this.element.querySelector('[role="option"]')!
+    const first = document.querySelector('[role="option"]')!
     assert.dom('input').hasAttribute('aria-activedescendant', first.id)
     assert.dom(first).hasAttribute('aria-selected', 'true')
     await triggerKeyEvent('input', 'keydown', 'ArrowDown')

@@ -78,6 +78,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          # The install and the build must not find a write token in .git/config.
+          persist-credentials: false
 
       # A tag can point anywhere; only reviewed code on main gets published,
       # and only under the version the version PR gave it.

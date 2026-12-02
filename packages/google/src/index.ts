@@ -14,6 +14,7 @@
 // Geolocation API: https://developers.google.com/maps/documentation/geolocation/requests-geolocation
 // Terms: https://cloud.google.com/maps-platform/terms/maps-service-terms
 import {
+  pathSegment,
   createHttp,
   decodePolyline,
   MeridianError,
@@ -320,7 +321,7 @@ export function google(options: GoogleOptions = {}): Provider {
       details: async (id, o = {}) =>
         fromPlace(
           await places.get<GooglePlace>(
-            `/v1/places/${encodeURIComponent(id)}`,
+            `/v1/places/${pathSegment(id)}`,
             { fields: PLACE_FIELDS, languageCode: o.language },
             o,
           ),

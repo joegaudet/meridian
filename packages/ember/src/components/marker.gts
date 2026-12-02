@@ -59,7 +59,13 @@ export default class Marker extends Component<MarkerSignature> {
           this.args[arg]?.({ target: marker, lngLat: { lat, lng } })
         })
       }
-      marker.getElement().addEventListener('click', event => this.args.onClick?.(event))
+      marker.getElement().addEventListener('click', event => {
+        if (!this.args.onClick) return
+        // The marker is in the map element. Without this, the click is also a click on the
+        // map: `@onClick` of the map runs, and an open popup closes.
+        event.stopPropagation()
+        this.args.onClick(event)
+      })
       this.marker = marker
       return this.element
     }

@@ -120,6 +120,7 @@ function checkPlace(place: Place) {
   if (place.bbox) {
     const [west, south, east, north] = place.bbox
     expect(south, 'bbox south <= north').toBeLessThanOrEqual(north)
+    expect(west, 'bbox west <= east').toBeLessThanOrEqual(east)
     expect(isCoordinate(west, south) && isCoordinate(east, north), 'bbox order').toBe(true)
   }
   if (place.address?.countryCode) expect(place.address.countryCode).toMatch(/^[A-Z]{2}$/)
@@ -190,7 +191,7 @@ function checkShape(fn: CapabilityFunction, result: unknown, args: unknown[]) {
       for (const metres of result as number[]) expect(Number.isFinite(metres)).toBe(true)
       break
     case 'timezone.at':
-      expect(result).toMatch(/^[A-Za-z_]+\/[A-Za-z_/+-]+$/)
+      expect(result).toMatch(/^[A-Za-z_]+(\/[A-Za-z0-9_+-]+)*$/)
       break
     case 'staticMap.url':
       expect(() => new URL(result as string)).not.toThrow()
@@ -254,6 +255,7 @@ export function conformance(options: ConformanceOptions) {
             if (key) expect(result).not.toContain(key)
             return
           }
+          expect(requests.length, 'the adapter made a request').toBeGreaterThan(0)
           for (const request of requests) {
             expect(request.url.startsWith(PROXY), `${request.url} goes to the proxy`).toBe(true)
             if (key) expect(everywhere(request), 'no key').not.toContain(key)

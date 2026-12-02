@@ -1,5 +1,5 @@
 import Component from '@glimmer/component'
-import { tracked } from '@glimmer/tracking'
+import { cached, tracked } from '@glimmer/tracking'
 import { hash } from '@ember/helper'
 import { buildWaiter } from '@ember/test-waiters'
 import type { Layer } from '@deck.gl/core'
@@ -23,14 +23,16 @@ const DEFAULT_COLORS: Color[] = [
   [189, 0, 38],
 ]
 
-export interface HexClusterSignature<T> {
+// The callbacks take `never` parameters, so a function with a typed parameter is a valid
+// argument. A component that `<Deck>` yields cannot keep a type parameter.
+export interface HexClusterSignature {
   Args: {
     deck: DeckContext
     ctx: MapContext
     id?: string
-    data: readonly T[]
+    data: readonly unknown[]
     /** The coordinate of one point. Default: the point is a coordinate. */
-    getPosition?: (point: T) => LngLatLike
+    getPosition?: (point: never) => LngLatLike
     /** The H3 resolution, 0 to 15. Default: it follows the zoom of the map. */
     resolution?: number
     /** Colours from a low count to a high count. */
@@ -40,11 +42,11 @@ export interface HexClusterSignature<T> {
     extruded?: boolean
     /** Metres for each point of a column. Default 100. */
     elevationScale?: number
-    onClick?: (bin: HexBin<T>) => void
-    onHover?: (bin: HexBin<T> | undefined) => void
+    onClick?: (bin: HexBin<never>) => void
+    onHover?: (bin: HexBin<never> | undefined) => void
   }
   Blocks: {
-    default: [hex: { bins: HexBin<T>[]; max: number; resolution: number }]
+    default: [hex: { bins: HexBin<unknown>[]; max: number; resolution: number }]
   }
 }
 
@@ -58,11 +60,11 @@ interface Libs {
  * draws the cells with a colour for the count. The component loads `h3-js` and
  * `@deck.gl/geo-layers` with a dynamic import.
  */
-export default class HexCluster<T> extends Component<HexClusterSignature<T>> {
+export default class HexCluster extends Component<HexClusterSignature> {
   @tracked private libs?: Libs
   @tracked private zoom = this.args.ctx.map.getZoom()
 
-  constructor(owner: unknown, args: HexClusterSignature<T>['Args']) {
+  constructor(owner: unknown, args: HexClusterSignature['Args']) {
     super(owner as never, args)
     args.ctx.map.on('zoomend', this.onZoom)
     const token = waiter.beginAsync()
@@ -85,31 +87,37 @@ export default class HexCluster<T> extends Component<HexClusterSignature<T>> {
     return this.args.resolution ?? resolutionForZoom(this.zoom)
   }
 
-  private get bins(): HexBin<T>[] {
+  // Cached: the layer props and the block read these more than one time in a render.
+  @cached
+  private get bins(): HexBin<unknown>[] {
     if (!this.libs) return []
-    const getPosition = this.args.getPosition ?? ((point: T) => point as LngLatLike)
+    const getPosition = (this.args.getPosition ?? ((point: unknown) => point as LngLatLike)) as (
+      point: unknown,
+    ) => LngLatLike
     return binPoints(this.args.data, getPosition, this.resolution, this.libs.latLngToCell)
   }
 
+  @cached
   private get max(): number {
     return this.bins.reduce((max, bin) => Math.max(max, bin.count), 0)
   }
 
+  @cached
   private get props() {
     const colors = this.args.colorRange ?? DEFAULT_COLORS
     const max = this.max
     const { onClick, onHover } = this.args
     return {
-      getHexagon: (bin: HexBin<T>) => bin.hex,
-      getFillColor: (bin: HexBin<T>) =>
+      getHexagon: (bin: HexBin<unknown>) => bin.hex,
+      getFillColor: (bin: HexBin<unknown>) =>
         colors[Math.min(colors.length - 1, Math.floor((bin.count / (max + 1)) * colors.length))]!,
-      getElevation: (bin: HexBin<T>) => bin.count,
+      getElevation: (bin: HexBin<unknown>) => bin.count,
       elevationScale: this.args.elevationScale ?? 100,
       extruded: this.args.extruded ?? false,
       opacity: this.args.opacity ?? 0.7,
       pickable: Boolean(onClick || onHover),
-      onClick: (info: { object?: HexBin<T> }) => info.object && onClick?.(info.object),
-      onHover: (info: { object?: HexBin<T> }) => onHover?.(info.object),
+      onClick: (info: { object?: HexBin<never> }) => info.object && onClick?.(info.object),
+      onHover: (info: { object?: HexBin<never> }) => onHover?.(info.object),
       // deck.gl calls an accessor again only when its trigger changes.
       updateTriggers: { getFillColor: [max, colors] },
     }

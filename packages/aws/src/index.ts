@@ -7,6 +7,7 @@
 // Maps v2: API_geomaps_GetStaticMap.html
 // Examples: https://docs.aws.amazon.com/location/latest/developerguide/ (the "how to" pages)
 import {
+  pathSegment,
   createHttp,
   MeridianError,
   toLngLat,
@@ -172,6 +173,10 @@ function toRoute(route: AwsRoute): Route {
  */
 export function aws(options: AwsOptions): Provider {
   const { apiKey, region, baseUrl, fetch } = options
+  // The region is part of the host name of each request.
+  if (!/^[a-z0-9-]+$/.test(region)) {
+    throw new MeridianError(`not a valid AWS region: ${JSON.stringify(region)}`)
+  }
   const client = (service: 'places' | 'routes' | 'maps') =>
     createHttp({
       provider: 'aws',
@@ -263,11 +268,7 @@ export function aws(options: AwsOptions): Provider {
       },
       details: async (id, o = {}) =>
         toPlace(
-          await places.get<AwsPlace>(
-            `/v2/place/${encodeURIComponent(id)}`,
-            { language: o.language },
-            o,
-          ),
+          await places.get<AwsPlace>(`/v2/place/${pathSegment(id)}`, { language: o.language }, o),
         ),
     },
     routing: {

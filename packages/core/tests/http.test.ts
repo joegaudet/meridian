@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createHttp, ProviderError } from '../src/index'
+import { createHttp, MeridianError, pathSegment, ProviderError } from '../src/index'
 
 function fakeFetch(status: number, body: unknown) {
   const calls: { url: string; init?: RequestInit }[] = []
@@ -75,5 +75,37 @@ describe('createHttp', () => {
     const controller = new AbortController()
     controller.abort()
     await expect(http.get('/a', {}, { signal: controller.signal })).rejects.toThrow(/abort/i)
+  })
+})
+
+describe('pathSegment', () => {
+  it('encodes an id for one path segment', () => {
+    expect(pathSegment('a b?c')).toBe('a%20b%3Fc')
+  })
+
+  it('rejects an id that can change the path', () => {
+    for (const id of ['', '.', '..', 'a/b', 'a\\b', '../x']) {
+      expect(() => pathSegment(id), id).toThrow(MeridianError)
+    }
+  })
+})
+
+describe('createHttp errors', () => {
+  it('does not put the key in the message when fetch fails', async () => {
+    const fetch = (async (url: string) => {
+      throw new TypeError(`Failed to parse URL from ${url}`)
+    }) as unknown as typeof globalThis.fetch
+    const http = createHttp({
+      provider: 'demo',
+      defaultBaseUrl: 'https://x.test',
+      key: { param: 'key', value: 'SECRET' },
+      options: { fetch },
+    })
+    const error = (await http.get('/a', { q: 'private text' }).catch((e: unknown) => e)) as Error
+    expect(error).toBeInstanceOf(MeridianError)
+    expect(error.message).toContain('https://x.test/a')
+    expect(error.message).not.toContain('SECRET')
+    expect(error.message).not.toContain('private')
+    expect(String(error.cause ?? '')).not.toContain('SECRET')
   })
 })

@@ -4,6 +4,7 @@
 // Static maps: https://docs.stadiamaps.com/static-maps/
 // Authentication: https://docs.stadiamaps.com/authentication/
 import {
+  stylePath,
   createHttp,
   toLngLat,
   type AdapterOptions,
@@ -61,7 +62,7 @@ export function stadia(options: StadiaOptions = {}): Provider {
     },
     staticMap: {
       url: o => {
-        const url = tiles.url(`/static/${o.style ?? 'alidade_smooth'}.png`, {
+        const url = tiles.url(`/static/${stylePath(o.style ?? 'alidade_smooth')}.png`, {
           size: `${o.width}x${o.height}${o.scale === 2 ? '@2x' : ''}`,
           center: latLon(o.center),
           zoom: o.zoom,

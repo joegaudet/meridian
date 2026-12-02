@@ -66,6 +66,14 @@ export function cameraMatches(map: MapLibreMap, view: ViewStateInput | undefined
       (close(camera.center[0], center.lng) && close(camera.center[1], center.lat))) &&
     (camera.zoom === undefined || close(camera.zoom, map.getZoom())) &&
     (camera.bearing === undefined || close(camera.bearing, map.getBearing())) &&
-    (camera.pitch === undefined || close(camera.pitch, map.getPitch()))
+    (camera.pitch === undefined || close(camera.pitch, map.getPitch())) &&
+    (camera.padding === undefined || samePadding(camera.padding, map.getPadding()))
   )
+}
+
+const SIDES = ['top', 'bottom', 'left', 'right'] as const
+
+// MapLibre reads a side that is absent as 0.
+function samePadding(a: Partial<PaddingOptions>, b: Partial<PaddingOptions>): boolean {
+  return SIDES.every(side => (a[side] ?? 0) === (b[side] ?? 0))
 }

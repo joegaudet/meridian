@@ -6,6 +6,8 @@
 // Matrix v1: https://docs.mapbox.com/api/navigation/matrix/
 // Static Images: https://docs.mapbox.com/api/maps/static-images/
 import {
+  stylePath,
+  pathSegment,
   createHttp,
   MeridianError,
   ProviderError,
@@ -185,7 +187,7 @@ export function mapbox(options: MapboxOptions = {}): Provider {
           return places('/search/searchbox/v1/reverse', query, o)
         }
         return places(
-          `/search/searchbox/v1/category/${encodeURIComponent(category)}`,
+          `/search/searchbox/v1/category/${pathSegment(category)}`,
           {
             proximity: `${longitude},${latitude}`,
             // Mapbox accepts the radius in degrees. One degree of latitude is 111 320 m.
@@ -198,7 +200,7 @@ export function mapbox(options: MapboxOptions = {}): Provider {
       },
       details: async (id, o = {}) => {
         const body = await http.get<MapboxFeatures>(
-          `/search/searchbox/v1/retrieve/${encodeURIComponent(id)}`,
+          `/search/searchbox/v1/retrieve/${pathSegment(id)}`,
           // Mapbox makes `session_token` mandatory here. The adapter has no session, so each
           // request is a new session.
           { session_token: crypto.randomUUID(), language: o.language },
@@ -290,7 +292,7 @@ export function mapbox(options: MapboxOptions = {}): Provider {
         const pins = o.markers?.map(marker => `pin-s(${pair(marker)})`).join(',')
         const overlay = pins ? `${pins}/` : ''
         const size = `${o.width}x${o.height}${o.scale === 2 ? '@2x' : ''}`
-        const style = o.style ?? 'mapbox/streets-v12'
+        const style = stylePath(o.style ?? 'mapbox/streets-v12')
         return http.url(`/styles/v1/${style}/static/${overlay}${pair(o.center)},${o.zoom}/${size}`)
       },
     },

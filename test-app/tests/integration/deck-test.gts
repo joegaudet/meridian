@@ -14,6 +14,7 @@ const POINTS = [
   { at: [-122.0, 49.0] as [number, number] },
 ]
 const position = (d: { at: [number, number] }) => d.at
+const join = (ids: string[]) => ids.join(',')
 
 module('Integration | Deck', function (hooks) {
   setupRenderingTest(hooks)
@@ -39,7 +40,7 @@ module('Integration | Deck', function (hooks) {
             {{#if state.second}}
               <deck.Layer @type={{ScatterplotLayer}} @id="more" @data={{POINTS}} />
             {{/if}}
-            <span data-test-ids>{{deck.layerIds}}</span>
+            <span data-test-ids>{{join deck.layerIds}}</span>
           </Deck>
         </MeridianMap>
       </template>,
@@ -74,7 +75,7 @@ module('Integration | Deck', function (hooks) {
               <span data-test-bins>{{hex.bins.length}}</span>
               <span data-test-max>{{hex.max}}</span>
             </deck.HexCluster>
-            <span data-test-ids>{{deck.layerIds}}</span>
+            <span data-test-ids>{{join deck.layerIds}}</span>
           </Deck>
         </MeridianMap>
       </template>,

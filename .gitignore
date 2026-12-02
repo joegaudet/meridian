@@ -13,3 +13,4 @@ testem.log
 # scripts/legal-files.mjs copies these from the root at pack time; the root files are the only copies in git.
 packages/*/LICENSE.md
 packages/*/NOTICE
+docs/site/guide/

@@ -1,0 +1,76 @@
+import { photon } from '@meridian-ts/photon'
+import Code from 'docs-app/components/code'
+import Example from 'docs-app/components/example'
+import Functions from './functions.gts'
+import PhotonExample from './examples/photon.gts'
+import source from './examples/photon.gts?raw'
+
+const INSTALL = `pnpm add @meridian-ts/core @meridian-ts/photon`
+
+const CONFIG = `import { defineMeridian } from '@meridian-ts/core'
+import { photon } from '@meridian-ts/photon'
+
+export const meridian = defineMeridian({ geocoding: photon() })
+
+const places = await meridian.geocoding.forward('Stanley Park, Vancouver')`
+
+const PROVIDER = photon()
+
+<template>
+  <h2>Install</h2>
+  <Code @code={{INSTALL}} />
+  <Code @code={{CONFIG}} />
+
+  <h2>Options</h2>
+  <table>
+    <thead><tr><th scope="col">Option</th><th scope="col">Function</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>baseUrl</code></th><td>Your own Photon server, or your proxy. The
+          default is
+          <code>https://photon.komoot.io</code>.</td></tr>
+      <tr><th scope="row"><code>fetch</code></th><td>A replacement for the global
+          <code>fetch</code>, for a test.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Functions</h2>
+  <Functions @provider={{PROVIDER}} />
+
+  <h2>Limits and decisions</h2>
+  <ul>
+    <li>Photon is made for search-as-you-type. Thus
+      <code>autocomplete</code>
+      and
+      <code>forward</code>
+      are the same request.</li>
+    <li>The two functions send
+      <code>limit</code>,
+      <code>language</code>,
+      <code>proximity</code>
+      and
+      <code>bbox</code>. Photon has no country filter, so the adapter filters the results by
+      <code>countries</code>.</li>
+    <li><code>reverse</code>
+      sends
+      <code>limit</code>
+      and
+      <code>language</code>.</li>
+    <li>A category is the OpenStreetMap key and value, for example
+      <code>leisure:park</code>.</li>
+  </ul>
+
+  <h2>Key</h2>
+  <p>
+    The provider needs no key. To use your own server or a proxy, pass
+    <code>baseUrl</code>.
+  </p>
+
+  <h2>Example</h2>
+  <p>
+    The search box is
+    <code>&lt;map.GeocoderControl&gt;</code>. It calls
+    <code>geocoding.autocomplete</code>
+    while you type.
+  </p>
+  <Example @title="Search-as-you-type with Photon" @source={{source}}><PhotonExample /></Example>
+</template>

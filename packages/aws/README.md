@@ -59,3 +59,7 @@ the `key` parameter and sends the request to the host of the service.
 | `{baseUrl}/places/v2/…`      | `https://places.geo.{region}.amazonaws.com/v2/…`      |
 | `{baseUrl}/routes/v2/…`      | `https://routes.geo.{region}.amazonaws.com/v2/…`      |
 | `{baseUrl}/maps/v2/static/…` | `https://maps.geo.{region}.amazonaws.com/v2/static/…` |
+
+**Warning:** without `baseUrl`, the URL that `staticMap.url` gives contains the key. Use a key that you restricted at the provider, or a proxy.
+
+A proxy must send the path without change. It must not decode `%2F` in a path.

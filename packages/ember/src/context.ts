@@ -18,6 +18,29 @@ export class MapContext {
   @tracked styleEpoch = 0
   /** `false` after `map.remove()`. A component must not call the map then. */
   alive = true
+  /**
+   * `true` from `setStyle` to `style.load`. MapLibre refuses a new source or layer in that
+   * time, so a component waits for the next `styleEpoch`.
+   */
+  styleLoading = false
+  /**
+   * Functions that run just before the style changes, while the old sources and layers are
+   * still on the map. A package that owns sources of its own (for example the draw package)
+   * uses it to stop before MapLibre drops them.
+   */
+  readonly beforeStyleChange = new Set<() => void>()
+  /**
+   * Functions that run just before `map.remove()`. A package that draws on the map on a later
+   * frame (for example the draw package) uses it to stop first.
+   */
+  readonly beforeRemove = new Set<() => void>()
+  /** The `@cursor` of the map. A layer with `@cursor` puts it back when the pointer leaves. */
+  cursor = ''
+
+  /** `true` when a component can change the sources and layers of the map. */
+  get ready(): boolean {
+    return this.alive && !this.styleLoading
+  }
 
   readonly map: MapLibre.Map
   readonly lib: MapLib

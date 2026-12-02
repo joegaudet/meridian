@@ -2,7 +2,8 @@ import { module, test } from 'qunit'
 import { render, settled } from '@ember/test-helpers'
 import { tracked } from '@glimmer/tracking'
 import { hash } from '@ember/helper'
-import type { GeoJSONSource, StyleSpecification } from 'maplibre-gl'
+import type { FilterSpecification, GeoJSONSource, StyleSpecification } from 'maplibre-gl'
+import type * as GeoJSON from 'geojson'
 import { MeridianMap } from '@meridian-ts/ember'
 import { capture, EMPTY_STYLE, idle, POINTS, setupRenderingTest } from 'test-app/tests/helpers'
 
@@ -51,7 +52,7 @@ module('Integration | Source and Layer', function (hooks) {
         </MeridianMap>
       </template>,
     )
-    const id = this.element.querySelector('[data-test-id]')!.textContent
+    const id = document.querySelector('[data-test-id]')!.textContent
     assert.ok(c.map.getSource(id))
     assert.strictEqual(c.map.getStyle().layers.length, 1)
   })
@@ -62,7 +63,7 @@ module('Integration | Source and Layer', function (hooks) {
       @tracked data = POINTS
       @tracked paint: Record<string, unknown> = RED
       @tracked layout: Record<string, unknown> = { visibility: 'visible' }
-      @tracked filter: unknown = undefined
+      @tracked filter: FilterSpecification | undefined = undefined
       @tracked minzoom: number | undefined = undefined
     }
     const state = new State()
@@ -99,7 +100,7 @@ module('Integration | Source and Layer', function (hooks) {
 
     assert.strictEqual(c.map.getLayer('dots'), layer, 'the layer is the same object')
     assert.strictEqual(c.map.getSource('stops'), source, 'the source is the same object')
-    assert.strictEqual((await source.getData()).features.length, 1)
+    assert.strictEqual(((await source.getData()) as GeoJSON.FeatureCollection).features.length, 1)
     assert.strictEqual(c.map.getPaintProperty('dots', 'circle-color'), '#00ff00')
     assert.strictEqual(
       c.map.getPaintProperty('dots', 'circle-radius'),

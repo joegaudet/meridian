@@ -71,3 +71,5 @@ the key and sends the request to the host of the service.
 The paths below `/route` are `Route/NAServer/Route_World/solve`,
 `ServiceAreas/NAServer/ServiceArea_World/solveServiceArea` and
 `OriginDestinationCostMatrix/NAServer/OriginDestinationCostMatrix_World/solveODCostMatrix`.
+
+A proxy must send the path without change. It must not decode `%2F` in a path.

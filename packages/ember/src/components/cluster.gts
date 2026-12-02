@@ -16,12 +16,12 @@ export interface ClusterItem {
   /** The number of points in the cluster. */
   count: number
   /** `cluster`, `point_count`, and each value of `@clusterProperties`. */
-  properties: Record<string, unknown>
+  properties: NonNullable<GeoJSON.GeoJsonProperties>
 }
 
 export interface ClusterPoint {
   location: LatLng
-  properties: Record<string, unknown>
+  properties: NonNullable<GeoJSON.GeoJsonProperties>
   feature: GeoJSON.Feature
 }
 

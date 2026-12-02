@@ -27,7 +27,6 @@ export interface GeocoderControlSignature {
   }
   Blocks: {
     option: [place: Place, active: boolean]
-    empty: []
   }
 }
 
@@ -73,6 +72,7 @@ export default class GeocoderControl extends Component<GeocoderControlSignature>
           @debounce={{@debounce}}
           @minLength={{@minLength}}
           @onSelect={{this.select}}
+          aria-label="Search places"
           ...attributes
         >
           <:option as |place active|>
@@ -82,7 +82,6 @@ export default class GeocoderControl extends Component<GeocoderControlSignature>
               {{place.label}}
             {{/if}}
           </:option>
-          <:empty>{{yield to="empty"}}</:empty>
         </PlaceAutocomplete>
       </div>
     </Control>

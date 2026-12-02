@@ -4,6 +4,7 @@
 // Static maps: https://docs.maptiler.com/cloud/api/static-maps/
 // Geolocation: https://docs.maptiler.com/cloud/api/geolocation/
 import {
+  stylePath,
   createHttp,
   toLngLat,
   type AdapterOptions,
@@ -145,9 +146,12 @@ export function maptiler(options: MaptilerOptions = {}): Provider {
       url: o => {
         const center = toLngLat(o.center).join(',')
         const size = `${o.width}x${o.height}${o.scale === 2 ? '@2x' : ''}`
-        return http.url(`/maps/${o.style ?? 'streets-v4'}/static/${center},${o.zoom}/${size}.png`, {
-          markers: o.markers?.map(marker => toLngLat(marker).join(',')).join('|'),
-        })
+        return http.url(
+          `/maps/${stylePath(o.style ?? 'streets-v4')}/static/${center},${o.zoom}/${size}.png`,
+          {
+            markers: o.markers?.map(marker => toLngLat(marker).join(',')).join('|'),
+          },
+        )
       },
     },
     ipLocation: {

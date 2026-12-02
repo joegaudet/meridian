@@ -97,13 +97,17 @@ const EMBER = `<MeridianMap
   <h2>Differences</h2>
   <ul>
     <li>Coordinates accept
-      <code>\{ lat, lng }</code>,
-      <code>\{ lat, lon }</code>,
-      <code>\{ latitude, longitude }</code>
+      <code>{ lat, lng }</code>,
+      <code>{ lat, lon }</code>,
+      <code>{ latitude, longitude }</code>
       and
       <code>[lng, lat]</code>.</li>
     <li>In controlled mode, when the state does not accept a camera move, Meridian puts the camera
       back after the move event. The React library stops the move before it shows.</li>
+    <li>There is no
+      <code>styleDiffing</code>. A change of
+      <code>@mapStyle</code>
+      loads the new style, and the components of the template add their sources and layers again.</li>
     <li>The block of
       <code>&lt;MeridianMap&gt;</code>
       renders after the style loads. Use the

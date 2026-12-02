@@ -1,6 +1,6 @@
 import { tracked } from '@glimmer/tracking'
 import { createCache, getValue } from '@glimmer/tracking/primitives/cache'
-import { registerDestructor } from '@ember/destroyable'
+import { isDestroyed, isDestroying, registerDestructor } from '@ember/destroyable'
 import { buildWaiter } from '@ember/test-waiters'
 
 const waiter = buildWaiter('@meridian-ts/ember:query')
@@ -36,6 +36,7 @@ class Query<Args extends readonly unknown[], T> implements QueryState<T> {
   private timer?: ReturnType<typeof setTimeout>
   private token?: unknown
   private options: QueryOptions<Args, T>
+  private owner: object
 
   // The cache reads the arguments. A read of `value`, `isLoading` or `error` in a template
   // reads the cache, so a change of an argument makes the template ask again.
@@ -43,6 +44,7 @@ class Query<Args extends readonly unknown[], T> implements QueryState<T> {
 
   constructor(owner: object, options: QueryOptions<Args, T>) {
     this.options = options
+    this.owner = owner
     registerDestructor(owner, () => this.cancel())
   }
 
@@ -70,6 +72,7 @@ class Query<Args extends readonly unknown[], T> implements QueryState<T> {
   }
 
   private schedule(args: Args | undefined) {
+    if (isDestroying(this.owner) || isDestroyed(this.owner)) return
     if (this.started && same(args, this.last)) return
     this.started = true
     this.last = args

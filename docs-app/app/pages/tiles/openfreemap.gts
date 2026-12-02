@@ -1,0 +1,71 @@
+import Example from 'docs-app/components/example'
+import Code from 'docs-app/components/code'
+import OpenFreeMap from './examples/openfreemap.gts'
+import openFreeMapSource from './examples/openfreemap.gts?raw'
+
+const USAGE = `<MeridianMap
+  @mapStyle="https://tiles.openfreemap.org/styles/liberty"
+  @initialViewState={{hash lng=-123.12 lat=49.28 zoom=12}}
+/>`
+
+<template>
+  <p>
+    <a href="https://openfreemap.org/">OpenFreeMap</a>
+    gives vector tiles and styles of the full planet from OpenStreetMap data. It is free, it needs
+    no key and it has no request limit. The examples in this guide use it.
+  </p>
+
+  <h2>The style URL</h2>
+  <p>
+    A style is one URL. Give it to
+    <code>@mapStyle</code>. The style has the tile source, the fonts and the icons, so there is no
+    other setup.
+  </p>
+  <Code @code={{USAGE}} />
+
+  <h2>The styles</h2>
+  <table>
+    <thead><tr><th scope="col">Style</th><th scope="col">URL</th><th
+          scope="col"
+        >Use</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Liberty</td>
+        <td><code>https://tiles.openfreemap.org/styles/liberty</code></td>
+        <td>A general map with colour. It has 3D buildings.</td>
+      </tr>
+      <tr>
+        <td>Bright</td>
+        <td><code>https://tiles.openfreemap.org/styles/bright</code></td>
+        <td>A general map with strong colours.</td>
+      </tr>
+      <tr>
+        <td>Positron</td>
+        <td><code>https://tiles.openfreemap.org/styles/positron</code></td>
+        <td>A light grey map. Use it below your data.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    The
+    <a href="https://openfreemap.org/quick_start/">OpenFreeMap quick start guide</a>
+    shows each style.
+  </p>
+  <Example @title="The three styles" @source={{openFreeMapSource}}><OpenFreeMap /></Example>
+
+  <h2>Attribution</h2>
+  <p>
+    You must show the attribution: OpenFreeMap, OpenMapTiles and OpenStreetMap. The style has this
+    text, and MapLibre shows it in the attribution control at the bottom right of the map. Do not
+    hide that control. If you use
+    <code>&lt;map.AttributionControl&gt;</code>
+    with your own text, keep the text of the style.
+  </p>
+
+  <h2>Your own server</h2>
+  <p>
+    The public server has no service agreement. For a product that must stay available, you can run
+    OpenFreeMap on your own server, or use a different tile server. The other pages of this section
+    show each one.
+  </p>
+</template>

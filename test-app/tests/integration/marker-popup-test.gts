@@ -44,14 +44,14 @@ module('Integration | Marker and Popup', function (hooks) {
     )
     assert.dom('.maplibregl-marker [data-test-pin]').hasText('A')
     assert.dom('.maplibregl-marker svg').doesNotExist()
-    const before = this.element.querySelector('.maplibregl-marker')!.getAttribute('style')
+    const before = document.querySelector('.maplibregl-marker')!.getAttribute('style')
 
     state.label = 'B'
     state.at = [10, 10]
     await settled()
     assert.dom('.maplibregl-marker [data-test-pin]').hasText('B')
     assert.notStrictEqual(
-      this.element.querySelector('.maplibregl-marker')!.getAttribute('style'),
+      document.querySelector('.maplibregl-marker')!.getAttribute('style'),
       before,
       'the marker moved',
     )

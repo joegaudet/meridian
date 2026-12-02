@@ -1,6 +1,7 @@
 # Meridian: plan
 
-Date: 2026-12-02. Status: draft plan, no code yet.
+Date: 2026-12-02. Status: built. [ADR 0012](./adr/0012-build-results.md) records what the build
+changed from this plan.
 
 Meridian is the Ember Workbench library for maps and locations. It gives three things:
 
@@ -67,8 +68,8 @@ The decisions come from 30 answers on 2026-12-02. The ADRs in [`adr/`](./adr/) g
 | ------------------------ | ---------------------------------------------------------------------------- | ----------------------------- |
 | `@meridian-ts/core`      | Coordinate types, capability interfaces, `defineMeridian`, errors. Plain TS. | none                          |
 | `@meridian-ts/ember`     | Map components, controls, clusters, resources, UI components, `theme.css`.   | `ember-source`, `maplibre-gl` |
-| `@meridian-ts/draw`      | `<map.Draw>` on terra-draw.                                                  | `terra-draw`                  |
-| `@meridian-ts/deck`      | `<map.Deck>` overlay, `<deck.Layer>`, `<deck.HexCluster>`.                   | `@deck.gl/*`, `h3-js`         |
+| `@meridian-ts/draw`      | `<Draw @map>` on terra-draw.                                                 | `terra-draw`                  |
+| `@meridian-ts/deck`      | `<Deck @map>` overlay, `<deck.Layer>`, `<deck.HexCluster>`.                  | `@deck.gl/*`, `h3-js`         |
 | `@meridian-ts/nominatim` | Adapter.                                                                     | none                          |
 | `@meridian-ts/photon`    | Adapter.                                                                     | none                          |
 | `@meridian-ts/pelias`    | Adapter. The Stadia adapter uses it for geocoding.                           | none                          |
@@ -244,9 +245,9 @@ No component has styles by default. `theme.css` gives a default look with CSS cu
 
 ### 3.7 Extras
 
-- **Draw:** `<map.Draw @mode="polygon" @features={{this.features}} @onChange={{this.save}} />`
+- **Draw:** `<Draw @map={{map}} @mode="polygon" @features={{this.features}} @onChange={{this.save}} />`
   on terra-draw. The features are GeoJSON.
-- **deck.gl:** `<map.Deck as |deck|>` adds a `MapboxOverlay` control.
+- **deck.gl:** `<Deck @map={{map}} as |deck|>` adds a `MapboxOverlay` control.
   `<deck.Layer @type={{ScatterplotLayer}} @data=… />` is one deck layer. An argument change makes
   a new layer instance with the same `id`, which is the deck.gl update pattern.
 - **Hexagons:** `<deck.HexCluster @data={{this.points}} @getPosition=… />` puts the points in H3

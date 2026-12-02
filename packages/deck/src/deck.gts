@@ -14,7 +14,10 @@ export interface DeckSignature {
   Args: {
     /** The value that `<MeridianMap>` yields. */
     map: MapApi
-    /** `true`: deck.gl draws into the WebGL context of the map, between the map layers. */
+    /**
+     * `true`: deck.gl draws into the WebGL context of the map, between the map layers. It
+     * applies one time, when the overlay is made.
+     */
     interleaved?: boolean
     /** All other props of `MapboxOverlay`, for example `getTooltip`. They apply one time. */
     options?: Omit<MapboxOverlayProps, 'layers' | 'interleaved'>

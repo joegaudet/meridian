@@ -82,3 +82,7 @@ no key. Google uses four hosts, so the proxy must select the host from the path:
 | `/directions/v2:computeRoutes`                                        | `routes.googleapis.com` | `X-Goog-Api-Key` header    |
 | `/distanceMatrix/v2:computeRouteMatrix`                               | `routes.googleapis.com` | `X-Goog-Api-Key` header    |
 | `/geolocation/v1/geolocate`                                           | `www.googleapis.com`    | `key` query parameter      |
+
+**Warning:** without `baseUrl`, the URL that `staticMap.url` gives contains the key. Use a key that you restricted at the provider, or a proxy.
+
+A proxy must send the path without change. It must not decode `%2F` in a path.

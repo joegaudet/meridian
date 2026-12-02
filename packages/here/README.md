@@ -74,3 +74,7 @@ and add the `apiKey` query parameter:
 | `/v8/isolines`       | `isoline.router.hereapi.com`     |
 | `/v8/matrix`         | `matrix.router.hereapi.com`      |
 | `/mia/v3/…`          | `image.maps.hereapi.com`         |
+
+**Warning:** without `baseUrl`, the URL that `staticMap.url` gives contains the key. Use a key that you restricted at the provider, or a proxy.
+
+A proxy must send the path without change. It must not decode `%2F` in a path.

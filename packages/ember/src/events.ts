@@ -1,4 +1,9 @@
-import type { MapEventType, MapLayerMouseEvent, MapLibreEvent } from 'maplibre-gl'
+import type {
+  MapEventType,
+  MapGeoJSONFeature,
+  MapLayerMouseEvent,
+  MapLibreEvent,
+} from 'maplibre-gl'
 import type { ViewState } from './view-state.ts'
 
 /** A camera event with the camera at that moment. */
@@ -69,10 +74,25 @@ export const CAMERA_EVENTS = new Set<string>(CAMERA_EVENT_NAMES)
 
 type CameraEventName = (typeof CAMERA_EVENT_NAMES)[number]
 
+/** The events that get `features` when the map has `@interactiveLayerIds`. */
+type PointerEventName =
+  | 'click'
+  | 'dblclick'
+  | 'mousedown'
+  | 'mouseup'
+  | 'mousemove'
+  | 'mouseover'
+  | 'mouseout'
+  | 'contextmenu'
+
 /** One optional argument for each map event, with the event type of MapLibre. */
 export type MapEventArgs = {
   [E in keyof typeof MAP_EVENTS as (typeof MAP_EVENTS)[E]]?: (
-    event: E extends CameraEventName ? MapEventType[E] & { viewState: ViewState } : MapEventType[E],
+    event: E extends CameraEventName
+      ? MapEventType[E] & { viewState: ViewState }
+      : E extends PointerEventName
+        ? MapEventType[E] & { features?: MapGeoJSONFeature[] }
+        : MapEventType[E],
   ) => void
 }
 

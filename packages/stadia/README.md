@@ -24,3 +24,14 @@ pass the URL of your proxy as `baseUrl`: the adapter then sends no key.
 
 Geocoding and places use the hosted Pelias, and routing and elevation use the hosted
 Valhalla. The place functions search the `venue` layer and ignore `categories`.
+
+**Warning:** without `baseUrl`, the URL that `staticMap.url` gives contains the key. Use a key that you restricted at the provider, or a proxy.
+
+A proxy must send the path without change. It must not decode `%2F` in a path.
+
+The adapter uses two hosts. With `baseUrl`, the two go to your proxy with the same paths:
+
+| Path                                                                                            | Host                   |
+| ----------------------------------------------------------------------------------------------- | ---------------------- |
+| `/geocoding/v1/…`, `/route/v1`, `/isochrone/v1`, `/matrix/v1`, `/elevation/v1`, `/tz/lookup/v1` | `api.stadiamaps.com`   |
+| `/static/…`                                                                                     | `tiles.stadiamaps.com` |

@@ -23,3 +23,7 @@ your proxy, and omit `apiKey`.
 
 To restrict the key, set the allowed HTTP origins of the key in your
 [MapTiler account](https://docs.maptiler.com/guides/developer/credentials/api-key/#secure-key).
+
+**Warning:** without `baseUrl`, the URL that `staticMap.url` gives contains the key. Use a key that you restricted at the provider, or a proxy.
+
+A proxy must send the path without change. It must not decode `%2F` in a path.
