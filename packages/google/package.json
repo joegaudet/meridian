@@ -1,6 +1,6 @@
 {
   "name": "@meridian-ts/google",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Meridian adapter for Google Maps Platform: geocoding, places, routes, elevation and time zone.",
   "keywords": [
     "meridian",

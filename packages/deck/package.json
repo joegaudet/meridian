@@ -1,6 +1,6 @@
 {
   "name": "@meridian-ts/deck",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "deck.gl layers on a Meridian map, declarative, with H3 hexagon clusters.",
   "keywords": [
     "ember-addon",
