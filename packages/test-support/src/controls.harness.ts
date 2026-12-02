@@ -36,16 +36,20 @@ export class NavigationControlHarness extends ControlHarness {
   }
 }
 
-/** `<map.GeolocateControl>`. */
-@Harness({ host: role('button', { name: 'Find my location' }) })
+/**
+ * `<map.GeolocateControl>`. Without geolocation in the browser, MapLibre names the button
+ * "Location not available" and disables it.
+ */
+@Harness({ host: role('button', { name: /^(find my location|location not available)$/i }) })
 export class GeolocateControlHarness extends ControlHarness {
   /** Asks the browser for the location of the user. */
   async locate(): Promise<void> {
     await this.self.click()
   }
 
-  async isEnabled(): Promise<boolean> {
-    return this.self.isEnabled()
+  /** `false` when the browser has no geolocation, or the user refused it. */
+  async isAvailable(): Promise<boolean> {
+    return !/not available/i.test(await this.label()) && (await this.self.isEnabled())
   }
 }
 

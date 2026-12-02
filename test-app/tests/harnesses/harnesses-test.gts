@@ -9,6 +9,7 @@ import { DirectionsSteps, MeridianMap, PlaceAutocomplete } from '@meridian-ts/em
 import {
   DirectionsStepsHarness,
   FullscreenControlHarness,
+  GeolocateControlHarness,
   GeocoderControlHarness,
   GlobeControlHarness,
   MapHarness,
@@ -95,6 +96,7 @@ module('Harnesses | @meridian-ts/test-support', function (hooks) {
           <map.NavigationControl @showCompass={{false}} />
           <map.FullscreenControl />
           <map.GlobeControl />
+          <map.GeolocateControl />
         </MeridianMap>
       </template>,
     )
@@ -106,6 +108,9 @@ module('Harnesses | @meridian-ts/test-support', function (hooks) {
     assert.ok(c.map.getZoom() > 3, `zoom is ${c.map.getZoom()}`)
 
     assert.false(await new FullscreenControlHarness(ember()).isFullscreen())
+    const geolocate = new GeolocateControlHarness(ember())
+    assert.false(await geolocate.isAbsent(), 'the harness finds the button in each state')
+    assert.strictEqual(typeof (await geolocate.isAvailable()), 'boolean')
     const globe = new GlobeControlHarness(ember())
     assert.false(await globe.isGlobe())
     await globe.toggle()

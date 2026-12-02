@@ -25,19 +25,19 @@ A map has two kinds of parts:
   application needs no Babel plugin, and the harnesses run with each harnessed driver.
 - Each harness finds its host by role and accessible name only:
 
-  | Harness                    | Host                                                   |
-  | -------------------------- | ------------------------------------------------------ |
-  | `MapHarness`               | the map canvas, `region` "Map"                         |
-  | `MarkerHarness`            | `button` "Map marker"                                  |
-  | `PopupHarness`             | `dialog` "Map popup"                                   |
-  | `NavigationControlHarness` | `button` "Zoom in"                                     |
-  | `GeolocateControlHarness`  | `button` "Find my location"                            |
-  | `FullscreenControlHarness` | `button` "Enter fullscreen" or "Exit fullscreen"       |
-  | `GlobeControlHarness`      | `button` "Enable globe" or "Disable globe"             |
-  | `TerrainControlHarness`    | `button` "Enable terrain" or "Disable terrain"         |
-  | `PlaceAutocompleteHarness` | `combobox` (any name, or the name that the test gives) |
-  | `GeocoderControlHarness`   | `combobox` "Search places"                             |
-  | `DirectionsStepsHarness`   | `list` "Route steps"                                   |
+  | Harness                    | Host                                                    |
+  | -------------------------- | ------------------------------------------------------- |
+  | `MapHarness`               | the map canvas, `region` "Map"                          |
+  | `MarkerHarness`            | `button` "Map marker"                                   |
+  | `PopupHarness`             | `dialog` "Map popup"                                    |
+  | `NavigationControlHarness` | `button` "Zoom in"                                      |
+  | `GeolocateControlHarness`  | `button` "Find my location" or "Location not available" |
+  | `FullscreenControlHarness` | `button` "Enter fullscreen" or "Exit fullscreen"        |
+  | `GlobeControlHarness`      | `button` "Enable globe" or "Disable globe"              |
+  | `TerrainControlHarness`    | `button` "Enable terrain" or "Disable terrain"          |
+  | `PlaceAutocompleteHarness` | `combobox` (any name, or the name that the test gives)  |
+  | `GeocoderControlHarness`   | `combobox` "Search places"                              |
+  | `DirectionsStepsHarness`   | `list` "Route steps"                                    |
 
 - Two components get the ARIA that the table needs. `<map.Popup>` gives the popup element
   `role="dialog"` and the name "Map popup" (`@label` changes it). `<DirectionsSteps>` gives its

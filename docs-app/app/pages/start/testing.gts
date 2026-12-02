@@ -95,7 +95,9 @@ const geocoding = {
           <code>GlobeControlHarness</code>,
           <code>TerrainControlHarness</code>,
           <code>LogoControlHarness</code></td><td>the other controls</td><td><code>toggle</code>,
-          and the state of the control</td></tr>
+          the state of the control, and
+          <code>isAvailable</code>
+          for geolocation</td></tr>
       <tr><td><code>PlaceAutocompleteHarness</code></td><td><code
           >&lt;PlaceAutocomplete&gt;</code></td><td><code>type</code>,
           <code>options</code>,

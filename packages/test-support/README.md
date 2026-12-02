@@ -25,20 +25,20 @@ test('a selected place moves the map', async function (assert) {
 })
 ```
 
-| Harness                    | Component                 | Found by                                  |
-| -------------------------- | ------------------------- | ----------------------------------------- |
-| `MapHarness`               | `<MeridianMap>`           | the map canvas, `region` "Map"            |
-| `MarkerHarness`            | `<map.Marker>`            | `button` "Map marker"                     |
-| `PopupHarness`             | `<map.Popup>`             | `dialog` "Map popup", or `@label`         |
-| `NavigationControlHarness` | `<map.NavigationControl>` | `button` "Zoom in"                        |
-| `GeolocateControlHarness`  | `<map.GeolocateControl>`  | `button` "Find my location"               |
-| `FullscreenControlHarness` | `<map.FullscreenControl>` | its fullscreen `button`                   |
-| `GlobeControlHarness`      | `<map.GlobeControl>`      | its globe `button`                        |
-| `TerrainControlHarness`    | `<map.TerrainControl>`    | its terrain `button`                      |
-| `LogoControlHarness`       | `<map.LogoControl>`       | `link` "MapLibre logo"                    |
-| `PlaceAutocompleteHarness` | `<PlaceAutocomplete>`     | `combobox`, or its name                   |
-| `GeocoderControlHarness`   | `<map.GeocoderControl>`   | `combobox` "Search places"                |
-| `DirectionsStepsHarness`   | `<DirectionsSteps>`       | `list` "Route steps", or its `aria-label` |
+| Harness                    | Component                 | Found by                                                |
+| -------------------------- | ------------------------- | ------------------------------------------------------- |
+| `MapHarness`               | `<MeridianMap>`           | the map canvas, `region` "Map"                          |
+| `MarkerHarness`            | `<map.Marker>`            | `button` "Map marker"                                   |
+| `PopupHarness`             | `<map.Popup>`             | `dialog` "Map popup", or `@label`                       |
+| `NavigationControlHarness` | `<map.NavigationControl>` | `button` "Zoom in"                                      |
+| `GeolocateControlHarness`  | `<map.GeolocateControl>`  | `button` "Find my location" or "Location not available" |
+| `FullscreenControlHarness` | `<map.FullscreenControl>` | its fullscreen `button`                                 |
+| `GlobeControlHarness`      | `<map.GlobeControl>`      | its globe `button`                                      |
+| `TerrainControlHarness`    | `<map.TerrainControl>`    | its terrain `button`                                    |
+| `LogoControlHarness`       | `<map.LogoControl>`       | `link` "MapLibre logo"                                  |
+| `PlaceAutocompleteHarness` | `<PlaceAutocomplete>`     | `combobox`, or its name                                 |
+| `GeocoderControlHarness`   | `<map.GeocoderControl>`   | `combobox` "Search places"                              |
+| `DirectionsStepsHarness`   | `<DirectionsSteps>`       | `list` "Route steps", or its `aria-label`               |
 
 - Each harness finds its host by role and accessible name only. It runs with each harnessed
   driver: `@harnessed-ts/ember` in QUnit, `@harnessed-ts/playwright` in a browser test, and
