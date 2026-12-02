@@ -1,0 +1,11 @@
+dist/
+pnpm-lock.yaml
+.changeset/*.md
+coverage/
+.claude/
+declarations/
+test-app/dist/
+**/.generated/
+test-app/tmp/
+docs-app/tmp/
+docs-app/dist/

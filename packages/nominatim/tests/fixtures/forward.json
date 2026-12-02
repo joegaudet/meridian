@@ -1,0 +1,28 @@
+[
+  {
+    "place_id": 378764581,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "way",
+    "osm_id": 37063023,
+    "lat": "49.3020684",
+    "lon": "-123.1413263",
+    "category": "leisure",
+    "type": "park",
+    "place_rank": 24,
+    "importance": 0.4821420033835039,
+    "addresstype": "park",
+    "name": "Stanley Park",
+    "display_name": "Stanley Park, West End, Vancouver, Metro Vancouver Regional District, British Columbia, Canada",
+    "address": {
+      "park": "Stanley Park",
+      "suburb": "West End",
+      "city": "Vancouver",
+      "county": "Metro Vancouver Regional District",
+      "state": "British Columbia",
+      "ISO3166-2-lvl4": "CA-BC",
+      "country": "Canada",
+      "country_code": "ca"
+    },
+    "boundingbox": ["49.2899772", "49.3140767", "-123.1588350", "-123.1164060"]
+  }
+]

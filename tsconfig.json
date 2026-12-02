@@ -1,0 +1,41 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./packages/core"
+    },
+    {
+      "path": "./packages/nominatim"
+    },
+    {
+      "path": "./packages/photon"
+    },
+    {
+      "path": "./packages/pelias"
+    },
+    {
+      "path": "./packages/valhalla"
+    },
+    {
+      "path": "./packages/stadia"
+    },
+    {
+      "path": "./packages/maptiler"
+    },
+    {
+      "path": "./packages/mapbox"
+    },
+    {
+      "path": "./packages/google"
+    },
+    {
+      "path": "./packages/here"
+    },
+    {
+      "path": "./packages/esri"
+    },
+    {
+      "path": "./packages/aws"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "place_id": 377022797,
+  "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+  "osm_type": "way",
+  "osm_id": 69701736,
+  "lat": "49.2828770",
+  "lon": "-123.1205636",
+  "category": "building",
+  "type": "public",
+  "place_rank": 30,
+  "importance": 7.869764248107145e-5,
+  "addresstype": "building",
+  "name": "Former Vancouver Law Courts National Historic Site of Canada",
+  "display_name": "Former Vancouver Law Courts National Historic Site of Canada, 750, Hornby Street, Granville Entertainment District, Downtown, Vancouver, Metro Vancouver Regional District, British Columbia, V6Z 2H7, Canada",
+  "address": {
+    "building": "Former Vancouver Law Courts National Historic Site of Canada",
+    "house_number": "750",
+    "road": "Hornby Street",
+    "neighbourhood": "Granville Entertainment District",
+    "suburb": "Downtown",
+    "city": "Vancouver",
+    "county": "Metro Vancouver Regional District",
+    "state": "British Columbia",
+    "ISO3166-2-lvl4": "CA-BC",
+    "postcode": "V6Z 2H7",
+    "country": "Canada",
+    "country_code": "ca"
+  },
+  "boundingbox": ["49.2825494", "49.2832178", "-123.1213460", "-123.1199710"]
+}

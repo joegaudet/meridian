@@ -1,0 +1,14 @@
+packages:
+  - 'packages/*'
+  - 'test-app'
+  - 'docs-app'
+
+allowBuilds:
+  core-js: false
+  esbuild: true
+
+# The Ember 6.12 run inserts `ember-source: ~6.12.0` directly under `overrides:`, so the
+# packages and the test app agree on one ember-source. Keep `overrides:` a top-level key with
+# nothing on its line.
+overrides:
+  '@glint/template': ^1.9.0

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+.idea/
+coverage/
+declarations/
+tmp/
+_site/
+testem.log
+.eslintcache
+
+# scripts/legal-files.mjs copies these from the root at pack time; the root files are the only copies in git.
+packages/*/LICENSE.md
+packages/*/NOTICE

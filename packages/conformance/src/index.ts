@@ -1,0 +1,294 @@
+import { describe, expect, it } from 'vitest'
+import {
+  defineMeridian,
+  ProviderError,
+  supportsOf,
+  type AdapterOptions,
+  type CapabilityFunction,
+  type CapabilityName,
+  type Isochrone,
+  type Matrix,
+  type Place,
+  type Provider,
+  type Route,
+} from '@meridian-ts/core'
+
+export interface RecordedRequest {
+  url: string
+  method: string
+  headers: Record<string, string>
+  body: unknown
+}
+
+export interface ConformanceCase {
+  /** The function, for example `geocoding.forward`. */
+  fn: CapabilityFunction
+  /** A name for the test, when a function has more than one case. */
+  name?: string
+  /** The arguments, without the last `{ signal }` options. Options go in the last object. */
+  args: unknown[]
+  /** The recorded response body of the provider. Not used for `staticMap.url`. */
+  response?: unknown
+  /** Checks the request that the adapter made: the URL, the method and the body. */
+  request?: (request: RecordedRequest) => void
+  /** Checks the values of the result. The suite checks its shape. */
+  result: (result: never) => void
+  /** A recorded response with no results. The adapter must give `[]`. */
+  empty?: unknown
+}
+
+export interface ConformanceOptions {
+  name: string
+  /** Makes the provider. The suite passes `fetch`, and `baseUrl` for the proxy test. */
+  create: (options: AdapterOptions) => Provider
+  /**
+   * The key that `create` gives to the adapter. The suite checks that each request has it,
+   * and that no request to a proxy `baseUrl` has it. Omit it for a provider with no key.
+   */
+  key?: string
+  /** Each function that the adapter has. Each one needs a case. */
+  supports: CapabilityFunction[]
+  cases: ConformanceCase[]
+}
+
+/** A `fetch` that gives one response and records each request. It obeys the abort signal. */
+export function recordingFetch(body: unknown, status = 200) {
+  const requests: RecordedRequest[] = []
+  const signals: (AbortSignal | undefined)[] = []
+  const fetch = (async (input: string | URL | Request, init: RequestInit = {}) => {
+    signals.push(init.signal ?? undefined)
+    init.signal?.throwIfAborted()
+    const text = typeof init.body === 'string' ? init.body : undefined
+    let parsed: unknown = text
+    try {
+      parsed = text === undefined ? undefined : JSON.parse(text)
+    } catch {
+      // Not JSON: keep the text.
+    }
+    requests.push({
+      url: String(input),
+      method: init.method ?? 'GET',
+      headers: Object.fromEntries(new Headers(init.headers).entries()),
+      body: parsed,
+    })
+    return new Response(typeof body === 'string' ? body : JSON.stringify(body), { status })
+  }) as typeof globalThis.fetch
+  return { fetch, requests, signals }
+}
+
+const PROXY = 'https://proxy.test/geo'
+
+function call(provider: Provider, fn: CapabilityFunction, args: unknown[], signal?: AbortSignal) {
+  const [capability, name] = fn.split('.') as [CapabilityName, string]
+  const meridian = defineMeridian({ [capability]: provider })
+  const target = (meridian[capability] as unknown as Record<string, (...a: unknown[]) => unknown>)[
+    name
+  ]!
+  if (!signal) return target(...args)
+  // The options are the last argument when it is a plain object that is not a coordinate.
+  const last = args.at(-1)
+  const hasOptions =
+    args.length > 1 &&
+    last !== null &&
+    typeof last === 'object' &&
+    !Array.isArray(last) &&
+    !('lat' in last)
+  return hasOptions
+    ? target(...args.slice(0, -1), { ...(last as object), signal })
+    : target(...args, { signal })
+}
+
+const isCoordinate = (lng: unknown, lat: unknown) =>
+  typeof lng === 'number' &&
+  typeof lat === 'number' &&
+  Number.isFinite(lng) &&
+  Number.isFinite(lat) &&
+  lat >= -90 &&
+  lat <= 90 &&
+  lng >= -180 &&
+  lng <= 180
+
+function checkPlace(place: Place) {
+  expect(typeof place.id, 'place.id').toBe('string')
+  expect(place.id, 'place.id').not.toBe('')
+  expect(typeof place.name, 'place.name').toBe('string')
+  expect(typeof place.label, 'place.label').toBe('string')
+  expect(place.label, 'place.label').not.toBe('')
+  expect(isCoordinate(place.location.lng, place.location.lat), 'place.location').toBe(true)
+  expect(Object.keys(place.location).sort(), 'place.location keys').toEqual(['lat', 'lng'])
+  expect(place.raw, 'place.raw').toBeDefined()
+  if (place.bbox) {
+    const [west, south, east, north] = place.bbox
+    expect(south, 'bbox south <= north').toBeLessThanOrEqual(north)
+    expect(isCoordinate(west, south) && isCoordinate(east, north), 'bbox order').toBe(true)
+  }
+  if (place.address?.countryCode) expect(place.address.countryCode).toMatch(/^[A-Z]{2}$/)
+}
+
+function checkRoute(route: Route) {
+  expect(route.geometry.type).toBe('LineString')
+  expect(route.geometry.coordinates.length).toBeGreaterThanOrEqual(2)
+  for (const [lng, lat] of route.geometry.coordinates) {
+    expect(isCoordinate(lng, lat), `route coordinate [${lng}, ${lat}] is [lng, lat]`).toBe(true)
+  }
+  expect(route.distance).toBeGreaterThan(0)
+  expect(route.duration).toBeGreaterThan(0)
+  expect(route.legs.length).toBeGreaterThanOrEqual(1)
+  for (const leg of route.legs) {
+    expect(typeof leg.distance).toBe('number')
+    expect(typeof leg.duration).toBe('number')
+    for (const step of leg.steps) {
+      expect(typeof step.instruction).toBe('string')
+      expect(typeof step.distance).toBe('number')
+      expect(typeof step.duration).toBe('number')
+    }
+  }
+  expect(route.raw).toBeDefined()
+}
+
+function checkShape(fn: CapabilityFunction, result: unknown, args: unknown[]) {
+  switch (fn) {
+    case 'geocoding.forward':
+    case 'geocoding.reverse':
+    case 'geocoding.autocomplete':
+    case 'places.search':
+    case 'places.nearby': {
+      expect(Array.isArray(result)).toBe(true)
+      expect((result as Place[]).length).toBeGreaterThan(0)
+      ;(result as Place[]).forEach(checkPlace)
+      break
+    }
+    case 'places.details':
+    case 'ipLocation.locate':
+      checkPlace(result as Place)
+      break
+    case 'routing.directions':
+      expect((result as Route[]).length).toBeGreaterThan(0)
+      ;(result as Route[]).forEach(checkRoute)
+      break
+    case 'routing.isochrone':
+      expect((result as Isochrone[]).length).toBeGreaterThan(0)
+      for (const feature of result as Isochrone[]) {
+        expect(feature.type).toBe('Feature')
+        expect(['Polygon', 'MultiPolygon']).toContain(feature.geometry.type)
+        expect(['time', 'distance']).toContain(feature.properties.metric)
+        expect(feature.properties.value).toBeGreaterThan(0)
+      }
+      break
+    case 'routing.matrix': {
+      const matrix = result as Matrix
+      const origins = (args[0] as unknown[]).length
+      const destinations = (args[1] as unknown[]).length
+      for (const table of [matrix.durations, matrix.distances]) {
+        expect(table.length).toBe(origins)
+        for (const row of table) expect(row.length).toBe(destinations)
+      }
+      break
+    }
+    case 'elevation.at':
+      expect((result as number[]).length).toBe((args[0] as unknown[]).length)
+      for (const metres of result as number[]) expect(Number.isFinite(metres)).toBe(true)
+      break
+    case 'timezone.at':
+      expect(result).toMatch(/^[A-Za-z_]+\/[A-Za-z_/+-]+$/)
+      break
+    case 'staticMap.url':
+      expect(() => new URL(result as string)).not.toThrow()
+      break
+  }
+}
+
+const LISTS = new Set<string>([
+  'geocoding.forward',
+  'geocoding.reverse',
+  'geocoding.autocomplete',
+  'places.search',
+  'places.nearby',
+])
+
+/** Runs the contract that each Meridian adapter obeys. Call it at the top level of a test file. */
+export function conformance(options: ConformanceOptions) {
+  const { name, create, key, supports, cases } = options
+  const everywhere = (request: RecordedRequest) =>
+    [request.url, JSON.stringify(request.headers), JSON.stringify(request.body ?? '')].join('\n')
+
+  describe(`${name}: conformance`, () => {
+    it('has a name, and exactly the documented functions', () => {
+      const provider = create({})
+      expect(provider.name).toBe(name)
+      expect(supportsOf(provider).sort()).toEqual([...supports].sort())
+    })
+
+    it('has a case for each function', () => {
+      const covered = new Set(cases.map(c => c.fn))
+      expect(supports.filter(fn => !covered.has(fn))).toEqual([])
+    })
+
+    for (const c of cases) {
+      const title = c.name ? `${c.fn} (${c.name})` : c.fn
+      const sync = c.fn === 'staticMap.url'
+
+      describe(title, () => {
+        it('gives a result of the Meridian shape from the recorded response', async () => {
+          const { fetch, requests } = recordingFetch(c.response)
+          const result = await call(create({ fetch }), c.fn, c.args)
+          checkShape(c.fn, result, c.args)
+          ;(c.result as (result: unknown) => void)(result)
+          if (sync) {
+            expect(requests, 'staticMap.url makes no request').toEqual([])
+            if (key) expect(result).toContain(key)
+          } else {
+            expect(requests.length).toBeGreaterThan(0)
+            for (const request of requests) {
+              c.request?.(request)
+              if (key) expect(everywhere(request), 'the request has the key').toContain(key)
+            }
+          }
+        })
+
+        it('sends no key to a proxy baseUrl', async () => {
+          const { fetch, requests } = recordingFetch(c.response)
+          const result = await call(create({ fetch, baseUrl: PROXY }), c.fn, c.args)
+          if (sync) {
+            expect(result).toMatch(new RegExp(`^${PROXY}`))
+            if (key) expect(result).not.toContain(key)
+            return
+          }
+          for (const request of requests) {
+            expect(request.url.startsWith(PROXY), `${request.url} goes to the proxy`).toBe(true)
+            if (key) expect(everywhere(request), 'no key').not.toContain(key)
+          }
+        })
+
+        if (!sync) {
+          it('rejects with ProviderError for an HTTP error', async () => {
+            const { fetch } = recordingFetch({ error: 'boom' }, 500)
+            const error = await Promise.resolve(call(create({ fetch }), c.fn, c.args)).catch(
+              (e: unknown) => e,
+            )
+            expect(error).toBeInstanceOf(ProviderError)
+            expect((error as ProviderError).status).toBe(500)
+            expect((error as ProviderError).provider).toBe(name)
+          })
+
+          it('passes the abort signal to fetch', async () => {
+            const { fetch, signals } = recordingFetch(c.response)
+            const controller = new AbortController()
+            controller.abort()
+            await expect(
+              Promise.resolve(call(create({ fetch }), c.fn, c.args, controller.signal)),
+            ).rejects.toThrow(/abort/i)
+            expect(signals[0]).toBe(controller.signal)
+          })
+        }
+
+        if (c.empty !== undefined && LISTS.has(c.fn)) {
+          it('gives [] for a response with no results', async () => {
+            const { fetch } = recordingFetch(c.empty)
+            expect(await call(create({ fetch }), c.fn, c.args)).toEqual([])
+          })
+        }
+      })
+    }
+  })
+}

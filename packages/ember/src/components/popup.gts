@@ -1,0 +1,77 @@
+import Component from '@glimmer/component'
+import { toLngLat, type LngLatLike } from '@meridian-ts/core'
+import type { Popup as MapLibrePopup, PopupOptions } from 'maplibre-gl'
+import type { MapContext } from '../context.ts'
+
+export interface PopupSignature {
+  Args: {
+    ctx: MapContext
+    lngLat: LngLatLike
+    offset?: PopupOptions['offset']
+    maxWidth?: string
+    /** These apply when the popup is made. */
+    anchor?: PopupOptions['anchor']
+    className?: string
+    closeButton?: boolean
+    closeOnClick?: boolean
+    closeOnMove?: boolean
+    focusAfterOpen?: boolean
+    onOpen?: () => void
+    /** The user closed the popup. Remove the component from the template in this handler. */
+    onClose?: () => void
+  }
+  Blocks: { default: [] }
+}
+
+/** A popup at a coordinate. The block is its content. */
+export default class Popup extends Component<PopupSignature> {
+  private popup?: MapLibrePopup
+  private element = document.createElement('div')
+
+  private mount = (): HTMLElement => {
+    const { ctx, lngLat, offset, maxWidth } = this.args
+    if (!ctx.alive) return this.element
+    if (!this.popup) {
+      const { anchor, className, closeButton, closeOnClick, closeOnMove, focusAfterOpen } =
+        this.args
+      const options: PopupOptions = { offset, maxWidth }
+      for (const [name, value] of Object.entries({
+        anchor,
+        className,
+        closeButton,
+        closeOnClick,
+        closeOnMove,
+        focusAfterOpen,
+      })) {
+        if (value !== undefined) (options as Record<string, unknown>)[name] = value
+      }
+      const popup = new ctx.lib.Popup(options)
+        .setLngLat(toLngLat(lngLat))
+        .setDOMContent(this.element)
+      popup.on('open', () => this.args.onOpen?.())
+      popup.on('close', () => {
+        if (!this.removing) this.args.onClose?.()
+      })
+      popup.addTo(ctx.map)
+      this.popup = popup
+      return this.element
+    }
+    const [lng, lat] = toLngLat(lngLat)
+    const current = this.popup.getLngLat()
+    if (current.lng !== lng || current.lat !== lat) this.popup.setLngLat([lng, lat])
+    if (offset !== undefined) this.popup.setOffset(offset)
+    if (maxWidth !== undefined) this.popup.setMaxWidth(maxWidth)
+    return this.element
+  }
+
+  private removing = false
+
+  override willDestroy() {
+    super.willDestroy()
+    // The template removed the popup: that is not a close by the user.
+    this.removing = true
+    this.popup?.remove()
+  }
+
+  <template>{{#in-element (this.mount) insertBefore=null}}{{yield}}{{/in-element}}</template>
+}
