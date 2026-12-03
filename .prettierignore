@@ -12,3 +12,7 @@ docs-app/dist/
 docs/site/guide/
 docs/site/stories/
 test-app/dist-jig/
+scripts/workbench-footer/
+docs/site/workbench-footer.css
+docs-app/app/styles/workbench-footer.css
+docs-app/app/components/workbench-footer.gts
