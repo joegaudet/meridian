@@ -1,5 +1,11 @@
 # @meridian-ts/here
 
+## 1.1.0
+
+### Patch Changes
+
+- @meridian-ts/core@1.1.0
+
 ## 1.0.0
 
 ### Major Changes

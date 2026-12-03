@@ -1,5 +1,13 @@
 # @meridian-ts/stadia
 
+## 1.1.0
+
+### Patch Changes
+
+- @meridian-ts/core@1.1.0
+  - @meridian-ts/pelias@1.1.0
+  - @meridian-ts/valhalla@1.1.0
+
 ## 1.0.0
 
 ### Major Changes
