@@ -1,5 +1,7 @@
 import { module, test } from 'qunit'
-import { click, fillIn, render, settled } from '@ember/test-helpers'
+import { render, settled } from '@ember/test-helpers'
+import { ember } from '@harnessed-ts/ember'
+import { MarkerHarness, PlaceAutocompleteHarness, PopupHarness } from '@meridian-ts/test-support'
 import { tracked } from '@glimmer/tracking'
 import { hash } from '@ember/helper'
 import type { StyleSpecification } from 'maplibre-gl'
@@ -340,10 +342,11 @@ module('Integration | review fixes', function (hooks) {
         </MeridianMap>
       </template>,
     )
-    await click('[data-test-pin]')
+    await new MarkerHarness(ember()).click()
     assert.strictEqual(state.markerClicks, 1)
     assert.strictEqual(state.mapClicks, 0)
     assert.true(state.open, 'the popup stays open')
+    assert.false(await new PopupHarness(ember()).isAbsent())
   })
 
   test('the search box takes its name from a label, and is closed when it shows nothing', async function (assert) {
@@ -364,10 +367,11 @@ module('Integration | review fixes', function (hooks) {
       .dom('input')
       .doesNotHaveAttribute('aria-label', 'a fixed aria-label hides the visible label')
     assert.dom('input').doesNotHaveAttribute('aria-controls')
-    await fillIn('input', 'zzz')
-    assert.dom('input').hasAttribute('aria-expanded', 'false', 'no places and no :empty block')
-    await fillIn('input', 'stan')
-    assert.dom('input').hasAttribute('aria-expanded', 'true')
+    const search = PlaceAutocompleteHarness.named(ember(), 'Where')
+    await search.type('zzz')
+    assert.false(await search.isExpanded(), 'no places and no :empty block')
+    await search.type('stan')
+    assert.true(await search.isExpanded())
     assert.dom('input').hasAttribute('aria-controls')
   })
 })

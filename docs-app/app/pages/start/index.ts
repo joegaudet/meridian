@@ -2,6 +2,7 @@ import type { Section } from '../../pages.ts'
 import Install from './install.gts'
 import FirstMap from './first-map.gts'
 import FromReact from './from-react.gts'
+import Testing from './testing.gts'
 
 const section: Section = {
   slug: 'start',
@@ -24,6 +25,12 @@ const section: Section = {
       title: 'Coming from React',
       summary: 'Each part of @vis.gl/react-maplibre and its Meridian equivalent.',
       component: FromReact,
+    },
+    {
+      slug: 'testing',
+      title: 'Testing',
+      summary: 'Test harnesses for markers, popups, controls, place search and route steps.',
+      component: Testing,
     },
   ],
 }

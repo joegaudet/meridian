@@ -1,5 +1,7 @@
 import { module, test } from 'qunit'
-import { click, render, settled } from '@ember/test-helpers'
+import { render, settled } from '@ember/test-helpers'
+import { ember } from '@harnessed-ts/ember'
+import { MarkerHarness, PopupHarness } from '@meridian-ts/test-support'
 import { tracked } from '@glimmer/tracking'
 import { hash } from '@ember/helper'
 import { MeridianMap } from '@meridian-ts/ember'
@@ -16,7 +18,8 @@ module('Integration | Marker and Popup', function (hooks) {
         </MeridianMap>
       </template>,
     )
-    assert.dom('.maplibregl-marker svg').exists()
+    assert.strictEqual(await new MarkerHarness(ember()).count(), 1)
+    assert.dom('.maplibregl-marker svg').exists('the default pin is an SVG')
   })
 
   test('the block is the marker, and it stays reactive', async function (assert) {
@@ -42,14 +45,15 @@ module('Integration | Marker and Popup', function (hooks) {
         </MeridianMap>
       </template>,
     )
-    assert.dom('.maplibregl-marker [data-test-pin]').hasText('A')
+    const marker = new MarkerHarness(ember())
+    assert.strictEqual(await marker.text(), 'A')
     assert.dom('.maplibregl-marker svg').doesNotExist()
     const before = document.querySelector('.maplibregl-marker')!.getAttribute('style')
 
     state.label = 'B'
     state.at = [10, 10]
     await settled()
-    assert.dom('.maplibregl-marker [data-test-pin]').hasText('B')
+    assert.strictEqual(await marker.text(), 'B')
     assert.notStrictEqual(
       document.querySelector('.maplibregl-marker')!.getAttribute('style'),
       before,
@@ -58,7 +62,7 @@ module('Integration | Marker and Popup', function (hooks) {
 
     state.show = false
     await settled()
-    assert.dom('.maplibregl-marker').doesNotExist()
+    assert.true(await marker.isAbsent())
   })
 
   test('marker clicks and drags go to the arguments', async function (assert) {
@@ -82,7 +86,7 @@ module('Integration | Marker and Popup', function (hooks) {
         </MeridianMap>
       </template>,
     )
-    await click('[data-test-pin]')
+    await new MarkerHarness(ember()).click()
     assert.deepEqual(seen, ['click'])
     state.draggable = true
     await settled()
@@ -115,14 +119,15 @@ module('Integration | Marker and Popup', function (hooks) {
         </MeridianMap>
       </template>,
     )
-    assert.dom('.maplibregl-popup-content [data-test-popup]').hasText('Hello')
+    const popup = new PopupHarness(ember())
+    assert.strictEqual(await popup.text(), 'Hello')
     state.text = 'Bye'
     await settled()
-    assert.dom('[data-test-popup]').hasText('Bye')
+    assert.strictEqual(await popup.text(), 'Bye')
 
-    await click('.maplibregl-popup-close-button')
+    await popup.close()
     assert.strictEqual(state.closed, 1)
-    assert.dom('.maplibregl-popup').doesNotExist()
+    assert.true(await popup.isAbsent())
   })
 
   test('a popup that the template removes sends no close', async function (assert) {
@@ -143,7 +148,7 @@ module('Integration | Marker and Popup', function (hooks) {
     )
     state.open = false
     await settled()
-    assert.dom('.maplibregl-popup').doesNotExist()
+    assert.true(await new PopupHarness(ember()).isAbsent())
     assert.strictEqual(state.closed, 0)
   })
 })

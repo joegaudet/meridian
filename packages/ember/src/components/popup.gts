@@ -9,6 +9,8 @@ export interface PopupSignature {
     lngLat: LngLatLike
     offset?: PopupOptions['offset']
     maxWidth?: string
+    /** The accessible name of the popup (a non-modal dialog). Default: "Map popup". */
+    label?: string
     /** These apply when the popup is made. */
     anchor?: PopupOptions['anchor']
     className?: string
@@ -55,6 +57,9 @@ export default class Popup extends Component<PopupSignature> {
         if (!this.removing) this.args.onClose?.()
       })
       popup.addTo(ctx.map)
+      // A popup with content and a close button is a non-modal dialog.
+      popup.getElement().setAttribute('role', 'dialog')
+      popup.getElement().setAttribute('aria-label', this.args.label ?? 'Map popup')
       this.popup = popup
       return this.element
     }
@@ -63,6 +68,7 @@ export default class Popup extends Component<PopupSignature> {
     if (current.lng !== lng || current.lat !== lat) this.popup.setLngLat([lng, lat])
     if (offset !== undefined) this.popup.setOffset(offset)
     if (maxWidth !== undefined) this.popup.setMaxWidth(maxWidth)
+    this.popup.getElement()?.setAttribute('aria-label', this.args.label ?? 'Map popup')
     return this.element
   }
 

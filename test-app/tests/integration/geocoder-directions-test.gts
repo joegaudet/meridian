@@ -1,5 +1,11 @@
 import { module, test } from 'qunit'
-import { click, fillIn, render, settled } from '@ember/test-helpers'
+import { click, render, settled } from '@ember/test-helpers'
+import { ember } from '@harnessed-ts/ember'
+import {
+  DirectionsStepsHarness,
+  GeocoderControlHarness,
+  MarkerHarness,
+} from '@meridian-ts/test-support'
 import { tracked } from '@glimmer/tracking'
 import { fn, hash } from '@ember/helper'
 import { on } from '@ember/modifier'
@@ -40,15 +46,16 @@ module('Integration | GeocoderControl and Directions', function (hooks) {
       </template>,
     )
     assert.dom('.maplibregl-ctrl-top-left .maplibregl-ctrl input[role="combobox"]').exists()
-    await fillIn('input', 'stanley')
-    await click('[role="option"]')
+    const geocoder = new GeocoderControlHarness(ember())
+    await geocoder.type('stanley')
+    await geocoder.select('Stanley Park, Testland')
     assert.deepEqual(selected, ['Stanley Park'])
     assert.strictEqual(c.map.getCenter().lng.toFixed(2), '-123.14')
     assert.strictEqual(c.map.getZoom(), 12)
-    assert.dom('.maplibregl-marker').exists('a marker shows the place')
+    assert.strictEqual(await new MarkerHarness(ember()).count(), 1, 'a marker shows the place')
 
-    await fillIn('input', 'whole')
-    await click('[role="option"]')
+    await geocoder.type('whole')
+    await geocoder.select('Whole City, Testland')
     const bounds = c.map.getBounds()
     assert.ok(bounds.getWest() <= -123.3 && bounds.getEast() >= -123.0, 'the camera fits the bbox')
   })
@@ -99,9 +106,10 @@ module('Integration | GeocoderControl and Directions', function (hooks) {
     ])
     const line = c.map.getStyle().layers.find(layer => 'source' in layer && layer.source === 'trip')
     assert.strictEqual(line?.type, 'line')
-    assert.dom('[data-test-steps] li').exists({ count: 2 })
-    assert.dom('[data-test-steps] li:first-child').includesText('Head north')
-    assert.dom('[data-test-steps] li:first-child').includesText('1.0 km')
+    const steps = await new DirectionsStepsHarness(ember()).steps()
+    assert.strictEqual(steps.length, 2)
+    assert.ok(steps[0]!.includes('Head north'))
+    assert.ok(steps[0]!.includes('1.0 km'))
 
     await click('[data-test-second]')
     assert.dom('[data-test-selected]').hasText('1')

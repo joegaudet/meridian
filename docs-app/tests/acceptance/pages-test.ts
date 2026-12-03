@@ -2,7 +2,9 @@ import { module, test } from 'qunit'
 import { visit } from '@ember/test-helpers'
 import { setupApplicationTest } from 'ember-qunit'
 import { a11yAudit } from 'ember-a11y-testing/test-support'
+import { ember } from '@harnessed-ts/ember'
 import { SECTIONS } from 'docs-app/pages'
+import { GuideHarness } from 'docs-app/tests/harnesses/guide.harness'
 
 // Each page of the guide renders, with its examples, and passes the accessibility audit. The
 // examples use an empty map style and recorded responses here, so no request leaves the suite.
@@ -26,7 +28,9 @@ module('Acceptance | guide pages', function (hooks) {
     await visit('/')
     const count = SECTIONS.reduce((total, section) => total + section.pages.length, 0)
     assert.ok(count > 0, 'the guide has pages')
-    assert.dom('.toc li').exists({ count })
+    const guide = new GuideHarness(ember())
+    assert.strictEqual(await guide.title(), 'Meridian guide')
+    assert.strictEqual((await guide.contents()).length, count)
     await a11yAudit(auditContext())
   })
 
@@ -34,7 +38,9 @@ module('Acceptance | guide pages', function (hooks) {
     for (const page of section.pages) {
       test(`${section.slug}/${page.slug} renders`, async function (assert) {
         await visit(`/${section.slug}/${page.slug}`)
-        assert.dom(`[data-page="${section.slug}/${page.slug}"] h1`).hasText(page.title)
+        const guide = new GuideHarness(ember())
+        assert.strictEqual(await guide.title(), page.title)
+        assert.true(await guide.hasNavigation())
         assert.strictEqual(document.title, `${page.title} · Meridian guide`)
         await a11yAudit(auditContext())
       })

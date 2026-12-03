@@ -1,10 +1,17 @@
 import { module, test } from 'qunit'
-import { click, fillIn, settled, visit } from '@ember/test-helpers'
+import { settled, visit } from '@ember/test-helpers'
 import { LngLat } from 'maplibre-gl'
 import { setupApplicationTest } from 'ember-qunit'
 import { a11yAudit } from 'ember-a11y-testing/test-support'
+import { ember } from '@harnessed-ts/ember'
+import {
+  DirectionsStepsHarness,
+  MapHarness,
+  PlaceAutocompleteHarness,
+} from '@meridian-ts/test-support'
 import { EMBEDS } from 'docs-app/embeds'
 import { loaded } from 'docs-app/lib/demo'
+import { GuideHarness } from 'docs-app/tests/harnesses/guide.harness'
 
 // Each embed route shows one example with no guide header and no guide navigation: the
 // marketing page shows it in an `<iframe>`. The examples use an empty map style and recorded
@@ -21,7 +28,11 @@ const auditContext = () => ({
   ],
 })
 
-// A click on the map, through the map instance: the example records its map when it loads.
+/**
+ * A click on the map at a coordinate. The point of a click is pixels in the WebGL canvas, which
+ * no DOM harness can address (ADR 0013), so it goes through the map instance: each example
+ * records its map when it loads.
+ */
 async function clickMap(lng: number, lat: number) {
   const { map } = loaded
   if (!map) throw new Error('the map did not load')
@@ -49,11 +60,12 @@ module('Acceptance | embeds', function (hooks) {
   for (const [name, embed] of Object.entries(EMBEDS)) {
     test(`embed/${name} renders with no guide chrome`, async function (assert) {
       await visit(`/embed/${name}`)
-      assert.dom(`[data-embed="${name}"] h1`).hasText(embed.title)
-      assert.dom(`[data-embed="${name}"] .maplibregl-canvas`).exists()
-      assert.dom('.guide__header').doesNotExist()
-      assert.dom('.guide__nav').doesNotExist()
-      assert.dom('.skip').doesNotExist()
+      const guide = new GuideHarness(ember())
+      assert.strictEqual(await guide.title(), embed.title)
+      assert.true(await new MapHarness(ember()).isShown())
+      assert.false(await guide.hasHeader())
+      assert.false(await guide.hasNavigation())
+      assert.false(await guide.hasSkipLink())
       assert.strictEqual(document.title, `${embed.title} · Meridian guide`)
       await a11yAudit(auditContext())
     })
@@ -62,53 +74,62 @@ module('Acceptance | embeds', function (hooks) {
   test('a guide page has the guide chrome after an embed', async function (assert) {
     await visit('/embed/directions')
     await visit('/ui/directions')
-    assert.dom('.guide__header').exists()
-    assert.dom('.guide__nav').exists()
+    const guide = new GuideHarness(ember())
+    assert.true(await guide.hasHeader())
+    assert.true(await guide.hasNavigation())
   })
 
   test('an unknown embed goes to the index', async function (assert) {
     await visit('/embed/no-such-example')
-    assert.dom('[data-page="index"]').exists()
+    assert.strictEqual(await new GuideHarness(ember()).title(), 'Meridian guide')
   })
 
   test('embed/place-search: a selected place shows in the status', async function (assert) {
     await visit('/embed/place-search')
-    assert.dom('label[for="embed-place-search"]').exists()
-    assert.dom('#embed-place-search').hasAttribute('placeholder')
-    await fillIn('#embed-place-search', 'Stanley Pa')
-    await click('[role="option"]')
-    assert.dom('[data-embed] [role="status"]').includesText('Stanley Park')
-    assert.dom('.maplibregl-marker').exists({ count: 1 })
+    const search = PlaceAutocompleteHarness.named(ember(), 'Search a place')
+    assert.ok(await search.self.attribute('placeholder'), 'the search box has a placeholder')
+    await search.type('Stanley Pa')
+    // The recorded answer also has "Stanley Park - Vancouver Aquarium": select the park itself.
+    await search.select(/^Stanley Park, West End/)
+    const status = (await new GuideHarness(ember()).status()) ?? ''
+    assert.ok(status.includes('Stanley Park'), `the status names the place: ${status}`)
+    assert.strictEqual(await new MapHarness(ember()).markers().count(), 1)
     await a11yAudit(auditContext())
   })
 
   test('embed/directions: the route has a distance, a time and steps', async function (assert) {
     await visit('/embed/directions')
-    assert.dom('[data-embed] [role="status"]').hasText('2.2 km, 8 min')
-    assert.dom('.meridian-steps li').exists()
-    assert.dom('.maplibregl-marker').exists({ count: 2 })
-    assert.dom('[role="alert"]').doesNotExist()
+    const guide = new GuideHarness(ember())
+    assert.strictEqual(await guide.status(), '2.2 km, 8 min')
+    assert.ok((await new DirectionsStepsHarness(ember()).stepCount()) > 0, 'the route has steps')
+    assert.strictEqual(await new MapHarness(ember()).markers().count(), 2)
+    assert.strictEqual(await guide.error(), null)
   })
 
   test('embed/reverse-geocode: a click shows the address in a popup', async function (assert) {
     await visit('/embed/reverse-geocode')
-    assert.dom('[data-embed] [role="status"]').hasText('Click the map.')
-    assert.dom('.maplibregl-popup').doesNotExist()
+    const guide = new GuideHarness(ember())
+    const map = new MapHarness(ember())
+    assert.strictEqual(await guide.status(), 'Click the map.')
+    assert.true(await map.popups().isAbsent())
     await clickMap(-123.13, 49.29)
-    assert.dom('.maplibregl-marker').exists({ count: 1 })
-    assert.dom('.maplibregl-popup').includesText('Robson Square')
-    assert.dom('[data-embed] [role="status"]').includesText('Robson Square')
+    assert.strictEqual(await map.markers().count(), 1)
+    const popup = await map.popups().text()
+    assert.ok(popup.includes('Robson Square'), `the popup has the address: ${popup}`)
+    const status = (await guide.status()) ?? ''
+    assert.ok(status.includes('Robson Square'), `the status has the address: ${status}`)
     await a11yAudit(auditContext())
   })
 
   test('embed/isochrone: three contours in the legend, and a click moves the point', async function (assert) {
     await visit('/embed/isochrone')
-    assert.dom('.embed__legend li').exists({ count: 3 })
+    const guide = new GuideHarness(ember())
+    assert.strictEqual((await guide.listItems('Travel time')).length, 3)
     // The recorded response has two contours.
-    assert.dom('[data-embed] [role="status"]').hasText('2 areas from 49.2827, -123.1207.')
+    assert.strictEqual(await guide.status(), '2 areas from 49.2827, -123.1207.')
     await clickMap(-123.13, 49.29)
-    assert.dom('.maplibregl-marker').exists({ count: 1 })
-    assert.dom('[data-embed] [role="status"]').hasText('2 areas from 49.2900, -123.1300.')
+    assert.strictEqual(await new MapHarness(ember()).markers().count(), 1)
+    assert.strictEqual(await guide.status(), '2 areas from 49.2900, -123.1300.')
     await a11yAudit(auditContext())
   })
 })
