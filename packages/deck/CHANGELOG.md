@@ -1,5 +1,13 @@
 # @meridian-ts/deck
 
+## 1.1.0
+
+### Patch Changes
+
+- Updated dependencies [fa9b0fd]
+  - @meridian-ts/ember@1.1.0
+  - @meridian-ts/core@1.1.0
+
 ## 1.0.0
 
 ### Major Changes
