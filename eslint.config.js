@@ -26,6 +26,9 @@ export default tseslint.config(
       'docs-app/tmp/**',
       'test-app/tmp/**',
       '**/*.cjs',
+      // The copy of the Workbench footer kit and its written component. Do not change them.
+      'scripts/workbench-footer/**',
+      'docs-app/app/components/workbench-footer.gts',
     ],
   },
   js.configs.recommended,

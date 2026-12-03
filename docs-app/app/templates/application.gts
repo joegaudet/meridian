@@ -4,6 +4,7 @@ import { LinkTo } from '@ember/routing'
 import { array } from '@ember/helper'
 import type RouterService from '@ember/routing/router-service'
 import { SECTIONS } from '../pages.ts'
+import WorkbenchFooter from '../components/workbench-footer.gts'
 
 export default class ApplicationTemplate extends Component {
   @service declare router: RouterService
@@ -44,6 +45,7 @@ export default class ApplicationTemplate extends Component {
           {{outlet}}
         </main>
       </div>
+      <WorkbenchFooter />
     {{/if}}
   </template>
 }

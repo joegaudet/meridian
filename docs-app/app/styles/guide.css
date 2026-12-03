@@ -352,3 +352,11 @@ a {
     border-right: 0;
   }
 }
+
+/* The shared Ember Workbench footer (workbench-footer.css): the link colour and the padding of the
+   guide. */
+.wb-footer {
+  --wb-accent: var(--guide-link);
+  --wb-max: none;
+  --wb-gutter: 1.5rem;
+}
