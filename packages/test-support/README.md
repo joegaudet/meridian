@@ -5,14 +5,17 @@ Test harnesses for [Meridian](https://joegaudet.com/meridian/) maps, on
 through methods named for what the component does. The test does not know the markup.
 
 ```sh
-pnpm add -D @meridian-ts/test-support @harnessed-ts/ember
+pnpm add -D @meridian-ts/test-support @harnessed-ts/ember @harnessed-ts/should
 ```
+
+Import `@harnessed-ts/should/register` once in the test setup file (`tests/test-helper.ts`). Then
+each harness method has `.should` matchers.
 
 ```gts
 import { ember } from '@harnessed-ts/ember'
 import { MapHarness, PlaceAutocompleteHarness } from '@meridian-ts/test-support'
 
-test('a selected place moves the map', async function (assert) {
+test('a selected place moves the map', async function () {
   await render(<template><StoreFinder /></template>)
 
   const search = PlaceAutocompleteHarness.named(ember(), 'Find a store')
@@ -20,8 +23,8 @@ test('a selected place moves the map', async function (assert) {
   await search.select(/Main Street/)
 
   const map = new MapHarness(ember())
-  assert.strictEqual(await map.markers().count(), 1)
-  assert.strictEqual(await map.popups().text(), 'Main Street store')
+  await map.markers().count().should.equal(1)
+  await map.popups().text().should.equal('Main Street store')
 })
 ```
 
@@ -46,4 +49,7 @@ test('a selected place moves the map', async function (assert) {
 - The package ships compiled JavaScript, so your app needs no Babel plugin for it.
 - A map with another `locale` has other names. Each harness has `named(env, name)`.
 - Sources, layers, clusters, the route line, draw shapes and deck.gl layers are pixels in the
-  WebGL canvas. No harness reads them: read them through the map instance (`@onLoad`).
+  WebGL canvas. No DOM query reads them. Give the map instance (`@onLoad`) to `MapHarness`:
+  `await map.layerType(instance, 'stores').should.equal('circle')` and
+  `await map.zoom(instance).should.be.above(12)`. These two methods work only when the test and
+  the map are in the same process: in an Ember test or a Jig story, not in a Playwright test.

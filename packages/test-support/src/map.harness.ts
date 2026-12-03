@@ -18,9 +18,16 @@ import { GeocoderControlHarness } from './place-autocomplete.harness'
  * next to the canvas, so this harness gives them in its own parent scope: to tell two maps
  * apart, give a `parentScope` that holds one map (for example a `testId` on `<MeridianMap>`).
  *
- * Sources, layers and the camera are pixels in the canvas. Read them through the map instance
- * (`@onLoad`) in a test.
+ * Sources, layers and the camera are pixels in the canvas. `layerType` and `zoom` read them
+ * through the map instance (`@onLoad`). They work only when the test and the map are in the
+ * same process: in an Ember test or a Jig story, not in a Playwright test.
  */
+/** The part of a MapLibre map instance that `MapHarness` reads. */
+export interface MapInstance {
+  getLayer(id: string): { type: string } | undefined
+  getZoom(): number
+}
+
 @Harness({ host: role('region', { name: 'Map' }) })
 export class MapHarness extends ComponentHarness {
   /** The map with another canvas name, for a map with a `locale`. */
@@ -31,6 +38,16 @@ export class MapHarness extends ComponentHarness {
   /** `true` when the map canvas is on the screen. */
   async isShown(): Promise<boolean> {
     return (await this.self.count()) > 0
+  }
+
+  /** The type of the layer `id`, for example `'circle'`, or `null` when the map has no such layer. */
+  async layerType(map: MapInstance, id: string): Promise<string | null> {
+    return map.getLayer(id)?.type ?? null
+  }
+
+  /** The zoom of the map camera. */
+  async zoom(map: MapInstance): Promise<number> {
+    return map.getZoom()
   }
 
   #beside<T>(Harness: new (env: EnvConfig, parentScope?: readonly Selector[]) => T): T {

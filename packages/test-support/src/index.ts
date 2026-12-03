@@ -1,4 +1,5 @@
 export { MapHarness } from './map.harness'
+export type { MapInstance } from './map.harness'
 export { MarkerHarness } from './marker.harness'
 export { PopupHarness } from './popup.harness'
 export {
