@@ -71,15 +71,15 @@
     <header class="hero-band">
       <div class="container hero">
         <div class="hero-copy">
-          <p class="eyebrow">Meridian</p>
+          <p class="eyebrow">Maps for Ember 5.12 and later</p>
           <h1>
             Maps, places and routes
             <span class="gradient-text">for Ember</span>.
           </h1>
           <p class="hero-sub">
-            One declarative map, any tile server, any provider. Meridian is a port of
-            <code>@vis.gl/react-maplibre</code> to Ember <code>.gts</code> components on MapLibre GL
-            JS. It also has a provider layer for geocoding, places and routing.
+            Meridian ports <code>@vis.gl/react-maplibre</code> to Ember <code>.gts</code> components
+            on MapLibre GL JS, with the tile server that you choose. A provider layer adds
+            geocoding, places and routing from Nominatim, Valhalla, Mapbox, Google and more.
           </p>
           <div class="hero-actions">
             <a href="guide/#/start/first-map" role="button">Read the guide</a>
@@ -144,7 +144,7 @@
     <main class="container">
       <section id="map">
         <p class="eyebrow">A declarative map</p>
-        <h2>The template is the map</h2>
+        <h2>Components add and remove map layers</h2>
         <p>
           A source, layer, marker, popup or control is on the map while its component is in the
           template. Change an argument, and Meridian makes the smallest MapLibre call. You do not
@@ -225,7 +225,7 @@
 
       <section id="tiles">
         <p class="eyebrow">Tiles</p>
-        <h2>Any tile server</h2>
+        <h2>Vector, raster and GeoJSON sources</h2>
         <p>
           <code>@mapStyle</code> accepts a style URL or a style object. A source accepts vector
           tiles, raster tiles, TileJSON and GeoJSON. Thus the map works with a hosted service and
@@ -292,7 +292,7 @@
 
       <section id="providers">
         <p class="eyebrow">Location services</p>
-        <h2>Any provider</h2>
+        <h2>Eleven location providers</h2>
         <p>
           Geocoding, places, routing, elevation, time zone, static maps and IP location are small
           interfaces. One configuration selects a provider for each. To change a provider, change
@@ -578,7 +578,7 @@ meridian.supports('routing.isochrone') // true</code></pre>
 
       <section id="ui">
         <p class="eyebrow">Components</p>
-        <h2>UI included</h2>
+        <h2>Autocomplete, geocoder and directions components</h2>
         <p>
           Place autocomplete, a geocoder control for the map, and directions. The components are
           headless: they ship no styles by default. An optional theme file gives a default look with
@@ -636,7 +636,7 @@ import '@meridian-ts/ember/theme.css'</code></pre>
 
       <section id="extras">
         <p class="eyebrow">Optional</p>
-        <h2>Extras</h2>
+        <h2>Clusters, draw tools and deck.gl layers</h2>
         <p>
           Clusters are in <code>@meridian-ts/ember</code>. Draw tools and deck.gl layers are
           optional packages. Each component loads its library with a dynamic import, so it stays out
@@ -780,7 +780,7 @@ import '@meridian-ts/ember/theme.css'</code></pre>
 
       <section id="packages">
         <p class="eyebrow">Packages</p>
-        <h2>Add only what you use</h2>
+        <h2>Packages</h2>
         <p>
           All packages are in the <code>@meridian-ts</code> scope. Core and the adapters are plain
           TypeScript with no dependency on Ember, so they also work on the server.
@@ -935,7 +935,7 @@ import { hash } from '@ember/helper'
 
       <section id="more">
         <p class="eyebrow">More</p>
-        <h2>Part of the Ember Workbench</h2>
+        <h2>Other Workbench tools</h2>
         <p>
           Meridian is the library for maps and locations on the
           <a href="https://joegaudet.com/ember-workbench/">Ember Workbench</a>. Coordinates are
