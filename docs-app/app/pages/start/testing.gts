@@ -1,6 +1,9 @@
 import Code from 'docs-app/components/code'
 
-const INSTALL = `pnpm add -D @meridian-ts/test-support @harnessed-ts/ember`
+const INSTALL = `pnpm add -D @meridian-ts/test-support @harnessed-ts/ember @harnessed-ts/should`
+
+const SETUP = `// tests/test-helper.ts: once, for the .should matchers
+import '@harnessed-ts/should/register'`
 
 const TEST = `import { module, test } from 'qunit'
 import { render } from '@ember/test-helpers'
@@ -12,28 +15,29 @@ import StoreFinder from 'my-app/components/store-finder'
 module('StoreFinder', function (hooks) {
   setupRenderingTest(hooks)
 
-  test('a selected place moves the map', async function (assert) {
+  test('a selected place moves the map', async function () {
     await render(<template><StoreFinder /></template>)
 
     const search = PlaceAutocompleteHarness.named(ember(), 'Find a store')
     await search.type('Main St')
-    assert.deepEqual(await search.options(), ['Main Street store'])
+    await search.options().should.deep.equal(['Main Street store'])
     await search.select(/Main Street/)
 
     const map = new MapHarness(ember())
-    assert.strictEqual(await map.markers().count(), 1)
-    assert.strictEqual(await map.popups().text(), 'Main Street store')
+    await map.markers().count().should.equal(1)
+    await map.popups().text().should.equal('Main Street store')
   })
 })`
 
-const CANVAS = `// A layer is pixels in the WebGL canvas: read it through the map instance.
-let map
-const onLoad = (instance) => (map = instance)
+const CANVAS = `// A layer is pixels in the WebGL canvas: the harness reads it through the map instance.
+let instance
+const onLoad = (map) => (instance = map)
 await render(<template><StoreMap @onLoad={{onLoad}} /></template>)
 
-assert.strictEqual(map.getLayer('stores')?.type, 'circle')
-await new MapHarness(ember()).navigation().zoomIn()
-assert.ok(map.getZoom() > 12)`
+const map = new MapHarness(ember())
+await map.layerType(instance, 'stores').should.equal('circle')
+await map.navigation().zoomIn()
+await map.zoom(instance).should.be.above(12)`
 
 const PROVIDER = `// A fake provider: an object with the functions of the capability.
 const geocoding = {
@@ -52,6 +56,14 @@ const geocoding = {
     and does not know the markup.
   </p>
   <Code @code={{INSTALL}} />
+  <p>
+    Import
+    <code>@harnessed-ts/should/register</code>
+    once in the test setup file. Then each harness method has
+    <code>.should</code>
+    matchers.
+  </p>
+  <Code @code={{SETUP}} />
 
   <h2>A test with harnesses</h2>
   <p>
@@ -75,7 +87,11 @@ const geocoding = {
           <code>popups</code>,
           <code>navigation</code>,
           <code>geocoder</code>
-          and the other controls</td></tr>
+          and the other controls;
+          <code>layerType</code>
+          and
+          <code>zoom</code>
+          through the map instance</td></tr>
       <tr><td><code>MarkerHarness</code></td><td><code>&lt;map.Marker&gt;</code></td><td><code
           >click</code>,
           <code>text</code>,
@@ -123,11 +139,17 @@ const geocoding = {
     <code>named(env, name)</code>.
   </p>
 
-  <h2>What a harness cannot read</h2>
+  <h2>The canvas</h2>
   <p>
     Sources, layers, clusters, the route line, draw shapes and deck.gl layers are pixels in the
-    WebGL canvas. No harness can read them. Get the map instance with
-    <code>@onLoad</code>, and read the map through it.
+    WebGL canvas. No DOM query can read them. Get the map instance with
+    <code>@onLoad</code>, and give it to
+    <code>MapHarness</code>:
+    <code>layerType</code>
+    and
+    <code>zoom</code>
+    read the map through it. These two methods work only when the test and the map are in the same
+    process: in an Ember test or a Jig story, not in a Playwright test.
   </p>
   <Code @code={{CANVAS}} />
 

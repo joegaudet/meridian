@@ -45,7 +45,11 @@ A map has two kinds of parts:
 - The labels are the English defaults of MapLibre. A test of a map with another `locale` gives
   the names to the harness.
 - Canvas parts have no harness. Their tests read the map instance (`getLayer`, `getSource`,
-  `getPaintProperty`, `queryRenderedFeatures`) next to the harness calls. `ScaleControl` and
+  `getPaintProperty`, `queryRenderedFeatures`) next to the harness calls.
+- Amended (2026-12-03): the guide samples assert only through harness methods and
+  `@harnessed-ts/should`. So `MapHarness` has `layerType(map, id)` and `zoom(map)`, which read
+  the map instance that the test gives. They work only when the test and the map are in the same
+  process (QUnit, a Jig story), not in Playwright. Other canvas reads stay on the map instance. `ScaleControl` and
   `AttributionControl` show text with no role, so they have no harness either; their tests use
   `assert.dom`.
 - The test app, the guide tests and the Jig story play functions use the harnesses

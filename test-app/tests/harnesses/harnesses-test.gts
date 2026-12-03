@@ -186,6 +186,29 @@ module('Harnesses | @meridian-ts/test-support', function (hooks) {
     assert.true(geocoder instanceof GeocoderControlHarness)
   })
 
+  test('MapHarness reads a layer type and the zoom through the map instance', async function (assert) {
+    const c = capture()
+    await render(
+      <template>
+        <MeridianMap
+          @mapStyle={{EMPTY_STYLE}}
+          @onLoad={{c.onLoad}}
+          @initialViewState={{hash zoom=3}}
+          style="width: 400px; height: 300px"
+        />
+      </template>,
+    )
+    c.map.addSource('stores', {
+      type: 'geojson',
+      data: { type: 'FeatureCollection', features: [] },
+    })
+    c.map.addLayer({ id: 'stores', type: 'circle', source: 'stores' })
+    const map = new MapHarness(ember())
+    assert.strictEqual(await map.layerType(c.map, 'stores'), 'circle')
+    assert.strictEqual(await map.layerType(c.map, 'parks'), null)
+    assert.strictEqual(await map.zoom(c.map), 3)
+  })
+
   test('DirectionsStepsHarness reads the steps, by the default name or another name', async function (assert) {
     const r = route([
       [0, 0],
