@@ -11,14 +11,15 @@ import controlsPluginSource from './examples/controls-plugin.gts?raw'
 <template>
   <p>
     A control is a part of the user interface in a corner of the map. Each MapLibre control has a
-    component, and the block of
+    component. The block of
     <code>&lt;map.Control&gt;</code>
     is a control of your own.
   </p>
 
   <h2>The built-in controls</h2>
   <p>
-    Each option of the MapLibre control is an argument. The options apply when the control is made.
+    Each option of the MapLibre control is an argument. The options apply when Meridian makes the
+    control.
   </p>
   <Example @title="Five controls with options" @source={{controlsBuiltInSource}}>
     <ControlsBuiltIn />
@@ -57,7 +58,7 @@ import controlsPluginSource from './examples/controls-plugin.gts?raw'
   <p>
     An argument that starts with
     <code>@on</code>
-    is a handler for the event of the control with that name. For example,
+    is a handler for the control event with that name. For example,
     <code>@onGeolocate</code>
     on
     <code>&lt;map.GeolocateControl&gt;</code>
@@ -96,7 +97,7 @@ import controlsPluginSource from './examples/controls-plugin.gts?raw'
     A MapLibre plugin gives a control class: an object with
     <code>onAdd</code>
     and
-    <code>onRemove</code>. Make it in
+    <code>onRemove</code>. Make the control in
     <code>@create</code>. The function gets the
     <code>maplibre-gl</code>
     module and the map.

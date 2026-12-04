@@ -28,7 +28,7 @@ import templateIsStateSource from './examples/template-is-state.gts?raw'
 
   <h2>The map instance</h2>
   <p>
-    For a MapLibre feature that Meridian has no component for, use the instance:
+    For a MapLibre feature with no Meridian component, use the instance:
     <code>map.instance</code>
     in the block, or the
     <code>@onLoad</code>

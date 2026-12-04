@@ -2,16 +2,16 @@
 
 > Maps and locations for Ember. `<MeridianMap>` is a declarative MapLibre GL JS map: a port of
 > `@vis.gl/react-maplibre` to Ember `.gts` components. A provider layer puts geocoding, places,
-> routing, elevation, time zone, static maps and IP location behind small interfaces, and
+> routing, elevation, time zone, static maps and IP location behind small interfaces.
 > `defineMeridian` selects one provider for each. UI components give place autocomplete, a
 > geocoder control and directions.
 
 Install `@meridian-ts/ember` and `maplibre-gl`. For the provider layer, add `@meridian-ts/core`
-and one adapter package for each provider: `@meridian-ts/nominatim`, `@meridian-ts/photon`,
-`@meridian-ts/pelias`, `@meridian-ts/valhalla`, `@meridian-ts/stadia`, `@meridian-ts/maptiler`,
-`@meridian-ts/mapbox`, `@meridian-ts/google`, `@meridian-ts/here`, `@meridian-ts/esri` and
-`@meridian-ts/aws`. Optional packages: `@meridian-ts/draw` (terra-draw) and `@meridian-ts/deck`
-(deck.gl and H3).
+and one adapter package for each provider. The adapter packages are `@meridian-ts/nominatim`,
+`@meridian-ts/photon`, `@meridian-ts/pelias`, `@meridian-ts/valhalla`, `@meridian-ts/stadia`,
+`@meridian-ts/maptiler`, `@meridian-ts/mapbox`, `@meridian-ts/google`, `@meridian-ts/here`,
+`@meridian-ts/esri` and `@meridian-ts/aws`. Optional packages: `@meridian-ts/draw` (terra-draw)
+and `@meridian-ts/deck` (deck.gl and H3).
 
 Requirements: Ember 5.12 or later, Vite with Embroider, `maplibre-gl` 5 or later.
 
@@ -22,16 +22,16 @@ Source: https://github.com/joegaudet/meridian
 
 1. The root component is `MeridianMap`, not `Map`: the name `Map` hides the JavaScript global
    in a `.gts` file. Import it from `@meridian-ts/ember`.
-2. Use the components that the block yields: `<MeridianMap as |map|>` gives `map.Source`,
-   `map.Layer`, `map.Marker`, `map.Popup`, `map.Cluster`, `map.Control`, the built-in controls
-   (`map.NavigationControl`, `map.GeolocateControl`, `map.FullscreenControl`,
-   `map.ScaleControl`, `map.AttributionControl`, `map.TerrainControl`, `map.LogoControl`,
-   `map.GlobeControl`), `map.GeocoderControl` and `map.Directions`.
+2. Use the components that the block yields. `<MeridianMap as |map|>` gives `map.Source`,
+   `map.Layer`, `map.Marker`, `map.Popup`, `map.Cluster`, `map.Control`, `map.GeocoderControl`
+   and `map.Directions`. It also gives the built-in controls: `map.NavigationControl`,
+   `map.GeolocateControl`, `map.FullscreenControl`, `map.ScaleControl`, `map.AttributionControl`,
+   `map.TerrainControl`, `map.LogoControl` and `map.GlobeControl`.
 3. The template is the state of the map. To remove a layer, source, marker, popup or control,
    remove its component from the template, for example with `{{#if}}`. Do not call `addLayer`
    or `removeLayer` for a thing that a component owns.
 4. Give the map element a height, for example `style="height: 400px"`. The block renders after
-   the style loads; use the `:loading` block before that.
+   the style loads. Before that, use the `:loading` block.
 5. `<map.Source as |source|>` yields `<source.Layer>`, which has the source already. A
    `<map.Layer>` needs `@source`. Ids are optional.
 6. Layer events are arguments on the layer: `@onClick`, `@onMouseEnter`, `@onMouseLeave`. Do
@@ -49,25 +49,25 @@ Source: https://github.com/joegaudet/meridian
 12. For a custom protocol, use `@protocols`, for example `(hash pmtiles=this.protocol.tile)`
     with a `Protocol` from the `pmtiles` package. There is no Meridian package for PMTiles.
 13. Select providers one time with `defineMeridian({ geocoding, places, routing, elevation,
-    timezone, staticMap, ipLocation })` from `@meridian-ts/core`, and export the result. Call
+    timezone, staticMap, ipLocation })` from `@meridian-ts/core`. Export the result. Call
     `meridian.geocoding.forward(...)`, not the adapter directly.
 14. An adapter has only the functions that its provider has. Use
     `meridian.supports('geocoding.autocomplete')` before you show a feature. A call to an
     absent function rejects with `UnsupportedCapabilityError`.
-15. Never put a secret key in the client code. Each adapter accepts a public key, or `baseUrl`
-    for a proxy on your server; with `baseUrl` the adapter sends no key.
+15. Never put a secret key in the client code. Each adapter accepts a public key, or a `baseUrl`
+    for your own proxy. With `baseUrl`, the adapter sends no key.
 16. Each provider function accepts `signal` (an `AbortSignal`) in its options. In a template,
     use `query` from `@meridian-ts/ember` for `value`, `isLoading` and `error`.
 17. `<PlaceAutocomplete>` needs `@provider` (an object with `autocomplete`, for example
     `meridian.geocoding`) or `@search`, and `@onSelect`. Nominatim, Google and Esri have no
     `geocoding.autocomplete`.
 18. `<map.Directions>` needs `@provider` (for example `meridian.routing`) and `@waypoints`. It
-    draws the route and yields `routes`, `route`, `select`, `isLoading` and `error`.
+    draws the route. It yields `routes`, `route`, `select`, `isLoading` and `error`.
     `<DirectionsSteps @route={{directions.route}} />` shows the steps.
 19. The UI components have no styles by default. For the optional theme, import
     `@meridian-ts/ember/theme.css`.
-20. `<Draw>` (from `@meridian-ts/draw`) and `<Deck>` (from `@meridian-ts/deck`) are not
-    yielded by the map. Pass them the yielded value: `<Draw @map={{map}} />`.
+20. The map does not yield `<Draw>` (from `@meridian-ts/draw`) or `<Deck>` (from
+    `@meridian-ts/deck`). Pass them the yielded value: `<Draw @map={{map}} />`.
 21. Read the warning in the README of `@meridian-ts/google` before you use Google content
     with a MapLibre map.
 

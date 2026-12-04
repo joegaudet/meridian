@@ -29,8 +29,8 @@ const bins = binPoints(stops, stop => stop.location, resolution, latLngToCell)
     <code>&lt;deck.HexCluster&gt;</code>
     puts each point in a hexagon cell and draws the cells with a colour for the count. The cells
     come from
-    <a href="https://h3geo.org/">H3</a>, a grid of hexagons that covers the planet. Use it when the
-    points are too many to show one by one.
+    <a href="https://h3geo.org/">H3</a>, a grid of hexagons that covers the planet. Use the
+    component when the points are too many to show one by one.
   </p>
   <Code @code={{INSTALL}} />
   <p>
@@ -95,11 +95,12 @@ const bins = binPoints(stops, stop => stop.location, resolution, latLngToCell)
     <code>@onClick</code>
     and
     <code>@onHover</code>
-    get the bin of the cell: its H3 cell id in
-    <code>hex</code>, its
+    get the bin of the cell. The bin has the H3 cell id in
+    <code>hex</code>, the
     <code>count</code>
-    and its
-    <code>points</code>, which are the items of your data. The type of the bin in these handlers is
+    and the
+    <code>points</code>. The points are the items of your data. The type of the bin in these
+    handlers is
     <code>HexBin&lt;unknown&gt;</code>.
     <code>@onHover</code>
     gets
@@ -126,7 +127,7 @@ const bins = binPoints(stops, stop => stop.location, resolution, latLngToCell)
 
   <h2>binPoints and resolutionForZoom</h2>
   <p>
-    The component uses two functions that the package also exports. They are plain TypeScript, so
+    The component uses two functions that the package also exports. They are plain TypeScript. Thus
     you can use them with no map, for example on a server or for a table of counts.
   </p>
   <ul>

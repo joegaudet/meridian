@@ -68,7 +68,7 @@ const PROVIDER = stadia()
   <h2>Key</h2>
   <p>
     A browser on a domain that you registered with Stadia Maps needs no key. For other callers, pass
-    <code>apiKey</code>, or keep the key on your server and pass the URL of your proxy as
+    <code>apiKey</code>. Or, to keep the key on your server, pass the URL of your proxy as
     <code>baseUrl</code>. The
     <a href="https://docs.stadiamaps.com/authentication/">authentication page</a>
     of Stadia Maps has the procedure.

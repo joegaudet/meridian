@@ -80,10 +80,10 @@ const PROVIDER = mapbox()
 
   <h2>Key</h2>
   <p>
-    To restrict the token, make a token for your application and add
+    To restrict the token, make a token for your application. Then add
     <a href="https://docs.mapbox.com/accounts/guides/tokens/#url-restrictions">URL restrictions</a>
-    to it. To keep the token on your server, pass the URL of your proxy as
-    <code>baseUrl</code>, and omit
+    to the token. To keep the token on your server, pass the URL of your proxy as
+    <code>baseUrl</code>. Omit
     <code>accessToken</code>.
   </p>
 

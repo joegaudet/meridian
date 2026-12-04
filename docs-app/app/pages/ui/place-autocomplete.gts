@@ -23,7 +23,7 @@ const LABEL = `{{! 1. A name with no visible label. }}
     <code>meridian.geocoding</code>. When the user selects a place, the component calls
     <code>@onSelect</code>
     with the
-    <code>Place</code>, and puts the label of the place in the input.
+    <code>Place</code>. The component also puts the label of the place in the input.
   </p>
   <Example @title="A search box with a provider" @source={{basicSource}} @map={{false}}>
     <Basic />
@@ -80,8 +80,8 @@ const LABEL = `{{! 1. A name with no visible label. }}
   <p>
     Use
     <code>@search</code>
-    when the places do not come from a geocoding provider: your own API, a list in memory, or a
-    provider function with other options. The function gets the text and an
+    when the places do not come from a geocoding provider. Examples are your own API, a list in
+    memory and a provider function with other options. The function gets the text and an
     <code>AbortSignal</code>.
   </p>
   <p>The component has three named blocks:</p>
@@ -160,7 +160,7 @@ const LABEL = `{{! 1. A name with no visible label. }}
   <h2>Label the input</h2>
   <p>
     The input has no accessible name of its own. Give each search box a name that tells the user
-    what it finds: an
+    what it finds. Use an
     <code>aria-label</code>
     attribute, or an
     <code>id</code>

@@ -29,7 +29,7 @@ const EMBER = `<MeridianMap
   <p>
     Meridian is a port of
     <a href="https://visgl.github.io/react-maplibre/">@vis.gl/react-maplibre</a>. Each part of that
-    API has an equivalent here, and most examples port line by line.
+    API has an equivalent in Meridian. Most examples port line by line.
   </p>
   <h2>The same map in the two libraries</h2>
   <Code @code={{REACT}} />
@@ -102,12 +102,12 @@ const EMBER = `<MeridianMap
       <code>{ latitude, longitude }</code>
       and
       <code>[lng, lat]</code>.</li>
-    <li>In controlled mode, when the state does not accept a camera move, Meridian puts the camera
-      back after the move event. The React library stops the move before it shows.</li>
+    <li>In controlled mode, the state can refuse a camera move. In that case, Meridian puts the
+      camera back after the move event. The React library stops the move before it shows.</li>
     <li>There is no
       <code>styleDiffing</code>. A change of
       <code>@mapStyle</code>
-      loads the new style, and the components of the template add their sources and layers again.</li>
+      loads the new style. Then the components of the template add their sources and layers again.</li>
     <li>The block of
       <code>&lt;MeridianMap&gt;</code>
       renders after the style loads. Use the

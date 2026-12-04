@@ -75,7 +75,7 @@ const VEHICLE = `get vehicle(): LatLng {
   <h2>The arrival time and the steps</h2>
   <p>
     The route has its duration in seconds and its distance in metres. The example multiplies them by
-    the part that remains, and
+    the part that remains.
     <code>formatDuration</code>
     and
     <code>formatDistance</code>

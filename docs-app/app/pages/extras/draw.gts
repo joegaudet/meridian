@@ -41,9 +41,9 @@ const INSTANCE = `<Draw @map={{map}} @onReady={{this.keepDraw}} as |draw|>
   <p>
     Put
     <code>&lt;Draw&gt;</code>
-    in the block of the map, and give it the
+    in the block of the map. Give it the
     <code>map</code>
-    value of the block. The component has no toolbar. You make the toolbar, and you set
+    value of the block. The component has no toolbar. You make the toolbar. You set
     <code>@mode</code>.
   </p>
   <Example @title="Draw, select and edit" @source={{drawSource}}><DrawExample /></Example>
@@ -73,15 +73,14 @@ const INSTANCE = `<Draw @map={{map}} @onReady={{this.keepDraw}} as |draw|>
     <code>@features</code>
     is the array of GeoJSON features to show. A new array replaces all the features on the map.
     <code>@onChange</code>
-    gets all the features after the user or the code changes them. Store that array and give it back
-    as
-    <code>@features</code>: the component knows the array, and does not draw it again.
+    gets all the features after the user or the code changes them. Store that array. Give it back as
+    <code>@features</code>. The component knows the array, and does not draw it again.
   </p>
   <p>
     While the user draws,
     <code>@onChange</code>
-    gets a new array one time for each turn of the event loop, not for each pointer event. Each
-    feature has
+    gets a new array one time for each turn of the event loop. It does not get a new array for each
+    pointer event. Each feature has
     <code>properties.mode</code>: the mode that made it.
   </p>
 

@@ -79,7 +79,7 @@ controller.abort()`
   <Code @code={{CONFIG}} />
   <p>
     The result is a plain, frozen object. Import it where you need it. There is no service and no
-    owner lookup, so the same module works in a component, a route and a Node script.
+    owner lookup. Thus the same module works in a component, a route and a Node script.
   </p>
   <Code @code={{USE}} />
   <p>
@@ -149,9 +149,9 @@ controller.abort()`
       </tr>
       <tr>
         <th scope="row"><code>MeridianError</code></th>
-        <td>An argument is not valid: a value that is not a coordinate, or an id or a style that can
-          change the path of the URL. Or the request failed before a response came. The message then
-          has the URL without its query.</td>
+        <td>An argument is not valid. A value is not a coordinate, or an id or a style can change
+          the path of the URL. Or the request failed before a response came. The message then has
+          the URL without its query.</td>
         <td><code>message</code></td>
       </tr>
     </tbody>
@@ -190,11 +190,11 @@ controller.abort()`
     and
     <code>lng</code>. A
     <a href="https://joegaudet.com/millwork/">Millwork</a>
-    value object, for example a
+    value object works with no bridge between the two libraries. Examples are a
     <code>latlng</code>
-    or a
+    value and a
     <code>geohash</code>
-    value, works with no bridge between the two libraries.
+    value.
     <code>toLngLat</code>
     and
     <code>toLatLng</code>

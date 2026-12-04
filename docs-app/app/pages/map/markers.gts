@@ -21,7 +21,7 @@ import markerEachSource from './examples/marker-each.gts?raw'
     <code>@color</code>
     and
     <code>@scale</code>
-    change the pin. These two arguments apply when the marker is made.
+    change the pin. These two arguments apply when Meridian makes the marker.
   </p>
   <Example @title="Two pins" @source={{markerDefaultSource}}><MarkerDefault /></Example>
 
@@ -74,7 +74,7 @@ import markerEachSource from './examples/marker-each.gts?raw'
     <code>@rotationAlignment</code>
     and
     <code>@pitchAlignment</code>
-    apply when the marker is made.
+    apply when Meridian makes the marker.
     <code>@onClick</code>
     gets the DOM click event.
   </p>

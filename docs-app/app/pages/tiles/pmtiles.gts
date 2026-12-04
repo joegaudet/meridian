@@ -21,7 +21,7 @@ const RASTER = `<map.Source @type="raster" @url="pmtiles://https://example.com/i
     A
     <a href="https://docs.protomaps.com/pmtiles/">PMTiles</a>
     file is one file that contains all the tiles of a tileset. You put the file on static storage,
-    for example S3, R2 or GitHub Pages. There is no tile server: the browser reads only the parts of
+    for example S3, R2 or GitHub Pages. There is no tile server. The browser reads only the parts of
     the file that it needs, with HTTP range requests.
   </p>
 
@@ -31,7 +31,7 @@ const RASTER = `<map.Source @type="raster" @url="pmtiles://https://example.com/i
     <code>pmtiles</code>
     package has a protocol for MapLibre. Make one
     <code>Protocol</code>
-    for the application, and give its
+    for the application. Give its
     <code>tile</code>
     function to
     <code>@protocols</code>.

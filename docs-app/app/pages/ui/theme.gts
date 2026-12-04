@@ -48,12 +48,12 @@ const PROPERTIES = [
   <p>
     No Meridian component has styles of its own.
     <code>theme.css</code>
-    is an optional stylesheet that gives the search box, the geocoder control and the steps list a
+    is an optional stylesheet. It gives the search box, the geocoder control and the steps list a
     default look. Import it one time.
   </p>
   <Code @code={{IMPORT}} />
   <p>
-    Without the theme, style the class names of the components:
+    Without the theme, style the class names of the components. The class names are
     <code>.meridian-autocomplete</code>,
     <code>.meridian-autocomplete__input</code>,
     <code>.meridian-autocomplete__list</code>,

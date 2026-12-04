@@ -90,7 +90,8 @@
           <p class="hero-sub">
             Meridian ports <code>@vis.gl/react-maplibre</code> to Ember <code>.gts</code> components
             on MapLibre GL JS, with the tile server that you choose. A provider layer adds
-            geocoding, places and routing from Nominatim, Valhalla, Mapbox, Google and more.
+            geocoding, places and routing from Nominatim, Valhalla, Mapbox, Google and seven other
+            providers.
           </p>
           <div class="hero-actions">
             <a href="guide/#/start/first-map" role="button">Read the guide</a>
@@ -255,8 +256,8 @@
         <h2>Components add and remove map layers</h2>
         <p>
           A source, layer, marker, popup or control is on the map while its component is in the
-          template. Change an argument, and Meridian makes the smallest MapLibre call. You do not
-          write the calls that keep the map and your state the same.
+          template. When you change an argument, Meridian makes the smallest MapLibre call. You do
+          not write the calls that keep the map and your state the same.
         </p>
         <div class="features">
           <article>
@@ -266,7 +267,7 @@
             <h3>Sources and layers</h3>
             <p>
               <code>&lt;map.Source&gt;</code> yields <code>&lt;source.Layer&gt;</code>. When Ember
-              removes the component, the layer goes away.
+              removes the component, Meridian removes the layer.
             </p>
           </article>
           <article>
@@ -453,7 +454,7 @@ meridian.supports('routing.isochrone') // true</code></pre>
         <div class="examples">
           <figure>
             <h4>Place search</h4>
-            <p>Type a name, then select a place. The map moves to it.</p>
+            <p>Type a name. Then select a place. The map moves to it.</p>
             <iframe
               src="guide/#/embed/place-search"
               title="Live example: place search"
@@ -515,8 +516,8 @@ meridian.supports('routing.isochrone') // true</code></pre>
         <h3>Eleven adapters</h3>
         <p>
           Each adapter is one package. It calls the REST API of the provider with
-          <code>fetch</code>, without the SDK of the provider, so it also works on the server. An
-          adapter has only the functions that its provider has.
+          <code>fetch</code>. It does not use the SDK of the provider, so it also works on the
+          server. An adapter has only the functions that its provider has.
         </p>
         <div class="packages">
           <article>
@@ -670,7 +671,7 @@ meridian.supports('routing.isochrone') // true</code></pre>
         <h3>A key or a proxy</h3>
         <p>
           Each adapter accepts a public key, or a <code>baseUrl</code> for your own proxy. With
-          <code>baseUrl</code>, the adapter sends the same path and query to the proxy, and sends no
+          <code>baseUrl</code>, the adapter sends the same path and query to the proxy. It sends no
           key. Meridian ships no proxy.
         </p>
         <p class="note">
@@ -679,7 +680,7 @@ meridian.supports('routing.isochrone') // true</code></pre>
           <a href="https://github.com/joegaudet/meridian/tree/main/packages/google#readme"
             >README of the Google adapter</a
           >
-          before you use it.
+          before you use the adapter.
         </p>
         <p class="more"><a href="guide/#/providers/configuration">Guide: providers</a></p>
       </section>
@@ -688,9 +689,9 @@ meridian.supports('routing.isochrone') // true</code></pre>
         <p class="eyebrow">Components</p>
         <h2>Autocomplete, geocoder and directions components</h2>
         <p>
-          Place autocomplete, a geocoder control for the map, and directions. The components are
-          headless: they ship no styles by default. An optional theme file gives a default look with
-          CSS custom properties.
+          The UI components are a place autocomplete, a geocoder control for the map, and
+          directions. The components are headless: they ship no styles by default. An optional theme
+          file gives a default look with CSS custom properties.
         </p>
         <div class="grid">
           <article>
@@ -736,8 +737,8 @@ meridian.supports('routing.isochrone') // true</code></pre>
 import '@meridian-ts/ember/theme.css'</code></pre>
         <p>
           For your own UI, <code>query</code> gives the state of a request to a template:
-          <code>value</code>, <code>isLoading</code> and <code>error</code>, with a debounce and an
-          <code>AbortSignal</code>.
+          <code>value</code>, <code>isLoading</code> and <code>error</code>. It also has a debounce
+          and an <code>AbortSignal</code>.
         </p>
         <p class="more"><a href="guide/#/ui/place-autocomplete">Guide: UI components</a></p>
       </section>
@@ -747,8 +748,8 @@ import '@meridian-ts/ember/theme.css'</code></pre>
         <h2>Clusters, draw tools and deck.gl layers</h2>
         <p>
           Clusters are in <code>@meridian-ts/ember</code>. Draw tools and deck.gl layers are
-          optional packages. Each component loads its library with a dynamic import, so it stays out
-          of the first bundle.
+          optional packages. Each component loads its library with a dynamic import, so the library
+          is not in the first bundle.
         </p>
         <div class="features">
           <article>
@@ -827,7 +828,7 @@ import '@meridian-ts/ember/theme.css'</code></pre>
         <p>
           Meridian is a port of
           <a href="https://visgl.github.io/react-maplibre/">@vis.gl/react-maplibre</a>. The names
-          agree with the React library, and most examples port line by line. The root is
+          agree with the React library. Most examples port line by line. The root is
           <code>MeridianMap</code>, because <code>Map</code> hides the JavaScript global in a
           <code>.gts</code> file.
         </p>
@@ -1047,15 +1048,15 @@ import { hash } from '@ember/helper'
         <p>
           Meridian is the library for maps and locations on the
           <a href="https://joegaudet.com/ember-workbench/">Ember Workbench</a>. Coordinates are
-          structural: each object with <code>lat</code> and <code>lng</code> works, and thus a
+          structural: each object with <code>lat</code> and <code>lng</code> works. Thus a
           <a href="https://joegaudet.com/millwork/">Millwork</a> <code>LatLng</code> value fits.
         </p>
         <ul>
           <li><a href="guide/">Guide</a>: each page has live examples with their source code.</li>
           <li>
             <a href="stories/">Stories</a>: each component and each adapter has a story, made with
-            <a href="https://joegaudet.com/jig/">Jig</a>. Change its controls, and see the result
-            with live data.
+            <a href="https://joegaudet.com/jig/">Jig</a>. Change the controls of a story to see the
+            result with live data.
           </li>
           <li><a href="https://github.com/joegaudet/meridian">Source on GitHub</a>.</li>
           <li>

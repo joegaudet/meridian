@@ -40,8 +40,8 @@ const PROVIDER = google()
   </p>
   <p>
     The same terms permit the use of this content in an application that shows no map. The terms
-    page had the date November 24, 2026 when this adapter was written. The terms also limit how long
-    you can keep the results.
+    page had the date November 24, 2026 when Meridian added this adapter. The terms also limit how
+    long you can keep the results.
   </p>
 
   <h2>Install</h2>
@@ -82,8 +82,8 @@ const PROVIDER = google()
       <code>geocoding.autocomplete</code>. A prediction of Places Autocomplete has no coordinates,
       and a Meridian
       <code>Place</code>
-      needs a location. One Place Details request for each prediction gives the coordinates, but
-      each request has a cost, so the adapter does not do this. Use
+      needs a location. One Place Details request for each prediction gives the coordinates. Each
+      request has a cost, so the adapter does not send these requests. Use
       <code>places.search</code>
       for a text search.</li>
     <li>There is no
@@ -125,8 +125,8 @@ const PROVIDER = google()
       <code>label</code>
       of the
       <code>Place</code>
-      are the coordinates. Google uses the IP address of the computer that sends the request: with a
-      proxy, that is your server, not the user.</li>
+      are the coordinates. Google uses the IP address of the computer that sends the request. With a
+      proxy, that computer is your server, not the computer of the user.</li>
     <li><code>timezone.at</code>
       sends the current time as the
       <code>timestamp</code>
@@ -144,8 +144,8 @@ const PROVIDER = google()
     query parameter.
   </p>
   <p>
-    To restrict the key, open the Google Maps Platform Credentials page of the Google Cloud console,
-    and set an API restriction and an application restriction (websites or IP addresses) on the key.
+    To restrict the key, open the Google Maps Platform Credentials page of the Google Cloud console.
+    Set an API restriction and an application restriction (websites or IP addresses) on the key.
     Google recommends the IP address restriction, and thus a proxy, for web services.
   </p>
   <p>

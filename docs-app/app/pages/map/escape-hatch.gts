@@ -39,7 +39,7 @@ import protocolsSource from './examples/protocols.gts?raw'
     gets the map object one time, when the map is ready. Use it when code that is not in the block
     needs the map.
     <code>@onRemove</code>
-    runs when the map goes away. Do not use the object after that.
+    runs when Meridian removes the map. Do not use the object after that.
   </p>
   <Example @title="Keep the instance" @source={{onLoadSource}}><OnLoad /></Example>
   <p>
@@ -52,7 +52,8 @@ import protocolsSource from './examples/protocols.gts?raw'
     <code>@options</code>
     takes each option of the
     <code>maplibregl.Map</code>
-    constructor that has no argument of its own. The options apply one time, when the map is made.
+    constructor that has no argument of its own. The options apply one time, when Meridian makes the
+    map.
   </p>
   <Example @title="Constructor options" @source={{optionsSource}}>
     <:default><Options /></:default>
@@ -63,7 +64,7 @@ import protocolsSource from './examples/protocols.gts?raw'
   <p>
     By default, Meridian loads
     <code>maplibre-gl</code>
-    and its stylesheet with a dynamic import, so the engine is not in the first bundle of your
+    and its stylesheet with a dynamic import. Thus the engine is not in the first bundle of your
     application.
     <code>@mapLib</code>
     takes the module, or a promise of it. Use it for a static import, a fork of MapLibre, or a

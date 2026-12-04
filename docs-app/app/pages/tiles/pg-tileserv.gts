@@ -62,8 +62,8 @@ const DETAIL_URL = '/{schema}.{table}.json'
     <code>@url</code>.
   </p>
   <p>
-    The name of the source layer is the identifier of the layer: the schema, a period and the table
-    name. The
+    The name of the source layer is the identifier of the layer. The identifier is the schema, a
+    period and the table name. The
     <a
       href="https://access.crunchydata.com/documentation/pg_tileserv/latest/usage/table-layers/"
     >table layers page</a>
@@ -81,7 +81,7 @@ const DETAIL_URL = '/{schema}.{table}.json'
     and
     <code>filter</code>. Use
     <code>properties</code>
-    to get only the columns that the style needs. This makes the tiles smaller.
+    to get only the columns that the style needs. Then the tiles are smaller.
   </p>
   <Code @code={{OPTIONS}} />
 

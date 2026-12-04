@@ -27,8 +27,8 @@ const PICK = `<deck.Layer
     <code>@meridian-ts/deck</code>
     puts
     <a href="https://deck.gl/">deck.gl</a>
-    layers on a Meridian map. deck.gl draws a very large number of points, lines and shapes on the
-    GPU. The component loads
+    layers on a Meridian map. deck.gl draws a large number of points, lines and shapes on the GPU.
+    The component loads
     <code>@deck.gl/mapbox</code>
     with a dynamic import. You import the layer classes that you use.
   </p>
@@ -38,7 +38,7 @@ const PICK = `<deck.Layer
   <p>
     Put
     <code>&lt;Deck&gt;</code>
-    in the block of the map, and give it the
+    in the block of the map. Give it the
     <code>map</code>
     value of the block. Each
     <code>&lt;deck.Layer&gt;</code>
@@ -64,14 +64,14 @@ const PICK = `<deck.Layer
   <h2>How a change works</h2>
   <p>
     When an argument changes, the component makes a new layer object with the same id. This is the
-    deck.gl method: deck.gl compares the props of the two objects and keeps the data on the GPU. The
+    deck.gl method. deck.gl compares the props of the two objects and keeps the data on the GPU. The
     slider in the example changes
     <code>getRadius</code>, and deck.gl changes only the radius.
   </p>
   <p>
     Keep
     <code>@data</code>
-    and the accessor functions stable: define them one time, not in a getter that makes a new value
+    and the accessor functions stable. Define them one time, not in a getter that makes a new value
     for each render. When an accessor function reads a value that changes, tell deck.gl with
     <code>updateTriggers</code>.
   </p>
@@ -81,7 +81,7 @@ const PICK = `<deck.Layer
   <p>
     By default, deck.gl draws in its own canvas above the map. With
     <code>@interleaved=\{{true}}</code>, deck.gl draws into the WebGL context of the map. Then a
-    deck.gl layer can go between the layers of the style: give it the
+    deck.gl layer can go between the layers of the style. Give it the
     <code>beforeId</code>
     prop with the id of a style layer. 3D shapes of the map and of deck.gl also hide each other
     correctly. The
@@ -101,7 +101,7 @@ const PICK = `<deck.Layer
   <p>
     Set
     <code>pickable</code>
-    on a layer, and give it
+    on a layer. Give it
     <code>onClick</code>
     or
     <code>onHover</code>. The handler gets the deck.gl picking information: its

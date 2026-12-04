@@ -7,8 +7,8 @@ import globeSource from './examples/globe.gts?raw'
 <template>
   <p>
     Terrain, the sky and the projection are arguments of
-    <code>&lt;MeridianMap&gt;</code>. Each one calls the MapLibre method for it when its value
-    changes.
+    <code>&lt;MeridianMap&gt;</code>. When the value of an argument changes, Meridian calls the
+    MapLibre method for that argument.
   </p>
 
   <h2>Terrain and sky</h2>
@@ -31,9 +31,8 @@ import globeSource from './examples/globe.gts?raw'
   <p>
     <code>&lt;map.TerrainControl&gt;</code>
     is a button that sets the terrain on and off. It needs
-    <code>@source</code>.
-    <code>@maxPitch</code>
-    lets the user tilt the camera more than the default 60 degrees.
+    <code>@source</code>. With
+    <code>@maxPitch</code>, the user can tilt the camera more than the default 60 degrees.
   </p>
 
   <h2>The globe</h2>
