@@ -58,7 +58,7 @@ const PROVIDER = maptiler()
       <code>limit</code>
       to the results, because MapTiler accepts a limit larger than 1 only with one type filter.</li>
     <li><code>elevation.at</code>
-      makes one request, and MapTiler accepts 50 positions in a request.</li>
+      makes one request. MapTiler accepts 50 positions in a request.</li>
     <li><code>staticMap.url</code>: the default
       <code>style</code>
       is
@@ -73,7 +73,7 @@ const PROVIDER = maptiler()
     To restrict the key, set the allowed HTTP origins of the key in your
     <a href="https://docs.maptiler.com/guides/developer/credentials/api-key/#secure-key">MapTiler
       account</a>. To keep the key on your server, pass the URL of your proxy as
-    <code>baseUrl</code>, and omit
+    <code>baseUrl</code>. Omit
     <code>apiKey</code>.
   </p>
 

@@ -91,7 +91,7 @@ const PROVIDER = esri({ apiKey: '' })
       has priority.
       <code>categories</code>
       are Places category ids.</li>
-    <li>The id of a geocoding result is not a Places id:
+    <li>The id of a geocoding result is not a Places id.
       <code>places.details</code>
       accepts the ids from
       <code>places.search</code>
@@ -128,8 +128,8 @@ const PROVIDER = esri({ apiKey: '' })
       for a pair that has no route.</li>
     <li>An ArcGIS service can give HTTP 200 with an
       <code>error</code>
-      object in the body. The adapter changes it into a
-      <code>ProviderError</code>, and
+      object in the body. The adapter changes that response into a
+      <code>ProviderError</code>. Its
       <code>status</code>
       is the
       <code>code</code>
@@ -144,12 +144,12 @@ const PROVIDER = esri({ apiKey: '' })
     <code>token</code>
     query parameter. The elevation request sends it in the
     <code>X-Esri-Authorization</code>
-    header. To restrict the key, set its privileges (geocoding, places, routing, elevation), its
-    referrers (your domains) and its expiration date in the
+    header. To restrict the key, open the
     <a
       href="https://developers.arcgis.com/documentation/security-and-authentication/api-key-authentication/"
     >API key credentials</a>
-    of your ArcGIS account.
+    of your ArcGIS account. Set the privileges (geocoding, places, routing, elevation), the
+    referrers (your domains) and the expiration date of the key.
   </p>
   <p>
     With a proxy, each service keeps a path prefix. The table is on the

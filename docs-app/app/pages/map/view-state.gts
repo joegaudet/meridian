@@ -24,7 +24,7 @@ import constrainedSource from './examples/constrained.gts?raw'
   <p>
     <code>@initialViewState</code>
     sets the camera one time. After that, the user and the map control it. A later change of the
-    argument has no effect. It also accepts
+    argument has no effect. The argument also accepts
     <code>bounds</code>
     and
     <code>fitBoundsOptions</code>, to start with an area in view.
@@ -40,8 +40,8 @@ import constrainedSource from './examples/constrained.gts?raw'
     together. The event of
     <code>@onMove</code>
     has
-    <code>viewState</code>: the camera after the move. Put it in tracked state, and pass the state
-    back. When the state changes for a different reason, the camera goes to the new values.
+    <code>viewState</code>: the camera after the move. Put it in tracked state. Pass the state back.
+    When the state changes for a different reason, the camera goes to the new values.
   </p>
   <Example @title="@viewState and @onMove" @source={{controlledSource}}><Controlled /></Example>
   <p>

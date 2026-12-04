@@ -33,7 +33,7 @@ const STYLE_SOURCE = 'style/{style}'
   <p>
     <a href="https://maplibre.org/martin/">Martin</a>
     is a tile server from the MapLibre project. It makes vector tiles from PostGIS tables and
-    functions, and it serves MBTiles and PMTiles files. Its default port is 3000.
+    functions. It also serves MBTiles and PMTiles files. Its default port is 3000.
   </p>
 
   <h2>The endpoints</h2>
@@ -70,7 +70,7 @@ const STYLE_SOURCE = 'style/{style}'
 
   <h2>Composite sources</h2>
   <p>
-    Put a comma between source names to get them in one tile. This decreases the number of requests.
+    Put a comma between source names to get them in one tile. Thus the map makes fewer requests.
     Each source is a source layer with the name of that source. The
     <a href="https://maplibre.org/martin/using-with-maplibre/">MapLibre page</a>
     of the Martin documentation shows this.

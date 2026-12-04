@@ -26,8 +26,8 @@ const SKIP = `args: () => (this.text.length >= 3 ? [this.text] : undefined)`
 <template>
   <h2>The query resource</h2>
   <p>
-    A provider function is a plain async function. A template needs more: the result, the loading
-    state and the error, and a new request when the input changes.
+    A provider function is a plain async function. A template needs more. It needs the result, the
+    loading state and the error. It also needs a new request when the input changes.
     <code>query</code>
     from
     <code>@meridian-ts/ember</code>

@@ -22,9 +22,9 @@ import popupComponentSource from './examples/popup-component.gts?raw'
   <h2>Remove the popup in @onClose</h2>
   <p>
     The user can close a popup with its button, or with a click on the map. MapLibre then removes
-    the popup from the map, but the component is still in your template.
+    the popup from the map. The component is still in your template.
     <code>@onClose</code>
-    tells you about it. In the handler, clear the state, so that
+    tells you that the popup closed. In the handler, clear the state, so that
     <code>\{{#if}}</code>
     removes the component. If you do not, the popup cannot open again for the same feature.
   </p>
@@ -56,7 +56,7 @@ import popupComponentSource from './examples/popup-component.gts?raw'
     <code>@closeOnMove</code>
     and
     <code>@focusAfterOpen</code>
-    apply when the popup is made.
+    apply when Meridian makes the popup.
     <code>@onOpen</code>
     runs when the popup opens.
   </p>

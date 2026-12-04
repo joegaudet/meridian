@@ -51,9 +51,9 @@ const WMTS_URL = '/styles/{id}/wmts.xml'
     <a href="https://tileserver.readthedocs.io/en/latest/endpoints.html">endpoint list</a>
     of TileServer GL gives these URLs. Each
     <code>id</code>
-    comes from your configuration file. The examples on this page use a style with the id
+    comes from your configuration file. The examples on this page use the style
     <code>basic</code>
-    and a data source with the id
+    and the data source
     <code>openmaptiles</code>.
   </p>
   <table>
@@ -69,8 +69,8 @@ const WMTS_URL = '/styles/{id}/wmts.xml'
 
   <h2>A style</h2>
   <p>
-    This is the usual method. The style from the server has the source, font and sprite URLs of the
-    same server. Give the style URL to
+    A style is the usual method. The style from the server has the source, font and sprite URLs of
+    the same server. Give the style URL to
     <code>@mapStyle</code>.
   </p>
   <Code @code={{STYLE}} />

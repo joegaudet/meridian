@@ -121,10 +121,10 @@ const PROVIDER = aws({ apiKey: '', region: 'us-east-1' })
 
   <h2>Key</h2>
   <p>
-    To restrict the key, set its permitted actions, resources and referers (your domains) in the
-    Amazon Location console, on the
+    To restrict the key, open the
     <a href="https://docs.aws.amazon.com/location/latest/developerguide/using-apikeys.html">API keys</a>
-    page.
+    page of the Amazon Location console. Set the permitted actions, resources and referers (your
+    domains) of the key.
   </p>
   <p>
     With a proxy, each service keeps a path prefix. The table is on the

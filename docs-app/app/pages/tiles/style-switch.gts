@@ -5,7 +5,7 @@ import styleSwitchSource from './examples/style-switch.gts?raw'
 <template>
   <p>
     <code>@mapStyle</code>
-    is an argument as each other argument is: give it a different value, and the map changes its
+    is an argument like each other argument. When you give it a different value, the map changes its
     style. The camera stays where it is.
   </p>
 
@@ -13,7 +13,7 @@ import styleSwitchSource from './examples/style-switch.gts?raw'
   <p>
     In MapLibre, a new style removes each source and layer that the code added. You must add them
     again after the style loads. Meridian does this for you. The sources and layers in the template
-    are the state of the map, so they are on the map after each style change.
+    are the state of the map. Thus they are on the map after each style change.
   </p>
   <Example @title="Change the style, keep the layers" @source={{styleSwitchSource}}>
     <StyleSwitch />

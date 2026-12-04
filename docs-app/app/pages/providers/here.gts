@@ -91,7 +91,7 @@ const PROVIDER = here()
       <code>bbox</code>, and
       <code>places.search</code>
       filters the results by
-      <code>categories</code>: HERE has no such parameters for these endpoints.</li>
+      <code>categories</code>. HERE has no such parameters for these endpoints.</li>
     <li><code>categories</code>
       are HERE category ids, for example
       <code>700-7600-0116</code>, in options and in results.</li>
@@ -101,7 +101,7 @@ const PROVIDER = here()
       asks for 3 alternatives when
       <code>alternatives</code>
       is
-      <code>true</code>. The route geometry is HERE Flexible Polyline; the package exports its
+      <code>true</code>. The route geometry is HERE Flexible Polyline. The package exports its
       decoder as
       <code>decodeFlexPolyline</code>.</li>
     <li><code>routing.isochrone</code>
@@ -111,7 +111,7 @@ const PROVIDER = here()
       <code>meters</code>.</li>
     <li><code>routing.matrix</code>
       uses the flexible mode (<code>regionDefinition: world</code>). HERE limits the size of a
-      synchronous flexible matrix; see the HERE documentation.</li>
+      synchronous flexible matrix. See the HERE documentation.</li>
     <li><code>staticMap.url</code>:
       <code>style</code>
       is a HERE style, for example
@@ -124,7 +124,7 @@ const PROVIDER = here()
     The provider sends the key as the
     <code>apiKey</code>
     query parameter. To restrict the key, add trusted domains to your application in the Access
-    Manager of the HERE platform, and enable them.
+    Manager of the HERE platform. Then enable the domains.
   </p>
   <p>
     HERE uses one host for each service, so a proxy must select the host from the path. The table is

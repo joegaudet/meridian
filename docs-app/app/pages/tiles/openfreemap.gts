@@ -56,8 +56,8 @@ const USAGE = `<MeridianMap
   <h2>Attribution</h2>
   <p>
     You must show the attribution: OpenFreeMap, OpenMapTiles and OpenStreetMap. The style has this
-    text, and MapLibre shows it in the attribution control at the bottom right of the map. Do not
-    hide that control. If you use
+    text. MapLibre shows it in the attribution control at the bottom right of the map. Do not hide
+    that control. If you use
     <code>&lt;map.AttributionControl&gt;</code>
     with your own text, keep the text of the style.
   </p>
@@ -65,7 +65,7 @@ const USAGE = `<MeridianMap
   <h2>Your own server</h2>
   <p>
     The public server has no service agreement. For a product that must stay available, you can run
-    OpenFreeMap on your own server, or use a different tile server. The other pages of this section
-    show each one.
+    OpenFreeMap on your own server. You can also use a different tile server. The other pages of
+    this section show each one.
   </p>
 </template>

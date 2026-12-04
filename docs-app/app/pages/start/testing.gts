@@ -50,8 +50,9 @@ const geocoding = {
 <template>
   <p>
     <code>@meridian-ts/test-support</code>
-    has a test harness for each part of a map that is HTML: markers, popups, controls, the place
-    search and the route steps. A harness drives a component as a person does. Your test calls
+    has a test harness for each part of a map that is HTML. These parts are markers, popups,
+    controls, the place search and the route steps. A harness drives a component as a person does.
+    Your test calls
     <code>search.select('Main Street')</code>
     and does not know the markup.
   </p>
@@ -67,7 +68,7 @@ const geocoding = {
 
   <h2>A test with harnesses</h2>
   <p>
-    The harnesses are made with
+    The harnesses use
     <a href="https://joegaudet.com/harnessed/">harnessed</a>. In an Ember test, give each harness
     the
     <code>ember()</code>
@@ -143,13 +144,13 @@ const geocoding = {
   <p>
     Sources, layers, clusters, the route line, draw shapes and deck.gl layers are pixels in the
     WebGL canvas. No DOM query can read them. Get the map instance with
-    <code>@onLoad</code>, and give it to
+    <code>@onLoad</code>. Give it to
     <code>MapHarness</code>:
     <code>layerType</code>
     and
     <code>zoom</code>
     read the map through it. These two methods work only when the test and the map are in the same
-    process: in an Ember test or a Jig story, not in a Playwright test.
+    process. They work in an Ember test or a Jig story, not in a Playwright test.
   </p>
   <Code @code={{CANVAS}} />
 

@@ -28,7 +28,7 @@ formatDuration(5400) // "1 h 30 min"`
   <h2>A route on the map</h2>
   <p>
     <code>&lt;map.Directions&gt;</code>
-    asks the provider for a route between the waypoints, draws the selected route as a line, and
+    asks the provider for a route between the waypoints. It draws the selected route as a line, and
     yields the routes. The request runs again when the waypoints or the mode change. With fewer than
     two waypoints, there is no request and no line.
   </p>
@@ -37,8 +37,8 @@ formatDuration(5400) // "1 h 30 min"`
     The block renders in the map element. Thus put its HTML into a
     <code>&lt;map.Control&gt;</code>. For a panel that is not in the map, do the request with the
     <code>query</code>
-    resource and draw the geometry with
-    <code>&lt;map.Source&gt;</code>: the delivery tracker application does this.
+    resource. Draw the geometry with
+    <code>&lt;map.Source&gt;</code>. The delivery tracker application does this.
   </p>
 
   <h2>Arguments</h2>

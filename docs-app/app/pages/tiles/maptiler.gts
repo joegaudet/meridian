@@ -25,7 +25,7 @@ const STYLE = \`https://api.maptiler.com/maps/streets-v4/style.json?key=\${KEY}\
   <p>
     A MapTiler style is one URL that has the identifier of the map and your key. The
     <a href="https://docs.maptiler.com/cloud/api/maps/">Maps API reference</a>
-    gives the URL, and your account shows the identifier of each map.
+    gives the URL. Your account shows the identifier of each map.
   </p>
   <Code @code={{USAGE}} />
 
@@ -41,17 +41,17 @@ const STYLE = \`https://api.maptiler.com/maps/streets-v4/style.json?key=\${KEY}\
   <h2>Keep the key safe</h2>
   <p>
     A key in a browser application is public: each user can read it. In your MapTiler account, limit
-    the key to the origins of your application. Do not commit a key to a public repository: read it
+    the key to the origins of your application. Do not commit a key to a public repository. Read it
     from the configuration of your build.
   </p>
 
   <h2>Attribution</h2>
   <p>
-    The style has the attribution text for MapTiler and OpenStreetMap, and MapLibre shows it. Some
+    The style has the attribution text for MapTiler and OpenStreetMap. MapLibre shows it. Some
     MapTiler plans also require the MapTiler logo. Use
     <code>&lt;map.LogoControl&gt;</code>
     or a custom
     <code>&lt;map.Control&gt;</code>
-    for it, and read the terms of your plan.
+    for the logo. Read the terms of your plan.
   </p>
 </template>
