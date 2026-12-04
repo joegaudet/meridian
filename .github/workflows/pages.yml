@@ -2,8 +2,8 @@ name: pages
 
 # Publishes docs/site to GitHub Pages at joegaudet.com/meridian/: the marketing page, plus the
 # guide (built from docs-app into docs/site/guide), the Jig stories (built from test-app into
-# docs/site/stories) and the skillsaw knowledge base of the plan and the ADRs (copied into
-# docs/site/docs by `pnpm site:docs`). The guide uses hash URLs, so it needs no 404 page for
+# docs/site/stories) and the skillsaw knowledge base of the plan and the ADRs (one bundle in
+# docs/site/docs, from `pnpm site:docs`). The guide uses hash URLs, so it needs no 404 page for
 # deep links.
 #
 # It deploys only once the repository's Pages source is set to "GitHub Actions" (Settings,
@@ -16,6 +16,8 @@ on:
       - 'docs/adr/**'
       - 'docs/prd/**'
       - 'docs/index.html'
+      - 'docs/tree.json'
+      - '.skillsaw/config.json'
       - 'docs-app/**'
       - 'test-app/tests/stories/**'
       - 'test-app/jig/**'
