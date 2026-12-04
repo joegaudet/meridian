@@ -1,0 +1,7 @@
+{
+  "repo": "joegaudet/meridian",
+  "npm": {
+    "packages": "packages/*",
+    "legalFiles": ["LICENSE.md", "NOTICE"]
+  }
+}
