@@ -1,0 +1,11 @@
+{
+  "livery": {
+    "name": "Meridian",
+    "logo": "docs/site/logo.svg",
+    "accent": "#be123c",
+    "accentDark": "#fb7185"
+  },
+  "tracker": {
+    "pagesUrl": "https://joegaudet.com/meridian"
+  }
+}

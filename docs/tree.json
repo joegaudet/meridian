@@ -1,0 +1,21 @@
+{
+  "title": "Meridian knowledge base",
+  "owner": "Joe Gaudet",
+  "groups": [
+    {
+      "id": "plan",
+      "title": "Plan",
+      "summary": "The plan of Meridian and the decisions that it gave."
+    }
+  ],
+  "place": {
+    "prd/2026-12-02-meridian-plan": {
+      "group": "plan"
+    }
+  },
+  "published": {},
+  "up": {
+    "title": "Ember Workbench",
+    "url": "https://ember-workbench.dev/knowledge-base/"
+  }
+}
