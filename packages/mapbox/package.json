@@ -1,6 +1,6 @@
 {
   "name": "@meridian-ts/mapbox",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Meridian adapter for Mapbox: geocoding, search, directions, isochrones, matrices and static images.",
   "keywords": [
     "meridian",
