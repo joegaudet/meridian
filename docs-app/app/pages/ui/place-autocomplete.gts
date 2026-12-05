@@ -168,5 +168,5 @@ const LABEL = `{{! 1. A name with no visible label. }}
     <code>&lt;label for&gt;</code>
     element.
   </p>
-  <Code @code={{LABEL}} />
+  <Code @code={{LABEL}} @lang="handlebars" />
 </template>

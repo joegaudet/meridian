@@ -24,7 +24,7 @@ const BASIC = `<MeridianMap @mapStyle={{this.style}} as |map|>
     fills the view. A place with no bounds becomes the center, at
     <code>@zoom</code>.
   </p>
-  <Code @code={{BASIC}} />
+  <Code @code={{BASIC}} @lang="handlebars" />
   <Example @title="The geocoder control and its arguments" @source={{source}}>
     <GeocoderControl />
   </Example>

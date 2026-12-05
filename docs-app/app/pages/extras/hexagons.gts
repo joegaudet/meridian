@@ -32,7 +32,7 @@ const bins = binPoints(stops, stop => stop.location, resolution, latLngToCell)
     <a href="https://h3geo.org/">H3</a>, a grid of hexagons that covers the planet. Use the
     component when the points are too many to show one by one.
   </p>
-  <Code @code={{INSTALL}} />
+  <Code @code={{INSTALL}} @lang="bash" />
   <p>
     The component loads
     <code>h3-js</code>
@@ -62,7 +62,7 @@ const bins = binPoints(stops, stop => stop.location, resolution, latLngToCell)
     <code>[lng, lat]</code>. For other data, give
     <code>@getPosition</code>: a function that gets one item and gives its coordinate.
   </p>
-  <Code @code={{POSITION}} />
+  <Code @code={{POSITION}} @lang="glimmer-ts" />
 
   <h2>Resolution</h2>
   <p>
@@ -147,5 +147,5 @@ const bins = binPoints(stops, stop => stop.location, resolution, latLngToCell)
       part of the zoom multiplied by 0.75, in the range 0 to 15. Zoom 10 gives 7.
     </li>
   </ul>
-  <Code @code={{BINS}} />
+  <Code @code={{BINS}} @lang="typescript" />
 </template>

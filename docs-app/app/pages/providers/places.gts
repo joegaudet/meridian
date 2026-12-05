@@ -31,7 +31,7 @@ const place = await meridian.places.details(cafes[0].id)`
     gives one
     <code>Place</code>.
   </p>
-  <Code @code={{CALLS}} />
+  <Code @code={{CALLS}} @lang="typescript" />
   <table>
     <thead>
       <tr><th scope="col">Function</th><th scope="col">Options</th></tr>

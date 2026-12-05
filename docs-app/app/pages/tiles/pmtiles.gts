@@ -40,7 +40,7 @@ const RASTER = `<map.Source @type="raster" @url="pmtiles://https://example.com/i
     <code>addProtocol</code>
     before it makes the map.
   </p>
-  <Code @code={{INSTALL}} />
+  <Code @code={{INSTALL}} @lang="bash" />
 
   <h2>A vector file</h2>
   <p>
@@ -66,7 +66,7 @@ const RASTER = `<map.Source @type="raster" @url="pmtiles://https://example.com/i
     and the encoding is
     <code>terrarium</code>.
   </p>
-  <Code @code={{RASTER}} />
+  <Code @code={{RASTER}} @lang="handlebars" />
 
   <h2>A style that uses PMTiles</h2>
   <p>

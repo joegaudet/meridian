@@ -43,7 +43,7 @@ matrix.distances[0][1] // metres`
     or
     <code>bike</code>.
   </p>
-  <Code @code={{DIRECTIONS}} />
+  <Code @code={{DIRECTIONS}} @lang="typescript" />
   <p>
     A route has
     <code>legs</code>: one leg between each two waypoints. A leg has
@@ -63,7 +63,7 @@ matrix.distances[0][1] // metres`
     <code>&lt;map.Directions&gt;</code>
     does the request and the layer for you: see the UI components.
   </p>
-  <Code @code={{DRAW}} />
+  <Code @code={{DRAW}} @lang="handlebars" />
 
   <h2>Isochrones</h2>
   <p>
@@ -77,14 +77,14 @@ matrix.distances[0][1] // metres`
     <code>time</code>, and metres when the metric is
     <code>distance</code>.
   </p>
-  <Code @code={{ISOCHRONE}} />
+  <Code @code={{ISOCHRONE}} @lang="typescript" />
 
   <h2>Matrix</h2>
   <p>
     <code>matrix(origins, destinations, options)</code>
     gives the travel time and the distance for each pair of an origin and a destination.
   </p>
-  <Code @code={{MATRIX}} />
+  <Code @code={{MATRIX}} @lang="typescript" />
 
   <h2>Example</h2>
   <p>
