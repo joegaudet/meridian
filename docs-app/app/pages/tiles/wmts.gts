@@ -42,7 +42,7 @@ const ML = { z: '{z}', x: '{x}', y: '{y}' }
     <code>ResourceURL</code>
     for each layer. This is the one for a layer of the NASA GIBS service:
   </p>
-  <Code @code={{REST}} />
+  <Code @code={{REST}} @lang="xml" />
   <p>Replace each WMTS token to get the URL template for MapLibre:</p>
   <table>
     <thead><tr><th scope="col">WMTS token</th><th scope="col">Replace it with</th></tr></thead>
@@ -75,5 +75,5 @@ const ML = { z: '{z}', x: '{x}', y: '{y}' }
     <code>GetTile</code>
     request. Put the same three tokens in the query parameters.
   </p>
-  <Code @code={{KVP}} />
+  <Code @code={{KVP}} @lang="typescript" />
 </template>

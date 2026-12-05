@@ -56,7 +56,7 @@ const geocoding = {
     <code>search.select('Main Street')</code>
     and does not know the markup.
   </p>
-  <Code @code={{INSTALL}} />
+  <Code @code={{INSTALL}} @lang="bash" />
   <p>
     Import
     <code>@harnessed-ts/should/register</code>
@@ -64,7 +64,7 @@ const geocoding = {
     <code>.should</code>
     matchers.
   </p>
-  <Code @code={{SETUP}} />
+  <Code @code={{SETUP}} @lang="typescript" />
 
   <h2>A test with harnesses</h2>
   <p>
@@ -74,7 +74,7 @@ const geocoding = {
     <code>ember()</code>
     driver. The same harness also runs in a Playwright test and in a Jig story.
   </p>
-  <Code @code={{TEST}} />
+  <Code @code={{TEST}} @lang="glimmer-ts" />
 
   <h2>The harnesses</h2>
   <table>
@@ -152,7 +152,7 @@ const geocoding = {
     read the map through it. These two methods work only when the test and the map are in the same
     process. They work in an Ember test or a Jig story, not in a Playwright test.
   </p>
-  <Code @code={{CANVAS}} />
+  <Code @code={{CANVAS}} @lang="glimmer-ts" />
 
   <h2>Providers in a test</h2>
   <p>
@@ -160,5 +160,5 @@ const geocoding = {
     <code>fetch</code>
     that answers from a recorded response.
   </p>
-  <Code @code={{PROVIDER}} />
+  <Code @code={{PROVIDER}} @lang="typescript" />
 </template>

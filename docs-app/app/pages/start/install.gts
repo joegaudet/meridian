@@ -15,7 +15,7 @@ pnpm add @meridian-ts/deck @deck.gl/core @deck.gl/mapbox @deck.gl/layers @deck.g
     5 or later. You install
     <code>maplibre-gl</code>, so you control its version.
   </p>
-  <Code @code={{INSTALL}} />
+  <Code @code={{INSTALL}} @lang="bash" />
   <p>
     There is no other setup.
     <code>&lt;MeridianMap&gt;</code>
@@ -33,18 +33,18 @@ pnpm add @meridian-ts/deck @deck.gl/core @deck.gl/mapbox @deck.gl/layers @deck.g
     and one package for each provider that you use. Each provider package is plain TypeScript: it
     has no Ember dependency and it works on a server.
   </p>
-  <Code @code={{PROVIDERS}} />
+  <Code @code={{PROVIDERS}} @lang="bash" />
 
   <h2>Extras</h2>
   <p>The draw tools and the deck.gl layers are separate packages, because their libraries are large.</p>
-  <Code @code={{EXTRAS}} />
+  <Code @code={{EXTRAS}} @lang="bash" />
 
   <h2>The default look</h2>
   <p>
     The UI components (the place search box, the steps of a route) have no styles. To get the
     default look, import the theme one time:
   </p>
-  <Code @code="import '@meridian-ts/ember/theme.css'" />
+  <Code @code="import '@meridian-ts/ember/theme.css'" @lang="typescript" />
 
   <h2>Server-side render</h2>
   <p>

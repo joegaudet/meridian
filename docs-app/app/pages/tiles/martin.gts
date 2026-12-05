@@ -59,14 +59,14 @@ const STYLE_SOURCE = 'style/{style}'
     <code>@url</code>. For a table source, the name of the source layer is the name of the table.
     For a function source, it is the name of the function.
   </p>
-  <Code @code={{TILEJSON}} />
+  <Code @code={{TILEJSON}} @lang="handlebars" />
 
   <h2>A source from the tile URL</h2>
   <p>
     You can also give the tile URL template to
     <code>@tiles</code>. Then MapLibre does not request the TileJSON, so set the zoom range.
   </p>
-  <Code @code={{TILES}} />
+  <Code @code={{TILES}} @lang="glimmer-ts" />
 
   <h2>Composite sources</h2>
   <p>
@@ -75,14 +75,14 @@ const STYLE_SOURCE = 'style/{style}'
     <a href="https://maplibre.org/martin/using-with-maplibre/">MapLibre page</a>
     of the Martin documentation shows this.
   </p>
-  <Code @code={{COMPOSITE}} />
+  <Code @code={{COMPOSITE}} @lang="handlebars" />
 
   <h2>A style from Martin</h2>
   <p>
     Martin can serve style files. Give the style URL to
     <code>@mapStyle</code>.
   </p>
-  <Code @code={{STYLE}} />
+  <Code @code={{STYLE}} @lang="handlebars" />
 
   <h2>CORS</h2>
   <p>

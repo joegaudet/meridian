@@ -69,7 +69,7 @@ const DETAIL_URL = '/{schema}.{table}.json'
     >table layers page</a>
     describes the detail JSON.
   </p>
-  <Code @code={{TABLE}} />
+  <Code @code={{TABLE}} @lang="glimmer-ts" />
 
   <h2>Request parameters</h2>
   <p>
@@ -83,14 +83,14 @@ const DETAIL_URL = '/{schema}.{table}.json'
     <code>properties</code>
     to get only the columns that the style needs. Then the tiles are smaller.
   </p>
-  <Code @code={{OPTIONS}} />
+  <Code @code={{OPTIONS}} @lang="typescript" />
 
   <h2>More than one table in a tile</h2>
   <p>
     Put a comma between layer identifiers to get them in one tile. Each table is a source layer with
     its identifier.
   </p>
-  <Code @code={{MULTI}} />
+  <Code @code={{MULTI}} @lang="glimmer-ts" />
 
   <h2>A function layer</h2>
   <p>
@@ -103,5 +103,5 @@ const DETAIL_URL = '/{schema}.{table}.json'
     shows a function with the layer name
     <code>default</code>.
   </p>
-  <Code @code={{FUNCTION}} />
+  <Code @code={{FUNCTION}} @lang="glimmer-ts" />
 </template>

@@ -73,7 +73,7 @@ const WMTS_URL = '/styles/{id}/wmts.xml'
     the same server. Give the style URL to
     <code>@mapStyle</code>.
   </p>
-  <Code @code={{STYLE}} />
+  <Code @code={{STYLE}} @lang="handlebars" />
 
   <h2>A data source in your own style</h2>
   <p>
@@ -84,13 +84,13 @@ const WMTS_URL = '/styles/{id}/wmts.xml'
     <code>water</code>
     layer.
   </p>
-  <Code @code={{DATA}} />
+  <Code @code={{DATA}} @lang="handlebars" />
   <p>
     You can also give the tile URL template to
     <code>@tiles</code>. The format in the URL is the format of the source file, usually
     <code>pbf</code>.
   </p>
-  <Code @code={{DATA_TILES}} />
+  <Code @code={{DATA_TILES}} @lang="glimmer-ts" />
 
   <h2>Rendered raster tiles</h2>
   <p>
@@ -98,5 +98,5 @@ const WMTS_URL = '/styles/{id}/wmts.xml'
     <code>tileserver-gl-light</code>
     version does not have these tiles.
   </p>
-  <Code @code={{RENDERED}} />
+  <Code @code={{RENDERED}} @lang="glimmer-ts" />
 </template>

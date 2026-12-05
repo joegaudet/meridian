@@ -1,4 +1,5 @@
 import type { TOC } from '@ember/component/template-only'
+import Code from 'docs-app/components/code'
 
 export interface ExampleSignature {
   Element: HTMLElement
@@ -28,7 +29,7 @@ const Example: TOC<ExampleSignature> = <template>
     {{#if @source}}
       <details class="example__source">
         <summary>Source</summary>
-        <pre tabindex="0"><code>{{@source}}</code></pre>
+        <Code @code={{@source}} @lang="glimmer-ts" />
       </details>
     {{/if}}
   </figure>

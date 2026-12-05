@@ -32,7 +32,7 @@ const PICK = `<deck.Layer
     <code>@deck.gl/mapbox</code>
     with a dynamic import. You import the layer classes that you use.
   </p>
-  <Code @code={{INSTALL}} />
+  <Code @code={{INSTALL}} @lang="bash" />
 
   <h2>The overlay and its layers</h2>
   <p>
@@ -75,7 +75,7 @@ const PICK = `<deck.Layer
     for each render. When an accessor function reads a value that changes, tell deck.gl with
     <code>updateTriggers</code>.
   </p>
-  <Code @code={{TRIGGERS}} />
+  <Code @code={{TRIGGERS}} @lang="handlebars" />
 
   <h2>Interleaved</h2>
   <p>
@@ -108,5 +108,5 @@ const PICK = `<deck.Layer
     <code>object</code>
     is the item of your data.
   </p>
-  <Code @code={{PICK}} />
+  <Code @code={{PICK}} @lang="handlebars" />
 </template>
