@@ -1,5 +1,15 @@
 # @meridian-ts/stadia
 
+## 1.2.0
+
+### Patch Changes
+
+- 03cc90c: Publish through OIDC trusted publishing only, with the Ember Workbench release kit. Each version from this release on has npm provenance.
+- Updated dependencies [03cc90c]
+  - @meridian-ts/core@1.2.0
+  - @meridian-ts/pelias@1.2.0
+  - @meridian-ts/valhalla@1.2.0
+
 ## 1.1.0
 
 ### Patch Changes

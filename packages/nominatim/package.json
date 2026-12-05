@@ -1,6 +1,6 @@
 {
   "name": "@meridian-ts/nominatim",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Meridian adapter for Nominatim (OpenStreetMap): forward and reverse geocoding.",
   "keywords": [
     "meridian",
