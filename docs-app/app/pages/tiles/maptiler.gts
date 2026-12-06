@@ -27,7 +27,7 @@ const STYLE = \`https://api.maptiler.com/maps/streets-v4/style.json?key=\${KEY}\
     <a href="https://docs.maptiler.com/cloud/api/maps/">Maps API reference</a>
     gives the URL. Your account shows the identifier of each map.
   </p>
-  <Code @code={{USAGE}} />
+  <Code @code={{USAGE}} @lang="glimmer-ts" />
 
   <h2>Try your key</h2>
   <p>

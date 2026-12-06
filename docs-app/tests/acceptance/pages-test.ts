@@ -21,6 +21,20 @@ const auditContext = () => ({
   ],
 })
 
+/**
+ * The first line of each code block of the page that has no colour. Shiki puts each line of a
+ * block in a `span.line`, and each token of the line in a `span` with a colour. A `<pre>` in
+ * the live part of an example shows the state of the demo, not code, so it stays plain.
+ */
+function plainCodeBlocks(): string[] {
+  const app = document.querySelector('#ember-testing')
+  if (!app) throw new Error('the application is not on the screen')
+  return [...app.querySelectorAll('pre')]
+    .filter(pre => !pre.closest('.example__live'))
+    .filter(pre => !pre.querySelector('code > span.line > span[style*="color"]'))
+    .map(pre => (pre.textContent ?? '').trim().split('\n')[0] ?? '')
+}
+
 module('Acceptance | guide pages', function (hooks) {
   setupApplicationTest(hooks)
 
@@ -42,6 +56,7 @@ module('Acceptance | guide pages', function (hooks) {
         assert.strictEqual(await guide.title(), page.title)
         assert.true(await guide.hasNavigation())
         assert.strictEqual(document.title, `${page.title} · Meridian guide`)
+        assert.deepEqual(plainCodeBlocks(), [], 'each code block and example source has colour')
         await a11yAudit(auditContext())
       })
     }

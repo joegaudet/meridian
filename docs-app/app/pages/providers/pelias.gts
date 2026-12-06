@@ -22,8 +22,8 @@ const PROVIDER = pelias()
 
 <template>
   <h2>Install</h2>
-  <Code @code={{INSTALL}} />
-  <Code @code={{CONFIG}} />
+  <Code @code={{INSTALL}} @lang="bash" />
+  <Code @code={{CONFIG}} @lang="typescript" />
 
   <h2>Options</h2>
   <table>
@@ -42,7 +42,7 @@ const PROVIDER = pelias()
           <code>fetch</code>, for a test.</td></tr>
     </tbody>
   </table>
-  <Code @code={{OWN}} />
+  <Code @code={{OWN}} @lang="typescript" />
 
   <h2>Functions</h2>
   <Functions @provider={{PROVIDER}} />

@@ -51,7 +51,7 @@ const PROPERTIES = [
     is an optional stylesheet. It gives the search box, the geocoder control and the steps list a
     default look. Import it one time.
   </p>
-  <Code @code={{IMPORT}} />
+  <Code @code={{IMPORT}} @lang="typescript" />
   <p>
     Without the theme, style the class names of the components. The class names are
     <code>.meridian-autocomplete</code>,
@@ -94,7 +94,7 @@ const PROPERTIES = [
     Set a custom property on
     <code>:root</code>, or on a parent element of the components.
   </p>
-  <Code @code={{CHANGE}} />
+  <Code @code={{CHANGE}} @lang="css" />
   <Example @title="Change the custom properties" @source={{source}} @map={{false}}>
     <Theme />
   </Example>
@@ -108,5 +108,5 @@ const PROPERTIES = [
     If your application has its own switch, set the dark values on the element that has the switch
     state. The "Dark values" control of the example does this for one element.
   </p>
-  <Code @code={{DARK}} />
+  <Code @code={{DARK}} @lang="css" />
 </template>

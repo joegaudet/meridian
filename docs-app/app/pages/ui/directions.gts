@@ -32,7 +32,7 @@ formatDuration(5400) // "1 h 30 min"`
     yields the routes. The request runs again when the waypoints or the mode change. With fewer than
     two waypoints, there is no request and no line.
   </p>
-  <Code @code={{BASIC}} />
+  <Code @code={{BASIC}} @lang="handlebars" />
   <p>
     The block renders in the map element. Thus put its HTML into a
     <code>&lt;map.Control&gt;</code>. For a panel that is not in the map, do the request with the
@@ -138,5 +138,5 @@ formatDuration(5400) // "1 h 30 min"`
     <code>formatDuration</code>
     change them into short text. They are also helpers in a template.
   </p>
-  <Code @code={{FORMAT}} />
+  <Code @code={{FORMAT}} @lang="typescript" />
 </template>

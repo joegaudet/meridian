@@ -35,7 +35,7 @@ const INSTANCE = `<Draw @map={{map}} @onReady={{this.keepDraw}} as |draw|>
     <code>&lt;Draw&gt;</code>
     renders.
   </p>
-  <Code @code={{INSTALL}} />
+  <Code @code={{INSTALL}} @lang="bash" />
 
   <h2>The component</h2>
   <p>
@@ -116,7 +116,7 @@ const INSTANCE = `<Draw @map={{map}} @onReady={{this.keepDraw}} as |draw|>
     takes an array of feature ids. The example puts its Clear button in a
     <code>&lt;map.Control&gt;</code>, because the block content goes into the map element.
   </p>
-  <Code @code={{INSTANCE}} />
+  <Code @code={{INSTANCE}} @lang="handlebars" />
 
   <h2>Your own modes</h2>
   <p>
@@ -125,5 +125,5 @@ const INSTANCE = `<Draw @map={{map}} @onReady={{this.keepDraw}} as |draw|>
     is a function that gets the Terra Draw module and gives the modes. Use it to set the options of
     a mode, or to load fewer modes. The component reads it one time.
   </p>
-  <Code @code={{MODES}} />
+  <Code @code={{MODES}} @lang="glimmer-ts" />
 </template>

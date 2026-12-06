@@ -33,8 +33,8 @@ const SKIP = `args: () => (this.text.length >= 3 ? [this.text] : undefined)`
     <code>@meridian-ts/ember</code>
     gives these.
   </p>
-  <Code @code={{QUERY}} />
-  <Code @code={{TEMPLATE}} />
+  <Code @code={{QUERY}} @lang="typescript" />
+  <Code @code={{TEMPLATE}} @lang="handlebars" />
 
   <h2>The options</h2>
   <table>
@@ -105,7 +105,7 @@ const SKIP = `args: () => (this.text.length >= 3 ? [this.text] : undefined)`
     becomes
     <code>undefined</code>.
   </p>
-  <Code @code={{SKIP}} />
+  <Code @code={{SKIP}} @lang="typescript" />
   <p>
     The resource starts when a template reads
     <code>value</code>,

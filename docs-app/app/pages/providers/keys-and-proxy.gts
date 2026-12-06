@@ -32,7 +32,7 @@ export async function maptilerProxy(request: Request): Promise<Response> {
     use a key that the provider restricts to your domains. The page of each adapter tells you where
     to do that.
   </p>
-  <Code @code={{PUBLIC}} />
+  <Code @code={{PUBLIC}} @lang="typescript" />
   <table>
     <thead>
       <tr>
@@ -72,7 +72,7 @@ export async function maptilerProxy(request: Request): Promise<Response> {
     <code>baseUrl</code>. The adapter then sends the same path and the same query to the proxy, and
     it sends no key.
   </p>
-  <Code @code={{PROXIED}} />
+  <Code @code={{PROXIED}} @lang="typescript" />
   <Example @title="The URL with a key and with a proxy" @source={{proxySource}} @map={{false}}>
     <Proxy />
   </Example>
@@ -80,7 +80,7 @@ export async function maptilerProxy(request: Request): Promise<Response> {
     The proxy adds the key and sends the request to the provider. It does not change the path, the
     query or the body.
   </p>
-  <Code @code={{HANDLER}} />
+  <Code @code={{HANDLER}} @lang="typescript" />
   <p>
     A proxy must send the path without change. It must not decode
     <code>%2F</code>

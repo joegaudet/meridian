@@ -76,12 +76,12 @@ controller.abort()`
     gives, for example
     <code>photon()</code>. One provider can do more than one capability.
   </p>
-  <Code @code={{CONFIG}} />
+  <Code @code={{CONFIG}} @lang="typescript" />
   <p>
     The result is a plain, frozen object. Import it where you need it. There is no service and no
     owner lookup. Thus the same module works in a component, a route and a Node script.
   </p>
-  <Code @code={{USE}} />
+  <Code @code={{USE}} @lang="typescript" />
   <p>
     The capabilities are
     <code>geocoding</code>,
@@ -103,7 +103,7 @@ controller.abort()`
     and the functions of its capabilities. A test gives an object with the same functions. No test
     of your application calls a provider.
   </p>
-  <Code @code={{FAKE}} />
+  <Code @code={{FAKE}} @lang="typescript" />
 
   <h2>Find what the provider supports</h2>
   <p>
@@ -118,7 +118,7 @@ controller.abort()`
   <Example @title="The functions of one configuration" @source={{supportsSource}} @map={{false}}>
     <Supports />
   </Example>
-  <Code @code={{HIDE}} />
+  <Code @code={{HIDE}} @lang="handlebars" />
 
   <h2>Errors</h2>
   <p>
@@ -157,7 +157,7 @@ controller.abort()`
     </tbody>
   </table>
   <Example @title="The errors" @source={{errorsSource}} @map={{false}}><Errors /></Example>
-  <Code @code={{CATCH}} />
+  <Code @code={{CATCH}} @lang="typescript" />
 
   <h2>Abort signals</h2>
   <p>
@@ -169,7 +169,7 @@ controller.abort()`
       resource</LinkTo>
     makes the signal for you.
   </p>
-  <Code @code={{ABORT}} />
+  <Code @code={{ABORT}} @lang="typescript" />
 
   <h2>Coordinates</h2>
   <p>
