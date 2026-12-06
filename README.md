@@ -10,8 +10,8 @@ Maps and locations for Ember.
 - **Any provider.** Geocoding, places, routing, elevation, time zone, static maps and IP
   location, behind small interfaces. One configuration selects the providers.
 
-The guide: <https://joegaudet.com/meridian/>. The plan and the decisions: the
-[knowledge base](https://joegaudet.com/meridian/docs/index.html).
+The guide: <https://ember-workbench.dev/meridian/>. The plan and the decisions: the
+[knowledge base](https://ember-workbench.dev/meridian/docs/index.html).
 
 ```gts
 import { MeridianMap } from '@meridian-ts/ember'

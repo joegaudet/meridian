@@ -1,7 +1,7 @@
 # @meridian-ts/esri
 
 The Meridian adapter for the Esri ArcGIS location services. See the
-[guide](https://joegaudet.com/meridian/).
+[guide](https://ember-workbench.dev/meridian/).
 
 ```ts
 import { defineMeridian } from '@meridian-ts/core'
