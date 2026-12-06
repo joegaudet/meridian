@@ -44,7 +44,7 @@ const VEHICLE = `get vehicle(): LatLng {
     <code>&lt;map.Source&gt;</code>, not
     <code>&lt;map.Directions&gt;</code>. The geometry of the route is the data of the source.
   </p>
-  <Code @code={{TRIP}} />
+  <Code @code={{TRIP}} @lang="typescript" />
 
   <h2>The timer</h2>
   <p>
@@ -53,7 +53,7 @@ const VEHICLE = `get vehicle(): LatLng {
     each second. The timer stops when Ember destroys the component. In this guide, the timer does
     not run in the test suite.
   </p>
-  <Code @code={{TIMER}} />
+  <Code @code={{TIMER}} @lang="typescript" />
   <p>
     A real application gets the position of the vehicle from its server, and has no timer.
   </p>
@@ -70,7 +70,7 @@ const VEHICLE = `get vehicle(): LatLng {
     <code>setLngLat</code>
     on the marker. It does not make the marker again.
   </p>
-  <Code @code={{VEHICLE}} />
+  <Code @code={{VEHICLE}} @lang="typescript" />
 
   <h2>The arrival time and the steps</h2>
   <p>

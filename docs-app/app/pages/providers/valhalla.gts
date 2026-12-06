@@ -22,8 +22,8 @@ const PROVIDER = valhalla()
 
 <template>
   <h2>Install</h2>
-  <Code @code={{INSTALL}} />
-  <Code @code={{CONFIG}} />
+  <Code @code={{INSTALL}} @lang="bash" />
+  <Code @code={{CONFIG}} @lang="typescript" />
 
   <h2>Options</h2>
   <table>

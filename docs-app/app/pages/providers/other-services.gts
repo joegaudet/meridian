@@ -29,7 +29,7 @@ place.location // the approximate { lat, lng } of the caller`
     <code>elevation.at(lngLats)</code>
     gives the height above sea level in metres, one number for each coordinate.
   </p>
-  <Code @code={{ELEVATION}} />
+  <Code @code={{ELEVATION}} @lang="typescript" />
 
   <h2>Time zone</h2>
   <p>
@@ -38,7 +38,7 @@ place.location // the approximate { lat, lng } of the caller`
     <code>Intl</code>
     API accepts this id.
   </p>
-  <Code @code={{TIMEZONE}} />
+  <Code @code={{TIMEZONE}} @lang="typescript" />
 
   <h2>Static map</h2>
   <p>
@@ -48,7 +48,7 @@ place.location // the approximate { lat, lng } of the caller`
     <code>style</code>
     option is the style id of the provider.
   </p>
-  <Code @code={{STATIC}} />
+  <Code @code={{STATIC}} @lang="typescript" />
   <p role="note">
     <strong>Warning:</strong>
     without
@@ -64,7 +64,7 @@ place.location // the approximate { lat, lng } of the caller`
     computer that sends the request. Thus, with the Google adapter and a proxy, the caller is your
     server.
   </p>
-  <Code @code={{IP}} />
+  <Code @code={{IP}} @lang="typescript" />
 
   <h2>Example</h2>
   <p>

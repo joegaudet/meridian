@@ -32,8 +32,8 @@ const EMBER = `<MeridianMap
     API has an equivalent in Meridian. Most examples port line by line.
   </p>
   <h2>The same map in the two libraries</h2>
-  <Code @code={{REACT}} />
-  <Code @code={{EMBER}} />
+  <Code @code={{REACT}} @lang="jsx" />
+  <Code @code={{EMBER}} @lang="handlebars" />
 
   <h2>API table</h2>
   <table>

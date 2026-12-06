@@ -33,7 +33,7 @@ const SELECT = `select = (store: Store) => {
     The component has two tracked fields. The list, the markers and the popup read them. No code
     copies state into the map: the template is the state of the map.
   </p>
-  <Code @code={{STATE}} />
+  <Code @code={{STATE}} @lang="typescript" />
 
   <h2>Search for an area</h2>
   <p>
@@ -56,7 +56,7 @@ const SELECT = `select = (store: Store) => {
     <code>formatDistance</code>
     makes the text.
   </p>
-  <Code @code={{ROWS}} />
+  <Code @code={{ROWS}} @lang="typescript" />
 
   <h2>The list and the map in sync</h2>
   <p>
@@ -65,7 +65,7 @@ const SELECT = `select = (store: Store) => {
     function. The popup is in the template only while a store is selected. The popup has
     <code>@closeOnClick=\{{false}}</code>, because a click on a marker is also a click on the map.
   </p>
-  <Code @code={{SELECT}} />
+  <Code @code={{SELECT}} @lang="typescript" />
 
   <h2>More stores</h2>
   <p>

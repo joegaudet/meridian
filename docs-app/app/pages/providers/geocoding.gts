@@ -41,7 +41,7 @@ const PLACE = `interface Place {
     <code>Place</code>
     objects. An empty list means that the provider found no place.
   </p>
-  <Code @code={{CALLS}} />
+  <Code @code={{CALLS}} @lang="typescript" />
   <table>
     <thead>
       <tr><th scope="col">Function</th><th scope="col">Input</th><th scope="col">Options</th></tr>
@@ -98,7 +98,7 @@ const PLACE = `interface Place {
     <code>Place</code>
     does not have.
   </p>
-  <Code @code={{PLACE}} />
+  <Code @code={{PLACE}} @lang="typescript" />
 
   <h2>Example</h2>
   <p>

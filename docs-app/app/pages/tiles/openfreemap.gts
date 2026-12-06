@@ -21,7 +21,7 @@ const USAGE = `<MeridianMap
     <code>@mapStyle</code>. The style has the tile source, the fonts and the icons, so there is no
     other setup.
   </p>
-  <Code @code={{USAGE}} />
+  <Code @code={{USAGE}} @lang="handlebars" />
 
   <h2>The styles</h2>
   <table>

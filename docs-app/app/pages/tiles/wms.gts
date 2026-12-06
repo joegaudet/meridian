@@ -69,7 +69,7 @@ const OVERLAY = `const TILES = [
     For a layer that goes on a base map, ask the server for a transparent PNG image with
     <code>transparent=true</code>.
   </p>
-  <Code @code={{OVERLAY}} />
+  <Code @code={{OVERLAY}} @lang="glimmer-ts" />
 
   <h2>CORS</h2>
   <p>

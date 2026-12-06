@@ -64,7 +64,7 @@ const [place] = await meridian.geocoding.reverse(listing.location)`
     <code>setFilter</code>
     on the layer. The list uses the same number in a getter.
   </p>
-  <Code @code={{FILTER}} />
+  <Code @code={{FILTER}} @lang="typescript" />
 
   <h2>The highlight</h2>
   <p>
@@ -78,7 +78,7 @@ const [place] = await meridian.geocoding.reverse(listing.location)`
     <code>@onMouseMove</code>
     argument of the first layer sets the field from the feature under the pointer.
   </p>
-  <Code @code={{HOVER}} />
+  <Code @code={{HOVER}} @lang="typescript" />
 
   <h2>The same listing as a WarpDrive record</h2>
   <p>
@@ -91,7 +91,7 @@ const [place] = await meridian.geocoding.reverse(listing.location)`
     <code>{ lat, lng }</code>
     object. This guide does not install Millwork, so this part is code only.
   </p>
-  <Code @code={{MILLWORK}} />
+  <Code @code={{MILLWORK}} @lang="typescript" />
   <p>
     The coordinate types of Meridian are structural: an object with
     <code>lat</code>
@@ -100,5 +100,5 @@ const [place] = await meridian.geocoding.reverse(listing.location)`
     is a valid coordinate. Thus the record value works with no bridge and no dependency between the
     two libraries. The example above does not change.
   </p>
-  <Code @code={{USE}} />
+  <Code @code={{USE}} @lang="handlebars" />
 </template>
