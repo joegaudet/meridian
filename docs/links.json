@@ -1,0 +1,106 @@
+{
+  "issues": {},
+  "items": {},
+  "pages": {
+    "adr/0001-source-and-parity": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "docs/adr/0001-source-and-parity/index.html",
+      "title": "Port @vis.gl/react-maplibre with full parity",
+      "tracker": null
+    },
+    "adr/0002-yielded-components": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "docs/adr/0002-yielded-components/index.html",
+      "title": "Yielded components and a yielded map instance",
+      "tracker": null
+    },
+    "adr/0003-view-state": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "docs/adr/0003-view-state/index.html",
+      "title": "Controlled and uncontrolled view state",
+      "tracker": null
+    },
+    "adr/0004-engine-load-and-ssr": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "docs/adr/0004-engine-load-and-ssr/index.html",
+      "title": "Lazy maplibre-gl peer dependency and SSR no-op",
+      "tracker": null
+    },
+    "adr/0005-coordinates": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "docs/adr/0005-coordinates/index.html",
+      "title": "Structural coordinate types",
+      "tracker": null
+    },
+    "adr/0006-provider-layer": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "docs/adr/0006-provider-layer/index.html",
+      "title": "Capability interfaces and defineMeridian",
+      "tracker": null
+    },
+    "adr/0007-keys-and-proxy": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "docs/adr/0007-keys-and-proxy/index.html",
+      "title": "Public key or proxy baseUrl",
+      "tracker": null
+    },
+    "adr/0008-adapter-tests": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "docs/adr/0008-adapter-tests/index.html",
+      "title": "Conformance suite on recorded fixtures",
+      "tracker": null
+    },
+    "adr/0009-async-resources": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "docs/adr/0009-async-resources/index.html",
+      "title": "Async functions and one reactive resource",
+      "tracker": null
+    },
+    "adr/0010-extras": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "docs/adr/0010-extras/index.html",
+      "title": "Clusters, draw, deck.gl and hexagons",
+      "tracker": null
+    },
+    "adr/0011-styles": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "docs/adr/0011-styles/index.html",
+      "title": "Headless components and an optional theme",
+      "tracker": null
+    },
+    "adr/0012-build-results": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "docs/adr/0012-build-results/index.html",
+      "title": "Results of the build, and changes from the plan",
+      "tracker": null
+    },
+    "adr/0013-harnesses": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "docs/adr/0013-harnesses/index.html",
+      "title": "Test harnesses in @meridian-ts/test-support",
+      "tracker": null
+    },
+    "prd/2026-12-02-meridian-plan": {
+      "kind": "prd",
+      "onePager": null,
+      "path": "docs/prd/2026-12-02-meridian-plan/index.html",
+      "title": "Meridian: plan",
+      "tracker": null
+    }
+  },
+  "tracker": null,
+  "version": 1
+}
