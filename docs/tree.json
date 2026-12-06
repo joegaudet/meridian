@@ -13,7 +13,39 @@
       "group": "plan"
     }
   },
-  "published": {},
+  "published": {
+    "tree": {
+      "url": "https://claude.ai/artifact/1b71pvVvazP7tK37sQYUAd",
+      "hash": "b3a25eb905d75f41a6344ecfeceab9f1c0090ecfec91250972cc76d6b13da58a",
+      "pages": {
+        "adr/0001-source-and-parity": "2b5418e8ef999c37593637bb2e175f88f7fdb7b1c7ea7fccfa87a7980db1a822",
+        "adr/0002-yielded-components": "34c3c883f0d068ceb0407d3a1dbebc9798fb4164e75ebd512c7cdd9b4e892fe6",
+        "adr/0003-view-state": "a5ef36afa5994c8863375b84d061b1284e525ed6203c16ba57cacb17cedac0e6",
+        "adr/0004-engine-load-and-ssr": "dfeec066da8e1964dcfd1178663ddd6563dd5f5e8e0a8e6188e040ec4bcb3e06",
+        "adr/0005-coordinates": "e0e02b2f27901bc87a03da6b268249e8b64894a317f40d0afd20eb60f0a7527b",
+        "adr/0006-provider-layer": "0f11d11b25845c82eb900509fb7d6ed1efaa8f078801e30d2fee597350af1d65",
+        "adr/0007-keys-and-proxy": "56df6a737a1127392bdf7fec255ebffe82ff7515a0f1eb828b8769bf9f0ce244",
+        "adr/0008-adapter-tests": "a53e42dfe03afd6b062770c6a5d11e0e79c3a18d0a98a0c1bec8fd576af52e07",
+        "adr/0009-async-resources": "65a5fe7f31b14ed98a22536f425224922e5729c57dcb5c5306d449b7eef4b8b3",
+        "adr/0010-extras": "5e4a7971b2d2952a3cd9133384f00dc5a6630e11e02bcb62f0ec611a34e166b6",
+        "adr/0011-styles": "74c17f28ec005406fbb7c35ca18a94016aff67563ee0afe31b8415dec8c8535e",
+        "adr/0012-build-results": "4e29261c5f3f818325448125bde19be1d955ba942a3b13c665c7c7793582887e",
+        "adr/0013-harnesses": "d888091c02daf2a21c4e904cb19fa4d5d2ec310d961c00f61ac080e8ea02ed00",
+        "adr/index": "47b9676a715e30cb4c8ad3981542f386fc2fcb98ce321e1991be05f3e13c399b",
+        "prd/2026-12-02-meridian-plan": "a0d6868351412562f079975c38680c809dc0439f03b26aa8560cc862368e1400",
+        "prd/index": "e42bc7e3b23f5186787d950bdd0500ec910925f4f4af37297783531db58ed8f1",
+        "tree": "2fee887d7a9827d273f1fed6bb1c9428ae031f729dbd60bdd87e1592a65733da"
+      },
+      "assets": [
+        "558d9b0cfd1d.js",
+        "abc3dae2f654.css",
+        "c283cf60b06a-mermaid.LICENSE.txt"
+      ],
+      "root": "f1020f1ac76d6aaec72035a3b3697a4f36251ee97513a34dadff7fe5191ba1b8",
+      "cli": "0.5.0",
+      "mode": "cdn"
+    }
+  },
   "up": {
     "title": "Ember Workbench",
     "url": "https://ember-workbench.dev/knowledge-base/"
