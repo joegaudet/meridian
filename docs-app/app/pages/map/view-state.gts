@@ -68,8 +68,8 @@ import constrainedSource from './examples/constrained.gts?raw'
   <h2>When the state does not accept a move</h2>
   <p>
     The state is the source of truth. After each move, Meridian compares the camera with
-    <code>@viewState</code>. When they are different, Meridian puts the camera back to the state.
-    Thus a handler that changes or ignores a move sets a limit on the camera.
+    <code>@viewState</code>. When they are different, Meridian puts the camera back to the state. So
+    a handler that changes or ignores a move sets a limit on the camera.
   </p>
   <Example @title="The state keeps the centre in a box" @source={{constrainedSource}}>
     <:default><Constrained /></:default>

@@ -21,8 +21,8 @@ pnpm add @meridian-ts/deck @deck.gl/core @deck.gl/mapbox @deck.gl/layers @deck.g
     <code>&lt;MeridianMap&gt;</code>
     loads
     <code>maplibre-gl</code>
-    and its stylesheet with a dynamic import when the first map renders. Thus a route with no map
-    does not download the map engine.
+    and its stylesheet with a dynamic import when the first map renders. So a route with no map does
+    not download the map engine.
   </p>
   <p>The map element needs a height. Set it in your CSS or with a <code>style</code> attribute.</p>
 

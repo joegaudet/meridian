@@ -42,7 +42,7 @@ keys:
 <template>
   <h2>A public key</h2>
   <p>
-    With a key option, the adapter sends the key from the browser. Each user can read that key. Thus
+    With a key option, the adapter sends the key from the browser. Each user can read that key. So
     use a key that the provider restricts to your domains. The page of each adapter tells you where
     to do that.
   </p>

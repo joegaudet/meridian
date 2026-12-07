@@ -5,9 +5,22 @@
   --guide-muted: #52606d;
   --guide-border: #cbd2d9;
   --guide-link: #1d4ed8;
-  --guide-code-bg: #1f2933;
-  --guide-code-text: #f5f7fa;
-  color-scheme: light dark;
+  /* The two fonts of each Workbench site (BRAND.md section 10). Joinery reads --font-sans and
+     --font-mono, and the Meridian theme reads --meridian-font. */
+  --font-sans:
+    Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --meridian-font: var(--font-sans);
+  /* A code block follows the page: the GitHub high-contrast pair (BRAND.md section 11). */
+  --code-bg: light-dark(#ffffff, #0a0c10);
+  --code-fg: light-dark(#0e1116, #f0f3f6);
+  --code-line: light-dark(#d1d9e0, #3d444d);
+  /* app.ts puts the `dark` class on the page in the dark scheme. light-dark() follows it. */
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -18,16 +31,24 @@
     --guide-muted: #cbd2d9;
     --guide-border: #52606d;
     --guide-link: #8ab4f8;
-    --guide-code-bg: #0b0f14;
   }
 }
 
 body {
   margin: 0;
-  font-family: Inter, system-ui, sans-serif;
-  line-height: 1.6;
+  font: 400 1rem/1.65 var(--font-sans);
   color: var(--guide-text);
   background: var(--guide-bg);
+}
+
+/* The sticky bar (56px high) covers no anchor target and no focused element. The two values
+   add: an anchor jump puts an h2 or h3 1rem below the bar (BRAND.md section 12). */
+html {
+  scroll-padding-top: 4rem;
+}
+
+:is(h2, h3)[id] {
+  scroll-margin-top: 1rem;
 }
 
 a {
@@ -53,13 +74,38 @@ a {
   min-height: 100vh;
 }
 
+/* The bar of the landing page (BRAND.md sections 2 and 12): dark in both themes, 56px high, with
+   the same line, colours and type. Pixels, as on the landing page. */
 .guide__header {
   grid-area: header;
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   gap: 1.5rem;
   align-items: center;
-  padding: 0.75rem 1.5rem;
-  border-bottom: 1px solid var(--guide-border);
+  /* 56px and the 1px line, as the bar of the landing page. */
+  min-height: 56px;
+  padding: 0 1.5rem;
+  background: #0b0b14;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  color: #f8fafc;
+  color-scheme: dark;
+}
+
+.guide__header a {
+  color: #cbd5e1;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.guide__header a:hover {
+  color: #f8fafc;
+}
+
+.guide__header :focus-visible {
+  outline-color: #f8fafc;
 }
 
 .guide__brand {
@@ -67,9 +113,25 @@ a {
   gap: 0.5rem;
   align-items: center;
   margin-right: auto;
-  font-weight: 700;
-  color: inherit;
-  text-decoration: none;
+  white-space: nowrap;
+}
+
+.guide__header .guide__brand {
+  color: #f8fafc;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 575px) {
+  .guide__header {
+    gap: 1rem;
+    padding-inline: 16px;
+  }
+
+  .guide__header a {
+    font-size: 14px;
+  }
 }
 
 .guide__nav {
@@ -110,13 +172,56 @@ a {
   padding: 1.5rem 2rem 4rem;
 }
 
+/* The text of a page is 46rem wide or less (BRAND.md section 12). */
 .page {
-  max-width: 56rem;
+  max-width: 46rem;
+}
+
+/* The type scale of BRAND.md section 10: a guide h1 is 45px on a wide screen. */
+.page :is(h1, h2, h3, h4) {
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 .page h1 {
   margin: 0;
-  line-height: 1.2;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.page h2 {
+  font-size: 1.6rem;
+}
+
+.page h3 {
+  font-size: 1.15rem;
+}
+
+/* The anchor link of an h2 or h3 (heading-anchors.ts). The # is CSS, so the text of the heading
+   does not change. */
+.heading-anchor {
+  margin-left: 0.4rem;
+  color: var(--guide-muted);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+}
+
+.heading-anchor::after {
+  content: '#';
+}
+
+:is(h2, h3):hover > .heading-anchor,
+.heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .heading-anchor {
+    opacity: 0.6;
+  }
 }
 
 .page__section {
@@ -187,23 +292,49 @@ a {
   cursor: pointer;
 }
 
-.code {
+/* A code block and its copy button (code.gts). The button is in a strip at the top of the block,
+   so it covers no code when a line is long. */
+.code-block {
+  position: relative;
   margin: 1rem 0;
-  padding: 1rem;
+}
+
+.code-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.code {
+  margin: 0;
+  padding: 2.75rem 1.1rem 1rem;
   overflow-x: auto;
-  font:
-    0.85rem/1.5 ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    monospace;
-  color: var(--guide-code-text);
-  background: var(--guide-code-bg);
-  border-radius: 10px;
+  font: 0.82rem/1.7 var(--font-mono);
+  color: var(--code-fg);
+  background: var(--code-bg);
+  border: 1px solid var(--code-line);
+  border-radius: 0.7rem;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+  /* JetBrains Mono joins => into one glyph. Code must show each character. */
+  font-variant-ligatures: none;
+}
+
+/* A <pre> in the live part of an example shows the state of the demo. It has no copy button. */
+.example__live .code {
+  padding-top: 1rem;
 }
 
 /* The source of an example fills the bottom of the example. */
-.example__source .code {
+.example__source .code-block {
   margin: 0;
+}
+
+.example__source .code {
+  border-width: 0;
   border-radius: 0;
 }
 
@@ -386,9 +517,20 @@ a {
   --ring: var(--guide-link);
 }
 
+/* The search button is in the dark bar: it takes the colours of the bar, in both themes. The
+   palette that it opens keeps the colours of the page. */
 .guide-search {
   gap: 0.75rem;
-  color: var(--guide-muted);
+  --background: rgb(255 255 255 / 0.08);
+  --foreground: #f8fafc;
+  --accent: rgb(255 255 255 / 0.14);
+  --accent-foreground: #f8fafc;
+  --muted: rgb(255 255 255 / 0.12);
+  --muted-foreground: #cbd5e1;
+  --border: rgb(255 255 255 / 0.12);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: #f8fafc;
+  color: #cbd5e1;
 }
 
 .guide-search-keys {

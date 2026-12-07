@@ -64,7 +64,7 @@ import protocolsSource from './examples/protocols.gts?raw'
   <p>
     By default, Meridian loads
     <code>maplibre-gl</code>
-    and its stylesheet with a dynamic import. Thus the engine is not in the first bundle of your
+    and its stylesheet with a dynamic import. So the engine is not in the first bundle of your
     application.
     <code>@mapLib</code>
     takes the module, or a promise of it. Use it for a static import, a fork of MapLibre, or a

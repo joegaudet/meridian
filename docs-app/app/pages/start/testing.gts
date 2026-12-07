@@ -151,7 +151,7 @@ const geocoding = {
     and
     <code>zoom</code>
     read the map through it. These two methods work only when the test and the map are in the same
-    process. They work in an Ember test or a Jig story, not in a Playwright test.
+    process. They work in an Ember test or a Jig story. They do not work in a Playwright test.
   </p>
   <Code @code={{CANVAS}} @lang="glimmer-ts" />
 

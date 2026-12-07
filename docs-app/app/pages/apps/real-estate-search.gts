@@ -97,7 +97,7 @@ const [place] = await meridian.geocoding.reverse(listing.location)`
     <code>lat</code>
     and
     <code>lng</code>
-    is a valid coordinate. Thus the record value works with no bridge and no dependency between the
+    is a valid coordinate. So the record value works with no bridge and no dependency between the
     two libraries. The example above does not change.
   </p>
   <Code @code={{USE}} @lang="handlebars" />

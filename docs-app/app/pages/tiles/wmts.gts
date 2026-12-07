@@ -59,7 +59,7 @@ const ML = { z: '{z}', x: '{x}', y: '{y}' }
     </t.Body>
   </Table>
   <p>
-    Many servers put the row before the column, as this one does. Thus the path has
+    Many servers put the row before the column, as this one does. So the path has
     <code>{{ML.z}}/{{ML.y}}/{{ML.x}}</code>
     and not
     <code>{{ML.z}}/{{ML.x}}/{{ML.y}}</code>. If the map shows tiles in the incorrect positions,

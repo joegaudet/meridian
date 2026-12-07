@@ -32,6 +32,7 @@ Run the gate; do not assume it. Use Node 24: prefix each command with
 - A story uses `test-app/tests/stories/support/demo.ts` for its map style and provider data: live in
   the workshop, recorded in the test run.
 - Write all prose in ASD-STE100 Simplified Technical English.
+- Before a change to the site, the guide or a demo, read https://ember-workbench.dev/BRAND.md.
 
 ## Plans and decisions
 

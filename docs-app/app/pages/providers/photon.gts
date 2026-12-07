@@ -41,7 +41,7 @@ const PROVIDER = photon()
 
   <h2>Limits and decisions</h2>
   <ul>
-    <li>Photon is for search-as-you-type. Thus
+    <li>Photon is for search-as-you-type. So
       <code>autocomplete</code>
       and
       <code>forward</code>

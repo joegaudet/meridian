@@ -61,7 +61,7 @@ place.location // the approximate { lat, lng } of the caller`
   <p>
     <code>ipLocation.locate()</code>
     gives the approximate place of the caller, from its IP address. Google uses the address of the
-    computer that sends the request. Thus, with the Google adapter and a proxy, the caller is your
+    computer that sends the request. So with the Google adapter and a proxy, the caller is your
     server.
   </p>
   <Code @code={{IP}} @lang="typescript" />
