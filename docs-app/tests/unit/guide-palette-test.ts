@@ -44,4 +44,12 @@ module('Unit | guide palette', function () {
       },
     ])
   })
+
+  test('a heading that a page repeats gets a new anchor, as GitHub gives it', function (assert) {
+    const source = '<template><h2>Setup</h2><h2>Setup</h2><h3>Setup</h3></template>'
+    assert.deepEqual(
+      entriesOf(PAGE, source).map(entry => entry.id),
+      ['/map/clusters', '/map/clusters#setup', '/map/clusters#setup-1', '/map/clusters#setup-2'],
+    )
+  })
 })

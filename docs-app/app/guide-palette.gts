@@ -56,10 +56,16 @@ export function entriesOf(
       text: short(`${page.summary} ${parts[0]}`),
     },
   ]
+  const seen = new Map<string, number>()
   for (let i = 1; i < parts.length; i += 3) {
     const title = plain(parts[i + 1]!)
+    // A page can repeat a heading: MiniSearch needs unique ids, and GitHub adds -1, -2.
+    const base = slug(title)
+    const count = seen.get(base) ?? 0
+    seen.set(base, count + 1)
+    const anchor = count ? `${base}-${count}` : base
     entries.push({
-      id: `${page.url}#${slug(title)}`,
+      id: `${page.url}#${anchor}`,
       title,
       page: page.title,
       text: short(parts[i + 2]!),
