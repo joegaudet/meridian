@@ -6,11 +6,19 @@
       "id": "plan",
       "title": "Plan",
       "summary": "The plan of Meridian and the decisions that it gave."
+    },
+    {
+      "id": "features",
+      "title": "Features",
+      "summary": "Features after 1.0, each with its one-pager, PRD and decisions."
     }
   ],
   "place": {
     "prd/2026-12-02-meridian-plan": {
       "group": "plan"
+    },
+    "one-pager/2026-12-07-wayback": {
+      "group": "features"
     }
   },
   "published": {
@@ -44,6 +52,10 @@
       "root": "f1020f1ac76d6aaec72035a3b3697a4f36251ee97513a34dadff7fe5191ba1b8",
       "cli": "0.5.0",
       "mode": "cdn"
+    },
+    "one-pager/2026-12-07-wayback": {
+      "url": "https://claude.ai/artifact/J6cx1X7Etp8Eea1Mv1FbvS",
+      "hash": "462d8c723c2e800d68d1df7d90a57c7f5d8b7ed7adafb0fce34e4425c554a526"
     }
   },
   "up": {
