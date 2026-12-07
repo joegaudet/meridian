@@ -4,6 +4,8 @@ import { on } from '@ember/modifier'
 import { fn } from '@ember/helper'
 import { guidFor } from '@ember/object/internals'
 import type { GeocodeOptions, Geocoding, Place } from '@meridian-ts/core'
+import { t } from '../i18n.ts'
+import { messages } from '../messages.ts'
 import { query } from '../query.ts'
 
 export interface PlaceAutocompleteSignature {
@@ -173,7 +175,7 @@ export default class PlaceAutocomplete extends Component<PlaceAutocompleteSignat
               class="meridian-autocomplete__list"
               id={{this.listId}}
               role="listbox"
-              aria-label={{if @listLabel @listLabel "Places"}}
+              aria-label={{if @listLabel @listLabel (t messages.placeAutocompleteListLabel)}}
             >
               {{#each this.places as |place index|}}
                 {{! The keyboard works on the input, which owns the list (the combobox pattern). }}
