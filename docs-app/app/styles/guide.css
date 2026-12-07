@@ -85,7 +85,7 @@ a {
   gap: 1.5rem;
   align-items: center;
   /* 56px and the 1px line, as the bar of the landing page. */
-  min-height: 57px;
+  min-height: 56px;
   padding: 0 1.5rem;
   background: #0b0b14;
   border-bottom: 1px solid rgb(255 255 255 / 0.12);
@@ -292,8 +292,8 @@ a {
   cursor: pointer;
 }
 
-/* A code block and its copy button (code.gts). The button is above the end of the first line,
-   so the block keeps room for it at the end of each line. */
+/* A code block and its copy button (code.gts). The button is in a strip at the top of the block,
+   so it covers no code when a line is long. */
 .code-block {
   position: relative;
   margin: 1rem 0;
@@ -307,7 +307,7 @@ a {
 
 .code {
   margin: 0;
-  padding: 1rem 4.5rem 1rem 1.1rem;
+  padding: 2.75rem 1.1rem 1rem;
   overflow-x: auto;
   font: 0.82rem/1.7 var(--font-mono);
   color: var(--code-fg);
@@ -321,6 +321,11 @@ pre {
   font-family: var(--font-mono);
   /* JetBrains Mono joins => into one glyph. Code must show each character. */
   font-variant-ligatures: none;
+}
+
+/* A <pre> in the live part of an example shows the state of the demo. It has no copy button. */
+.example__live .code {
+  padding-top: 1rem;
 }
 
 /* The source of an example fills the bottom of the example. */

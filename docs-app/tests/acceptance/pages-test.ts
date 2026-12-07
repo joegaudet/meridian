@@ -50,9 +50,13 @@ function headingsWithoutAnchor(): string[] {
     .map(heading => (heading.textContent ?? '').trim())
 }
 
-/** The first line of each code block with no copy button next to it (BRAND.md section 12). */
+/**
+ * The first line of each code block with no copy button next to it (BRAND.md section 12). A
+ * `<pre>` in the live part of an example shows the state of the demo, not code to copy.
+ */
 function codeBlocksWithoutCopy(): string[] {
   return [...document.querySelectorAll('#ember-testing pre.code')]
+    .filter(pre => !pre.closest('.example__live'))
     .filter(pre => !pre.parentElement?.querySelector(':scope > .code-copy'))
     .map(pre => (pre.textContent ?? '').trim().split('\n')[0] ?? '')
 }
