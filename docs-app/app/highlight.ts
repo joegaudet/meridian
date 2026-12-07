@@ -13,6 +13,7 @@ const LANGS = {
   css: () => import('shiki/langs/css.mjs'),
   jsx: () => import('shiki/langs/jsx.mjs'),
   xml: () => import('shiki/langs/xml.mjs'),
+  yaml: () => import('shiki/langs/yaml.mjs'),
 }
 
 export type Lang = keyof typeof LANGS
