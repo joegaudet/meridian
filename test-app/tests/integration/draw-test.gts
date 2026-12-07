@@ -2,9 +2,11 @@ import { module, test } from 'qunit'
 import { render, settled } from '@ember/test-helpers'
 import { tracked } from '@glimmer/tracking'
 import type { TerraDraw } from 'terra-draw'
+import { ember } from '@harnessed-ts/ember'
 import { MeridianMap } from '@meridian-ts/ember'
 import { Draw, type DrawFeature } from '@meridian-ts/draw'
 import { EMPTY_STYLE, setupRenderingTest } from 'test-app/tests/helpers'
+import { Probe } from 'test-app/tests/helpers/probe.harness'
 
 const point = (lng: number, lat: number): DrawFeature => ({
   type: 'Feature',
@@ -35,7 +37,7 @@ module('Integration | Draw', function (hooks) {
               @onReady={{onReady}}
               as |d|
             >
-              <span data-test-mode>{{d.mode}}</span>
+              <span data-testid="mode">{{d.mode}}</span>
             </Draw>
           {{/if}}
         </MeridianMap>
@@ -44,7 +46,7 @@ module('Integration | Draw', function (hooks) {
     assert.true(draw.enabled)
     assert.strictEqual(draw.getMode(), 'polygon')
     assert.strictEqual(draw.getSnapshot().length, 2)
-    assert.dom('[data-test-mode]').hasText('polygon')
+    await Probe.at(ember(), 'mode').text().should.equal('polygon')
 
     state.mode = 'select'
     state.features = [point(2, 2)]
