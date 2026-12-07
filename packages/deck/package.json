@@ -19,7 +19,7 @@
     "url": "git+https://github.com/joegaudet/meridian.git",
     "directory": "packages/deck"
   },
-  "homepage": "https://joegaudet.com/meridian/",
+  "homepage": "https://ember-workbench.dev/meridian/",
   "bugs": "https://github.com/joegaudet/meridian/issues",
   "exports": {
     ".": {

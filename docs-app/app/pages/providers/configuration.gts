@@ -189,7 +189,7 @@ controller.abort()`
     <code>lat</code>
     and
     <code>lng</code>. A
-    <a href="https://joegaudet.com/millwork/">Millwork</a>
+    <a href="https://ember-workbench.dev/millwork/">Millwork</a>
     value object works with no bridge between the two libraries. Examples are a
     <code>latlng</code>
     value and a
