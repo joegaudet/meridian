@@ -19,12 +19,10 @@ const LANGS = {
 export type Lang = keyof typeof LANGS
 
 /**
- * The code blocks of the guide are dark in the two colour schemes: `#1f2933` in the light
- * scheme and `#0b0f14` in the dark scheme. Because of this, the two themes are dark themes.
- * Each token colour has a contrast of 4.5:1 or more on its background (WCAG AA): 4.8:1 or more
- * in the light scheme, and 9:1 or more in the dark scheme.
+ * The code blocks of the guide follow the colour scheme of the page: the GitHub high-contrast
+ * pair (BRAND.md section 11). The guide styles give the same background colours as the themes.
  */
-const THEMES = { light: 'github-dark-default', dark: 'github-dark-high-contrast' }
+const THEMES = { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' }
 
 let instance: Promise<HighlighterCore> | undefined
 const loading = new Map<Lang, Promise<void>>()
@@ -33,7 +31,7 @@ const loading = new Map<Lang, Promise<void>>()
 export function highlighter(): Promise<HighlighterCore> {
   return (instance ??= createHighlighterCore({
     themes: [
-      import('shiki/themes/github-dark-default.mjs'),
+      import('shiki/themes/github-light-high-contrast.mjs'),
       import('shiki/themes/github-dark-high-contrast.mjs'),
     ],
     langs: [],

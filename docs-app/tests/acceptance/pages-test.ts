@@ -37,6 +37,26 @@ function plainCodeBlocks(): string[] {
     .map(pre => (pre.textContent ?? '').trim().split('\n')[0] ?? '')
 }
 
+/**
+ * Each h2 and h3 of the page text with no anchor link to its own id (BRAND.md section 12). The
+ * headings in the live part of an example belong to the example.
+ * shortcut: a harness selector cannot read the id of a heading; move it to `GuideHarness` when
+ * the harness can read attributes.
+ */
+function headingsWithoutAnchor(): string[] {
+  return [...document.querySelectorAll('#ember-testing .page h2, #ember-testing .page h3')]
+    .filter(heading => !heading.closest('.example'))
+    .filter(heading => !heading.id || !heading.querySelector(`a[href$="#${heading.id}"]`))
+    .map(heading => (heading.textContent ?? '').trim())
+}
+
+/** The first line of each code block with no copy button next to it (BRAND.md section 12). */
+function codeBlocksWithoutCopy(): string[] {
+  return [...document.querySelectorAll('#ember-testing pre.code')]
+    .filter(pre => !pre.parentElement?.querySelector(':scope > .code-copy'))
+    .map(pre => (pre.textContent ?? '').trim().split('\n')[0] ?? '')
+}
+
 module('Acceptance | guide pages', function (hooks) {
   setupApplicationTest(hooks)
 
@@ -59,6 +79,8 @@ module('Acceptance | guide pages', function (hooks) {
         await guide.hasNavigation().should.be.true()
         assert.strictEqual(document.title, `${page.title} · Meridian guide`)
         assert.deepEqual(plainCodeBlocks(), [], 'each code block and example source has colour')
+        assert.deepEqual(headingsWithoutAnchor(), [], 'each h2 and h3 has an anchor link')
+        assert.deepEqual(codeBlocksWithoutCopy(), [], 'each code block has a copy button')
         await a11yAudit(auditContext())
       })
     }

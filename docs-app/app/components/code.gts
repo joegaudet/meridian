@@ -2,6 +2,8 @@ import Component from '@glimmer/component'
 import { tracked } from '@glimmer/tracking'
 import { htmlSafe, type SafeString } from '@ember/template'
 import { waitForPromise } from '@ember/test-waiters'
+import { on } from '@ember/modifier'
+import { Button } from '@ember-joinery/ember'
 import { highlight, type Lang } from 'docs-app/highlight'
 
 interface CodeSignature {
@@ -15,10 +17,12 @@ interface CodeSignature {
 }
 
 /**
- * A code block with colours. The block shows the plain text until Shiki gives the colours.
+ * A code block with colours and a copy button. The block shows the plain text until Shiki gives
+ * the colours.
  */
 export default class Code extends Component<CodeSignature> {
   @tracked private highlighted?: { code: string; lang: Lang; html: SafeString }
+  @tracked private copied = false
 
   constructor(owner: unknown, args: CodeSignature['Args']) {
     super(owner as never, args)
@@ -47,7 +51,25 @@ export default class Code extends Component<CodeSignature> {
     this.highlighted = { code, lang, html: htmlSafe(html) }
   }
 
+  copy = async () => {
+    await navigator.clipboard.writeText(this.args.code.trimEnd())
+    this.copied = true
+    setTimeout(() => {
+      if (!this.isDestroying) this.copied = false
+    }, 1500)
+  }
+
   <template>
-    <pre class="code" tabindex="0" ...attributes><code>{{this.content}}</code></pre>
+    <div class="code-block">
+      <Button
+        @variant="outline"
+        @size="sm"
+        type="button"
+        class="code-copy"
+        aria-live="polite"
+        {{on "click" this.copy}}
+      >{{if this.copied "Copied" "Copy"}}</Button>
+      <pre class="code" tabindex="0" ...attributes><code>{{this.content}}</code></pre>
+    </div>
   </template>
 }

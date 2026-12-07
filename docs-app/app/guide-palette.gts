@@ -21,7 +21,7 @@ export interface GuideEntry extends Doc {
 const SOURCES = import.meta.glob<string>('./pages/*/*.gts', { query: '?raw', import: 'default' })
 
 /** A template to plain text: no tags, no `{{…}}`, and no entities. */
-const plain = (html: string) =>
+export const plain = (html: string) =>
   html
     .replace(/<[^>]*>/g, ' ')
     .replace(/(?<!\\)\{\{[^}]*\}\}/g, ' ')
@@ -33,7 +33,8 @@ const plain = (html: string) =>
     .replace(/ ([.,:;])/g, '$1')
     .trim()
 
-const slug = (heading: string) =>
+/** The anchor of a heading: the GitHub form, as in a Markdown guide. */
+export const slug = (heading: string) =>
   heading
     .toLowerCase()
     .replace(/[^\p{L}\p{N} _-]/gu, '')
