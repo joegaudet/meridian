@@ -450,3 +450,5 @@ export function esri(options: EsriOptions): Provider {
     },
   }
 }
+
+export { esriWayback, type EsriWaybackOptions } from './wayback'

@@ -7,6 +7,7 @@ import globals from 'globals'
 const emberFiles = [
   'packages/draw/**',
   'packages/deck/**',
+  'packages/wayback/**',
   'packages/ember/**',
   'test-app/**',
   'docs-app/**',

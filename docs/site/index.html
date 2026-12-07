@@ -831,6 +831,76 @@ import '@meridian-ts/ember/theme.css'</code></pre>
         </p>
       </section>
 
+      <section id="wayback">
+        <p class="eyebrow">Optional</p>
+        <h2>Satellite imagery of past dates</h2>
+        <p>
+          <code>@meridian-ts/wayback</code> shows the imagery of a past date under the labels of the
+          map. The first source is Esri World Imagery Wayback: about 200 releases since 2014, with
+          no key. Any set of dated tiles can be a source.
+        </p>
+        <div class="features">
+          <article>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 17h18M6 14v6M12 14v6M18 14v6M9 8l3-3 3 3M12 5v7" />
+            </svg>
+            <h3>Timeline and playback</h3>
+            <p>
+              <code>&lt;wb.Timeline&gt;</code> steps through the dates and plays them. Each step
+              waits until the tiles load. A bar or a compact control.
+            </p>
+          </article>
+          <article>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4h16v16H4zM12 4v16M9 12l-2 0M15 12l2 0" />
+            </svg>
+            <h3>Swipe compare</h3>
+            <p>
+              <code>&lt;WaybackSwipe&gt;</code> puts two dates side by side, with one camera and a
+              divider that the keyboard can move.
+            </p>
+          </article>
+          <article>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6" />
+              <path d="M20 20l-4.5-4.5M11 8v3l2 2" />
+            </svg>
+            <h3>Change finder</h3>
+            <p>
+              <code>&lt;wb.Changes&gt;</code> lists the dates when the imagery at the map centre
+              changed. A click gives the capture date and resolution.
+            </p>
+          </article>
+          <article>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h10" />
+            </svg>
+            <h3>Your own imagery</h3>
+            <p>
+              The components take an <code>ImageryTimeline</code>. Write one for the dated aerials
+              of a city or a project.
+            </p>
+          </article>
+        </div>
+        <pre><code class="language-handlebars">{{!-- esriWayback is from '@meridian-ts/esri'. Wayback is from '@meridian-ts/wayback'. --}}
+&lt;MeridianMap @mapStyle={{this.style}} as |map|&gt;
+  &lt;Wayback
+    @map={{map}}
+    @timeline={{this.wayback}}
+    @release={{this.release}}
+    @onReleaseChange={{this.setRelease}}
+    as |wb|
+  &gt;
+    &lt;wb.Changes /&gt;
+    &lt;wb.Timeline @variant="bar" /&gt;
+  &lt;/Wayback&gt;
+&lt;/MeridianMap&gt;</code></pre>
+        <p class="more">
+          Read the Esri terms of use before you use Wayback imagery. Guide:
+          <a href="guide/#/extras/wayback">Wayback imagery</a>.
+        </p>
+      </section>
+
       <section id="react">
         <p class="eyebrow">A port</p>
         <h2>Coming from React</h2>
@@ -943,6 +1013,14 @@ import '@meridian-ts/ember/theme.css'</code></pre>
                 <td>
                   <code>@deck.gl/core</code>, <code>@deck.gl/mapbox</code>, <code>h3-js</code>
                 </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>@meridian-ts/wayback</code></th>
+                <td>
+                  <code>&lt;Wayback&gt;</code>, <code>&lt;WaybackTimeline&gt;</code>,
+                  <code>&lt;WaybackSwipe&gt;</code> and <code>&lt;WaybackChanges&gt;</code>.
+                </td>
+                <td>none</td>
               </tr>
               <tr>
                 <th scope="row"><code>@meridian-ts/test-support</code></th>
