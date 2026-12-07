@@ -1,5 +1,13 @@
 # @meridian-ts/draw
 
+## 1.3.0
+
+### Patch Changes
+
+- d619cc3: The homepage and the docs links are now on https://ember-workbench.dev/.
+- Updated dependencies [d619cc3]
+  - @meridian-ts/ember@1.3.0
+
 ## 1.2.0
 
 ### Patch Changes
