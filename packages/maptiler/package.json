@@ -1,6 +1,6 @@
 {
   "name": "@meridian-ts/maptiler",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Meridian adapter for MapTiler: geocoding, elevation, static maps and IP location.",
   "keywords": [
     "meridian",
