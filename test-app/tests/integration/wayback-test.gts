@@ -96,6 +96,34 @@ module('Integration | Wayback', function (hooks) {
     )
   })
 
+  test('with labels, the new release goes above the old one, below the labels', async function (assert) {
+    const { timeline } = fakeTimeline()
+    const map = capture()
+    const state = new Release()
+    await render(
+      <template>
+        <MeridianMap
+          @mapStyle={{LABEL_STYLE}}
+          @protocols={{PROTOCOLS}}
+          @onLoad={{map.onLoad}}
+          style={{SIZE}}
+          as |m|
+        >
+          <Wayback @map={{m}} @timeline={{timeline}} @release={{state.release}} />
+        </MeridianMap>
+      </template>,
+    )
+    await idle(map.map)
+    const send = holdTiles('10')
+    state.release = '10'
+    await waitUntil(() => imageryLayers(map.map).length === 2)
+    assert.deepEqual(imageryLayers(map.map), ['30', '10'], 'the new release is on top of the old')
+    send()
+    await settled()
+    assert.deepEqual(imageryLayers(map.map), ['10'])
+    assert.strictEqual(layerIds(map.map).at(-1), 'labels', 'the labels stay on top')
+  })
+
   test('it adds the imagery again after a style change', async function (assert) {
     const { timeline } = fakeTimeline()
     const map = capture()
