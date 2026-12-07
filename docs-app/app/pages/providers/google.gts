@@ -133,7 +133,7 @@ const PROVIDER = google()
       of the
       <code>Place</code>
       are the coordinates. Google uses the IP address of the computer that sends the request. With a
-      proxy, that computer is your server, not the computer of the user.</li>
+      proxy, that computer is your server.</li>
     <li><code>timezone.at</code>
       sends the current time as the
       <code>timestamp</code>
@@ -153,7 +153,7 @@ const PROVIDER = google()
   <p>
     To restrict the key, open the Google Maps Platform Credentials page of the Google Cloud console.
     Set an API restriction and an application restriction (websites or IP addresses) on the key.
-    Google recommends the IP address restriction, and thus a proxy, for web services.
+    Google recommends the IP address restriction for web services. That restriction needs a proxy.
   </p>
   <p>
     Google uses four hosts, so a proxy must select the host from the path. The table is on the

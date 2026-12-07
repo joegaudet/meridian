@@ -122,7 +122,7 @@ const PROVIDER = esri({ apiKey: '' })
       accepts
       <code>minutes</code>
       or
-      <code>meters</code>, not the two together.
+      <code>meters</code>. Do not give the two together.
       <code>minutes</code>
       has priority.
       <code>meters</code>

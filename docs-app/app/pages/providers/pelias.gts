@@ -63,7 +63,7 @@ const PROVIDER = pelias()
     <li><code>places.details</code>
       gives a
       <code>MeridianError</code>
-      for an id that the server cannot find. The server gives an empty list for such an id, not an
+      for an id that the server cannot find. The server gives an empty list for such an id, and no
       error.</li>
   </ul>
 

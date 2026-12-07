@@ -32,7 +32,7 @@ const OVERLAY = `const TILES = [
     request. Put
     <code>{{BBOX}}</code>
     in the place of the bounds. MapLibre replaces it with the bounds of each tile in the Web
-    Mercator projection. Thus the request must use these parameters:
+    Mercator projection. So the request must use these parameters:
   </p>
   <ul>
     <li>

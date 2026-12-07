@@ -124,7 +124,7 @@ const PROVIDER = aws({ apiKey: '', region: 'us-east-1' })
       accepts
       <code>minutes</code>
       or
-      <code>meters</code>, not the two together.
+      <code>meters</code>. Do not give the two together.
       <code>minutes</code>
       has priority.</li>
     <li><code>routing.matrix</code>

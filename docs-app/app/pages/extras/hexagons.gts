@@ -127,7 +127,7 @@ const bins = binPoints(stops, stop => stop.location, resolution, latLngToCell)
 
   <h2>binPoints and resolutionForZoom</h2>
   <p>
-    The component uses two functions that the package also exports. They are plain TypeScript. Thus
+    The component uses two functions that the package also exports. They are plain TypeScript. So
     you can use them with no map, for example on a server or for a table of counts.
   </p>
   <ul>

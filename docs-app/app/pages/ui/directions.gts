@@ -35,7 +35,7 @@ formatDuration(5400) // "1 h 30 min"`
   </p>
   <Code @code={{BASIC}} @lang="handlebars" />
   <p>
-    The block renders in the map element. Thus put its HTML into a
+    The block renders in the map element. So put its HTML into a
     <code>&lt;map.Control&gt;</code>. For a panel that is not in the map, do the request with the
     <code>query</code>
     resource. Draw the geometry with

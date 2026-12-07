@@ -53,7 +53,7 @@ const PROVIDER = maptiler()
 
   <h2>Limits and decisions</h2>
   <ul>
-    <li>MapTiler accepts only ISO 639-1 language codes. Thus the adapter sends
+    <li>MapTiler accepts only ISO 639-1 language codes. So the adapter sends
       <code>en</code>
       for
       <code>en-GB</code>.</li>

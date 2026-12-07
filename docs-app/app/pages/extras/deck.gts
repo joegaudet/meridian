@@ -75,8 +75,9 @@ const PICK = `<deck.Layer
   <p>
     Keep
     <code>@data</code>
-    and the accessor functions stable. Define them one time, not in a getter that makes a new value
-    for each render. When an accessor function reads a value that changes, tell deck.gl with
+    and the accessor functions stable. Define them one time. Do not define them in a getter that
+    makes a new value for each render. When an accessor function reads a value that changes, tell
+    deck.gl with
     <code>updateTriggers</code>.
   </p>
   <Code @code={{TRIGGERS}} @lang="handlebars" />

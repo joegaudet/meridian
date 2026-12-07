@@ -74,8 +74,8 @@ const STYLE_SOURCE = 'style/{style}'
 
   <h2>Composite sources</h2>
   <p>
-    Put a comma between source names to get them in one tile. Thus the map makes fewer requests.
-    Each source is a source layer with the name of that source. The
+    Put a comma between source names to get them in one tile. So the map makes fewer requests. Each
+    source is a source layer with the name of that source. The
     <a href="https://maplibre.org/martin/using-with-maplibre/">MapLibre page</a>
     of the Martin documentation shows this.
   </p>

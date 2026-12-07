@@ -80,7 +80,7 @@ controller.abort()`
   <Code @code={{CONFIG}} @lang="typescript" />
   <p>
     The result is a plain, frozen object. Import it where you need it. There is no service and no
-    owner lookup. Thus the same module works in a component, a route and a Node script.
+    owner lookup. So the same module works in a component, a route and a Node script.
   </p>
   <Code @code={{USE}} @lang="typescript" />
   <p>
@@ -188,7 +188,7 @@ controller.abort()`
     <code>{ lat, lng }</code>.
   </p>
   <p>
-    The types are structural. Thus an object from another library is a valid argument when it has
+    The types are structural. So an object from another library is a valid argument when it has
     <code>lat</code>
     and
     <code>lng</code>. A
