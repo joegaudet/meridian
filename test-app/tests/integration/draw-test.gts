@@ -2,6 +2,7 @@ import { module, test } from 'qunit'
 import { render, settled } from '@ember/test-helpers'
 import { tracked } from '@glimmer/tracking'
 import type { TerraDraw } from 'terra-draw'
+import type { Map as MapLibreMap } from 'maplibre-gl'
 import { MeridianMap } from '@meridian-ts/ember'
 import { Draw, type DrawFeature } from '@meridian-ts/draw'
 import { EMPTY_STYLE, setupRenderingTest } from 'test-app/tests/helpers'
@@ -11,6 +12,18 @@ const point = (lng: number, lat: number): DrawFeature => ({
   properties: { mode: 'point' },
   geometry: { type: 'Point', coordinates: [lng, lat] },
 })
+
+// terra-draw accepts only UUID v4 ids by default.
+const withId = (feature: DrawFeature): DrawFeature => ({ ...feature, id: crypto.randomUUID() })
+
+// One click of the user on the map canvas, at a pixel of the canvas.
+function click(map: MapLibreMap, x: number, y: number) {
+  const canvas = map.getCanvas()
+  const box = canvas.getBoundingClientRect()
+  const init = { clientX: box.left + x, clientY: box.top + y, isPrimary: true, bubbles: true }
+  canvas.dispatchEvent(new PointerEvent('pointerdown', init))
+  canvas.dispatchEvent(new PointerEvent('pointerup', init))
+}
 
 module('Integration | Draw', function (hooks) {
   setupRenderingTest(hooks)
@@ -93,5 +106,186 @@ module('Integration | Draw', function (hooks) {
     await settled()
     assert.deepEqual(changes.at(-1), [])
     assert.strictEqual(draw.getSnapshot().length, 0)
+  })
+
+  test('it adds, updates and removes features by id', async function (assert) {
+    let draw!: TerraDraw
+    const onReady = (instance: TerraDraw) => (draw = instance)
+    const a = withId(point(0, 0))
+    const b = withId(point(1, 1))
+    class State {
+      @tracked features = [a, b]
+    }
+    const state = new State()
+    await render(
+      <template>
+        <MeridianMap @mapStyle={{EMPTY_STYLE}} style="width: 400px; height: 300px" as |map|>
+          <Draw @map={{map}} @mode="select" @features={{state.features}} @onReady={{onReady}} />
+        </MeridianMap>
+      </template>,
+    )
+    draw.selectFeature(a.id!)
+    const c = withId(point(3, 3))
+    state.features = [a, { ...b, geometry: { type: 'Point', coordinates: [2, 2] } }, c]
+    await settled()
+    assert.true(
+      draw.getSnapshotFeature(a.id!)?.properties.selected,
+      'a feature that did not change stays selected',
+    )
+    assert.deepEqual(draw.getSnapshotFeature(b.id!)?.geometry.coordinates, [2, 2])
+    assert.true(draw.hasFeature(c.id!))
+
+    state.features = [c]
+    await settled()
+    assert.false(draw.hasFeature(a.id!))
+    assert.false(draw.hasFeature(b.id!))
+    assert.deepEqual(
+      draw
+        .getSnapshot()
+        .filter(f => f.properties.mode === 'point')
+        .map(f => f.id),
+      [c.id],
+    )
+  })
+
+  test('a remote change keeps the shape that the user draws', async function (assert) {
+    let draw!: TerraDraw
+    let map!: MapLibreMap
+    const onReady = (instance: TerraDraw) => (draw = instance)
+    const onLoad = (instance: MapLibreMap) => (map = instance)
+    const a = withId(point(0, 0))
+    class State {
+      @tracked features = [a]
+    }
+    const state = new State()
+    await render(
+      <template>
+        <MeridianMap
+          @mapStyle={{EMPTY_STYLE}}
+          @onLoad={{onLoad}}
+          style="width: 400px; height: 300px"
+          as |map|
+        >
+          <Draw @map={{map}} @mode="linestring" @features={{state.features}} @onReady={{onReady}} />
+        </MeridianMap>
+      </template>,
+    )
+    click(map, 100, 100)
+    click(map, 200, 150)
+    await settled()
+    const drawing = () => draw.getSnapshot().filter(f => f.properties.currentlyDrawing)
+    assert.strictEqual(drawing().length, 1, 'the user draws a line')
+    const id = drawing()[0]!.id
+
+    // A remote change: another user removes `a` and adds `b`.
+    const b = withId(point(1, 1))
+    state.features = [b]
+    await settled()
+    assert.deepEqual(
+      drawing().map(f => f.id),
+      [id],
+      'the line in progress stays',
+    )
+    assert.false(draw.hasFeature(a.id!))
+    assert.true(draw.hasFeature(b.id!))
+
+    click(map, 300, 100)
+    click(map, 300, 100)
+    await settled()
+    assert.strictEqual(drawing().length, 0, 'the user completes the line')
+    assert.strictEqual(draw.getSnapshotFeature(id!)?.geometry.type, 'LineString')
+  })
+
+  test('a feature that another user draws comes in as a normal feature', async function (assert) {
+    let draw!: TerraDraw
+    const onReady = (instance: TerraDraw) => (draw = instance)
+    // `@onChange` of another map sends its shape in progress with `currentlyDrawing`.
+    const remote: DrawFeature = {
+      id: crypto.randomUUID(),
+      type: 'Feature',
+      properties: { mode: 'linestring', currentlyDrawing: true },
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [0, 0],
+          [1, 1],
+        ],
+      },
+    }
+    class State {
+      @tracked features = [remote]
+    }
+    const state = new State()
+    await render(
+      <template>
+        <MeridianMap @mapStyle={{EMPTY_STYLE}} style="width: 400px; height: 300px" as |map|>
+          <Draw @map={{map}} @features={{state.features}} @onReady={{onReady}} />
+        </MeridianMap>
+      </template>,
+    )
+    assert.true(draw.hasFeature(remote.id!))
+    assert.notOk(draw.getSnapshotFeature(remote.id!)?.properties.currentlyDrawing)
+
+    state.features = []
+    await settled()
+    assert.false(draw.hasFeature(remote.id!), 'the remote removal removes it')
+  })
+
+  test('a remote change keeps the polygon that the user draws', async function (assert) {
+    let draw!: TerraDraw
+    let map!: MapLibreMap
+    const onReady = (instance: TerraDraw) => (draw = instance)
+    const onLoad = (instance: MapLibreMap) => (map = instance)
+    const changes: DrawFeature[][] = []
+    const onChange = (features: DrawFeature[]) => changes.push(features)
+    class State {
+      @tracked features: DrawFeature[] = []
+    }
+    const state = new State()
+    await render(
+      <template>
+        <MeridianMap
+          @mapStyle={{EMPTY_STYLE}}
+          @onLoad={{onLoad}}
+          style="width: 400px; height: 300px"
+          as |map|
+        >
+          <Draw
+            @map={{map}}
+            @mode="polygon"
+            @features={{state.features}}
+            @onReady={{onReady}}
+            @onChange={{onChange}}
+          />
+        </MeridianMap>
+      </template>,
+    )
+    click(map, 100, 100)
+    click(map, 200, 100)
+    click(map, 200, 200)
+    await settled()
+    const drawing = () => draw.getSnapshot().filter(f => f.properties.currentlyDrawing)
+    assert.strictEqual(drawing().length, 1, 'the user draws a polygon')
+    const id = drawing()[0]!.id
+    assert.true(
+      changes.at(-1)!.every(f => !f.properties.closingPoint),
+      '@onChange does not send the closing points',
+    )
+
+    const b = withId(point(1, 1))
+    state.features = [b]
+    await settled()
+    assert.deepEqual(
+      drawing().map(f => f.id),
+      [id],
+      'the polygon in progress stays',
+    )
+    assert.true(draw.hasFeature(b.id!))
+
+    click(map, 100, 200)
+    click(map, 100, 100)
+    await settled()
+    assert.strictEqual(drawing().length, 0, 'the user completes the polygon')
+    assert.strictEqual(draw.getSnapshotFeature(id!)?.geometry.type, 'Polygon')
   })
 })

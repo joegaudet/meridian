@@ -22,7 +22,11 @@ export interface DrawSignature {
      * `polygon`, `rectangle`, `circle` or `freehand`.
      */
     mode?: string
-    /** The features to show. A new array replaces all features. */
+    /**
+     * The features to show. When a new array comes, the component compares it with the features
+     * on the map by `id`: it adds new ids, updates changed ids and removes missing ids. It does
+     * not touch the feature that the user draws. A feature without an `id` is always added.
+     */
     features?: DrawFeature[]
     /** Makes the terra-draw modes. Default: all the modes in the `@mode` list. */
     modes?: (lib: Lib) => ConstructorParameters<Lib['TerraDraw']>[0]['modes']
@@ -49,9 +53,19 @@ export interface DrawSignature {
   }
 }
 
-// terra-draw has guidance features (midpoints, selection points) in its store.
-const isUserFeature = (feature: DrawFeature) =>
-  !feature.properties.midPoint && !feature.properties.selectionPoint
+// terra-draw has guidance features (midpoints, selection points, closing points) in its store.
+const GUIDANCE = ['midPoint', 'selectionPoint', 'closingPoint', 'snappingPoint', 'coordinatePoint']
+const isUserFeature = (feature: DrawFeature) => !GUIDANCE.some(key => feature.properties[key])
+
+// `selected` and `currentlyDrawing` are local state of one terra-draw, not part of a feature.
+const LOCAL = ['selected', 'currentlyDrawing']
+const shared = (feature: DrawFeature) =>
+  Object.entries(feature.properties)
+    .filter(([key, value]) => !LOCAL.includes(key) && value !== undefined)
+    .sort(([a], [b]) => (a < b ? -1 : 1))
+const same = (shown: DrawFeature, next: DrawFeature) =>
+  JSON.stringify(next.geometry) === JSON.stringify(shown.geometry) &&
+  JSON.stringify(shared(next)) === JSON.stringify(shared(shown))
 
 /**
  * Draw and edit tools for a Meridian map, on terra-draw. The component loads `terra-draw` and
@@ -142,8 +156,7 @@ export default class Draw extends Component<DrawSignature> {
     if (!draw.enabled) return
     if (features && features !== this.shown) {
       this.shown = features
-      draw.clear()
-      draw.addFeatures(features.map(feature => structuredClone(feature)))
+      update(draw, features)
     }
     if (draw.getMode() !== mode) draw.setMode(mode)
     return
@@ -173,6 +186,32 @@ export default class Draw extends Component<DrawSignature> {
     {{(this.sync)}}
     {{yield (hash instance=this.draw mode=this.mode clear=this.clear remove=this.remove)}}
   </template>
+}
+
+// Changes the features on the map by id. `clear()` would also stop the shape that the user draws.
+function update(draw: TerraDraw, features: DrawFeature[]) {
+  const current = new Map(
+    draw
+      .getSnapshot()
+      .filter(isUserFeature)
+      .map(f => [f.id, f]),
+  )
+  const kept = new Set<unknown>()
+  const added: DrawFeature[] = []
+  for (const feature of features) {
+    const shown = feature.id === undefined ? undefined : current.get(feature.id)
+    if (shown) {
+      kept.add(shown.id)
+      if (shown.properties.currentlyDrawing || same(shown, feature)) continue
+      draw.removeFeatures([shown.id!])
+    }
+    added.push(structuredClone({ ...feature, properties: Object.fromEntries(shared(feature)) }))
+  }
+  const removed = [...current.values()]
+    .filter(f => !kept.has(f.id) && !f.properties.currentlyDrawing)
+    .map(f => f.id!)
+  if (removed.length) draw.removeFeatures(removed)
+  if (added.length) draw.addFeatures(added)
 }
 
 function defaultModes(lib: Lib) {
