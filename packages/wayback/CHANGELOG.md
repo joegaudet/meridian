@@ -1,5 +1,12 @@
 # @meridian-ts/wayback
 
+## 1.4.0
+
+### Patch Changes
+
+- @meridian-ts/core@1.4.0
+  - @meridian-ts/ember@1.4.0
+
 ## 1.3.0
 
 ### Minor Changes
