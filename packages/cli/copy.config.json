@@ -41,10 +41,19 @@
   "notes": [
     {
       "unless": "@meridian-ts/ember",
+      "items": [
+        "directions-steps",
+        "geocoder-control",
+        "place-autocomplete",
+        "wayback-changes",
+        "wayback-swipe",
+        "wayback-timeline"
+      ],
       "text": "The UI components have no styles. For the default look, run `npx @meridian-ts/cli add theme` and import the copy of theme.css in your app. The Wayback controls also need `wayback-theme`. See https://ember-workbench.dev/meridian/guide/#/ui/theme."
     },
     {
       "unless": "@types/geojson",
+      "items": ["source", "cluster", "directions"],
       "text": "A copy of `source`, `cluster` or `directions` imports types from `geojson`. If TypeScript does not find them, install @types/geojson as a dev dependency."
     }
   ]
