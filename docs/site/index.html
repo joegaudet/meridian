@@ -118,7 +118,14 @@
             <span class="prompt" aria-hidden="true">$</span>
             <code>pnpm add @meridian-ts/ember maplibre-gl</code>
           </div>
-          <p class="install-note">Ember 5.12 or later, Vite and Embroider, maplibre-gl 5.</p>
+          <div class="install" role="group" aria-label="Copy command" tabindex="0">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code>npx @meridian-ts/cli add marker</code>
+          </div>
+          <p class="install-note">
+            Install the packages, or copy the source in and own it. Ember 5.12 or later, Vite and
+            Embroider, maplibre-gl 5.
+          </p>
         </div>
 
         <figure class="hero-art">
@@ -341,6 +348,31 @@
           uncontrolled (<code>@initialViewState</code>). On the server, the component renders an
           empty element.
         </p>
+        <p>
+          As with shadcn/ui, you can own the code.
+          <code>npx @meridian-ts/cli add marker</code> copies the source of
+          <code>&lt;Marker&gt;</code> into your app, so that you can change it. It also copies
+          <code>context.ts</code>, the map context that the marker uses. The copy still uses
+          <code>maplibre-gl</code> and <code>@meridian-ts/core</code> from npm, and the
+          <code>MapHarness</code> of <code>@meridian-ts/test-support</code> still tests it.
+        </p>
+        <div class="grid">
+          <article>
+            <header>Copy it in</header>
+            <pre><code class="language-bash">$ npx @meridian-ts/cli add marker
+Created app/meridian/components/marker.gts
+Created app/meridian/context.ts</code></pre>
+          </article>
+          <article>
+            <header>Your copy, tested by the same harness</header>
+            <pre><code class="language-ts">import Marker from 'my-app/meridian/components/marker.gts'
+import { MapHarness } from '@meridian-ts/test-support'
+
+// In the map: &lt;Marker @ctx={{map.context}} /&gt;
+const map = new MapHarness(ember())
+await map.markers().count().should.equal(1)</code></pre>
+          </article>
+        </div>
         <p class="more">
           Guide: <a href="guide/#/start/first-map">your first map</a>,
           <a href="guide/#/map/sources-and-layers">sources and layers</a>,
@@ -1082,6 +1114,15 @@ import '@meridian-ts/ember/theme.css'</code></pre>
                 <td><code>@harnessed-ts/core</code>, and a harnessed driver in your tests</td>
               </tr>
               <tr>
+                <th scope="row"><code>@meridian-ts/cli</code></th>
+                <td>
+                  A CLI that copies the source of the components, the themes and the adapters into
+                  your app, as shadcn/ui does: <code>npx @meridian-ts/cli add marker</code>. You own
+                  the copies, and <code>add</code> again updates them.
+                </td>
+                <td>none</td>
+              </tr>
+              <tr>
                 <th scope="row"><code>@meridian-ts/nominatim</code></th>
                 <td>The adapter for Nominatim: geocoding.</td>
                 <td>none</td>
@@ -1177,7 +1218,33 @@ import { hash } from '@ember/helper'
 &lt;/template&gt;</code></pre>
         <p>The map element needs a height. Then add a provider:</p>
         <pre><code class="language-bash">pnpm add @meridian-ts/core @meridian-ts/photon</code></pre>
-        <p class="more"><a href="guide/#/start/install">Guide: install</a></p>
+        <h3>Or copy the source in</h3>
+        <p>
+          To change the markup or the behavior of a component, or the requests of an adapter, copy
+          its source into your app with the <code>@meridian-ts/cli</code> CLI. The CLI is the
+          <code>add</code> command of shadcn/ui for Ember, with its options. It copies 32 parts: 19
+          components, the two themes and the eleven provider adapters. It installs the npm packages
+          that a copy imports, for example <code>@meridian-ts/core</code>. To update a copy, run
+          <code>add</code> again. The CLI shows what changed, and updates the copies that you did
+          not change. It does not overwrite your changes without a question.
+        </p>
+        <div class="grid">
+          <pre><code class="language-bash"># copy it in
+npx @meridian-ts/cli add photon
+# later: what changed
+npx @meridian-ts/cli add photon --diff
+# take the new version
+npx @meridian-ts/cli add photon --overwrite</code></pre>
+          <pre><code class="language-ts">// meridian.json: the copies, and a hash of each
+{
+  "path": "app/meridian",
+  "files": { "photon/index.ts": "37c7…" }
+}</code></pre>
+        </div>
+        <p class="more">
+          <a href="guide/#/start/install">Guide: install</a>,
+          <a href="guide/#/start/copy">copy the source</a>.
+        </p>
       </section>
 
       <section id="more">

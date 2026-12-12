@@ -1,3 +1,5 @@
+import { LinkTo } from '@ember/routing'
+import { array } from '@ember/helper'
 import Example from 'docs-app/components/example'
 import Code from 'docs-app/components/code'
 import WaybackExample from './examples/wayback.gts'
@@ -6,6 +8,8 @@ import WaybackSwipeExample from './examples/wayback-swipe.gts'
 import waybackSwipeSource from './examples/wayback-swipe.gts?raw'
 
 const INSTALL = `pnpm add @meridian-ts/wayback @meridian-ts/esri`
+
+const COPY = `npx @meridian-ts/cli add wayback wayback-swipe`
 
 const STYLES = `import '@meridian-ts/ember/theme.css'
 import '@meridian-ts/wayback/theme.css'`
@@ -47,6 +51,13 @@ const PARTS = `<Wayback @map={{map}} @timeline={{timeline}} as |wb|>
     releases since February 2014, with no key.
   </p>
   <Code @code={{INSTALL}} @lang="bash" />
+  <p>
+    Or copy the source of the components into your app, so that you can change it (<LinkTo
+      @route="page"
+      @models={{array "start" "copy"}}
+    >Copy the source</LinkTo>):
+  </p>
+  <Code @code={{COPY}} @lang="bash" />
 
   <p role="note">
     <strong>Warning:</strong>

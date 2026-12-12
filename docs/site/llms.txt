@@ -14,6 +14,10 @@ and one adapter package for each provider. The adapter packages are `@meridian-t
 `@meridian-ts/deck` (deck.gl and H3) and `@meridian-ts/wayback` (satellite imagery of past
 dates, with `esriWayback()` of `@meridian-ts/esri`).
 
+To own and change the source, copy it into the app: `npx @meridian-ts/cli add <part>` writes a
+component, a theme or an adapter into `app/meridian/`, and `npx @meridian-ts/cli list` shows the
+parts. Do not use `npx meridian`: that is a different npm package.
+
 Requirements: Ember 5.12 or later, Vite with Embroider, `maplibre-gl` 5 or later.
 
 Guide: https://ember-workbench.dev/meridian/guide/

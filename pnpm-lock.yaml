@@ -295,6 +295,8 @@ importers:
         specifier: workspace:*
         version: link:../conformance
 
+  packages/cli: {}
+
   packages/conformance:
     dependencies:
       '@meridian-ts/core':
